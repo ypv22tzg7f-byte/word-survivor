@@ -116,7 +116,8 @@ rec.onerror=e=>{
 if(!active)return;
 if(e.error==="not-allowed"||e.error==="service-not-allowed"){
 stop();$("msg").textContent="マイク・音声認識の許可を確認してね";
-}else retry();
+}else {stop();$("msg").textContent="音声認識エラー："+e.error;}
+
 };
 try{rec.start()}catch(e){stop();$("msg").textContent="音声認識を開始できません"}
 };
