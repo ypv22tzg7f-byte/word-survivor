@@ -1,513 +1,747 @@
-
-
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>WORD SURVIVOR V5</title>
-
+<title>WORD SURVIVOR V7</title>
 <style>
-
-body{background:#101827;color:white;font:18px system-ui;margin:0;padding:20px;text-align:center}
-
-main{max-width:520px;margin:auto}
-
-h1{color:#aaff55;font-size:28px}
-
-button,textarea{font:inherit;border-radius:12px;padding:14px;border:0;margin:6px;box-sizing:border-box}
-
-button{background:#334155;color:white}
-
-textarea{width:95%;height:120px}
-
-#word{font-size:42px;font-weight:bold;margin:20px 0}
-
-#enemy{font-size:100px;margin:30px}
-
-#answer{font-size:26px;white-space:pre-line}
-
+*{box-sizing:border-box}
+body{background:#101827;color:white;font:17px system-ui;margin:0;padding:14px;text-align:center}
+main{max-width:540px;margin:auto}
+h1{color:#aaff55;font-size:27px}
+button{font:inherit;font-weight:bold;padding:14px;border:0;border-radius:12px;margin:5px;background:#334155;color:white}
+button:disabled{opacity:.4}
+.panel{background:#1e293b;border-radius:16px;padding:15px;margin:12px 0}
+.primary{background:#aaff55;color:#172510}
+.stage{width:95%;background:#304d38;color:#dfffbd}
+.score{font-size:30px;font-weight:bold;color:#ffdd62}
+#arena{height:145px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#304c43,#111b24);border-radius:15px}
+#enemy{font-size:96px}
+#word{font-size:36px;font-weight:bold;margin:15px 0}
+#answer{font-size:23px;white-space:pre-line}
 #yes{background:#15803d}
-
 #no{background:#b91c1c}
-
-#attack{background:#eab308;color:black}
-
+#attack{background:#eab308;color:black;font-size:23px}
+#note{color:#aaff55;font-weight:bold}
+#options button{display:block;width:100%;margin:8px 0}
+#hint{background:#624e24;color:#fff2bb;border-radius:12px;padding:12px;margin:12px 0;line-height:1.6}
 progress{width:100%;accent-color:#aaff55}
-
 [hidden]{display:none!important}
-
 .approach{animation:approach 7s linear forwards}
-
-.dead{animation:dead .6s forwards}
-
-@keyframes approach{
-
-from{transform:scale(.45)}
-
-to{transform:scale(1.3)}
-
-}
-
-@keyframes dead{
-
-to{transform:rotate(90deg) scale(.2);opacity:0}
-
-}
-
+.dead{animation:dead 1.5s forwards}
+@keyframes approach{from{transform:scale(.45) rotate(-8deg)}to{transform:scale(1.35) rotate(8deg)}}
+@keyframes dead{0%{transform:scale(1.3)}30%{transform:rotate(-25deg) scale(1.4)}65%{transform:rotate(25deg) scale(1.1)}100%{transform:rotate(90deg) scale(.1);opacity:0}}
 </style>
-
 </head>
-
 <body>
-
 <main>
-
-<h1>WORD SURVIVOR V5</h1>
-
-<div id="setup">
-
-<p>英単語ゾンビバトル</p>
-
-<p>マイク不要・7秒チャレンジ</p>
-
-<button id="demo">5問でゲームスタート</button>
-
-<button id="resume" hidden>続きから再開</button>
-
-<textarea id="data" placeholder="英単語,日本語の意味"></textarea>
-
-<button id="start">登録単語で開始</button>
-
+<h1>WORD SURVIVOR V7</h1>
+<div class="panel">
+<div class="score">💎 <span id="money">0</span> ママ</div>
+<p>📚 本まであと <span id="need">300</span> ママ</p>
+<progress id="bookbar" max="300" value="0"></progress>
+<p>本日のクリア：<span id="daily">0</span> / 300語</p>
+<progress id="dailybar" max="300" value="0"></progress>
+<p id="weapon"></p>
+<button id="book" class="primary" hidden>📚 本1冊購入する</button>
 </div>
-
+<div id="home">
+<h2>ステージ選択</h2>
+<div class="panel">
+<h2>🧟 STAGE 1</h2>
+<p>英単語 1〜100・自己採点</p>
+<button class="stage" id="start1">ステージ1 開始</button>
+<button id="resume1" hidden>続きから再開</button>
+<p id="record1"></p>
+</div>
+<div class="panel">
+<h2>👹 STAGE 17</h2>
+<p>熟語 1601〜1700・4択</p>
+<p>覚え方・例文・音声ヒント</p>
+<button class="stage" id="start17">ステージ17 開始</button>
+<button id="resume17" hidden>続きから再開</button>
+<p id="record17"></p>
+</div>
+<button id="shop">⚔️ 武器ショップ</button>
+<button id="sound">🔊 音声 ON</button>
+</div>
+<div id="reward" class="panel" hidden>
+<h2>🎉 本1冊交換券</h2>
+<p>300ママ達成！</p>
+<p>ママにこの画面を見せよう。</p>
+<button id="redeem" class="primary">ママに引き換えてもらう</button>
+<button id="cancelReward">戻る</button>
+</div>
+<div id="store" hidden>
+<h2>⚔️ 武器ショップ</h2>
+<div class="panel">
+<p>🗡️ ノーマルソード</p>
+<button id="normal">装備する</button>
+<p>⚔️ ゴールドソード</p>
+<button id="gold">累計30ママで解放</button>
+<p>⚡ サンダーソード</p>
+<button id="thunder">累計60ママで解放</button>
+<p>🔥 ファイヤーソード</p>
+<button id="fire">累計100ママで解放</button>
+<p id="shopnote"></p>
+</div>
+<button id="back">戻る</button>
+</div>
 <div id="game" hidden>
-
-<p id="status"></p>
-
-<p id="score">0 XP</p>
-
+<div id="status"></div>
+<p id="weak"></p>
 <progress id="bar" max="7" value="7"></progress>
-
 <p id="clock"></p>
-
-<div id="enemy">🧟</div>
-
+<div id="arena"><div id="enemy">🧟</div></div>
 <div id="word"></div>
-
 <div id="answer"></div>
-
+<div id="options"></div>
+<div id="hint" hidden>
+<div id="hinttext"></div>
+<div id="example"></div>
+<button id="readhint">🔊 ヒントを読む</button>
+</div>
 <button id="show">答えを見る</button>
-
 <button id="pass">パス</button>
-
 <div id="judge" hidden>
-
 <button id="yes">○ 正解</button>
-
 <button id="no">× 不正解</button>
-
 </div>
-
 <button id="attack" hidden>⚔️ 攻撃！</button>
-
+<button id="next" hidden>次の問題へ</button>
 <button id="go" hidden>再挑戦スタート</button>
-
 <p id="note"></p>
-
 <button id="pause">中断して保存</button>
-
 </div>
-
 </main>
-
 <script>
-
 const $=id=>document.getElementById(id);
+const show=(id,v)=>$(id).hidden=!v;
+const KEY="word-survivor-v7";
 
-const key="word-survivor-v5";
+const vocab=`last|続く
+affect|影響を与える
+claim|主張する
+ship|出荷する
+issue|発行する
+purchase|購入する
+occur|起こる・発生する
+deal|対処する
+consume|消費する
+present|提示する
+fire|解雇する
+regard|見なす
+fine|罰金を科す
+transfer|移す
+decline|減少する
+eliminate|取り除く
+indicate|示す
+ensure|確実にする
+expand|拡大する
+address|対処する
+identify|特定する
+construct|建設する
+invest|投資する
+obtain|手に入れる
+struggle|苦闘する
+counter|対抗する
+associate|関連づける
+register|登録する
+reveal|明らかにする
+species|種・種類
+diet|食事
+site|用地
+cell|細胞
+facility|施設
+practice|慣習
+resident|住民
+option|選択肢
+organ|臓器
+critic|批評家
+region|地域
+tax|税金
+access|利用する機会
+virus|ウイルス
+bill|請求書
+evidence|証拠
+attempt|試み
+account|口座
+theory|理論
+factor|要因
+stock|在庫
+chemical|化学物質
+media|メディア
+income|収入
+supply|供給
+shortage|不足
+poverty|貧困
+criminal|犯罪者
+budget|予算
+authority|権威
+genome|ゲノム
+atmosphere|雰囲気
+aid|援助
+measure|措置
+subject|被験者
+decade|10年間
+weapon|武器
+nutrient|栄養素
+expense|費用
+structure|構造
+adolescent|青少年
+procedure|手順
+minimum|最低限
+fuel|燃料
+resource|資源
+regulation|規則
+contract|契約
+insurance|保険
+employment|雇用
+ban|禁止
+vehicle|車両
+soil|土壌
+cargo|積み荷
+aircraft|航空機
+current|現在の
+political|政治の
+significant|重要な
+effective|効果的な
+military|軍事の
+due|期限が来た
+essential|不可欠な
+illegal|違法な
+immune|免疫のある
+numerous|多数の
+extreme|極端な
+general|一般的な
+agricultural|農業の
+overall|全体の
+additional|追加の
+entire|全体の
+severe|厳しい`;
 
-const demo=[
+const idioms=`account for|説明する・割合を占める|accountは説明や計算のイメージ|This accounts for the delay.
+accuse A of B|AをBのことで非難する|相手のしたことを責める|They accused him of lying.
+act on|に従って行動する|助言をもとに行動する|Act on my advice.
+act out|身振りで演じる|行動で外に表現する|Act out the story.
+add up to|合計で〜になる|数字を足して合計を出す|The costs add up to $50.
+adhere to|順守する|ルールにくっつくイメージ|Adhere to the rules.
+air out|換気する|新しい空気を入れる|Air out the room.
+all but|ほとんど|わずかな部分だけ残る|The work is all but finished.
+allow for|考慮に入れる|必要な分を見込む|Allow for extra time.
+answer for|責任を負う|自分の行動について答える|You must answer for your actions.
+aspire to do|することを熱望する|高い目標を目指す|I aspire to be a doctor.
+attribute A to B|Aの原因をBだと考える|結果と原因を結びつける|She attributed her success to hard work.
+back down|引き下がる・撤回する|後ろへ下がる|He refused to back down.
+back off|手を引く|相手から離れる|Please back off.
+back up|裏付ける・支援する|後ろから支える|The facts back up her claim.
+bank on|当てにする|銀行に預けるように信頼する|You can bank on me.
+be committed to|に専念している|目標にしっかり取り組む|He is committed to learning.
+be destined to do|する運命である|目的地が決まっている|She was destined to succeed.
+be free of|がない・から解放されている|縛られず自由な状態|The food is free of sugar.
+be obsessed with|に取りつかれている|頭の中がそれでいっぱい|He is obsessed with games.
+be subject to|の影響を受けやすい|条件の下に置かれる|Prices are subject to change.
+blast off|打ち上げられる|ロケットが飛び立つ|The rocket blasted off.
+blow up|爆発する・激怒する|風船が破裂する|The balloon blew up.
+bounce back|回復する・立ち直る|ボールが跳ね返る|She bounced back quickly.
+branch off|枝分かれする|木の枝が分かれる|The road branches off here.
+break away from|から離脱する|つながりを壊して離れる|He broke away from the group.
+break down|故障する・決裂する|機械や仕組みが崩れる|My car broke down.
+break off|中断する|途中で折って切り離す|They broke off the talks.
+break out|勃発する|急に外へ飛び出す|A fire broke out.
+bring about|引き起こす|ある結果を持ってくる|The law brought about change.
+bring down|打ち倒す・低下させる|下へ落とす|They brought down the price.
+bring off|成し遂げる|難しいことを成功させる|They brought off a difficult task.
+bring on|もたらす|ある状態を引き寄せる|Stress can bring on headaches.
+bring out|引き出す|中にあるものを外に出す|She brings out the best in him.
+bump into|ばったり出会う|偶然ぶつかる|I bumped into my friend.
+burn out|疲れ果てる|燃料を全部燃やし切る|He burned out at work.
+by means of|を用いて|ある手段を使う|We traveled by means of a boat.
+call for|必要とする・要求する|必要なものを呼び求める|This job calls for patience.
+call off|中止する|予定を取り消す|They called off the game.
+call on|訪ねる・頼む|人のところへ行く|I called on my teacher.
+carry away|持ち去る・夢中にさせる|遠くへ運び去る|He was carried away by excitement.
+carry through|成し遂げる|最後まで運び通す|She carried through her plan.
+catch up on|遅れを取り戻す|遅れた分に追いつく|I caught up on my homework.
+check off|チェックをつける|リストに印をつける|Check off each item.
+chip in|出し合う|みんなが少しずつ出す|Let's chip in for a gift.
+clean out|中をきれいにする|中身を出して掃除する|Clean out the closet.
+clear out|空にする|中身を全部取り除く|Clear out your desk.
+clear up|解明する・誤解を解く|曇りが晴れる|Let's clear up the problem.
+close in on|包囲する・迫る|周囲から近づく|The police closed in on him.
+come after|追跡する|後ろから追いかける|The dog came after me.
+come before|審議される|判断する人の前に出る|The case came before the judge.
+come down to|結局〜ということになる|話の核心に下りていく|It comes down to money.
+come down with|病気にかかる|病気で調子が落ちる|I came down with a cold.
+come into|状態になる・受け継ぐ|新しい状態に入る|She came into a fortune.
+come off|うまくいく・結果となる|計画が実現する|The plan came off well.
+come through|期待に応える|困難を通り抜ける|She came through for us.
+comply with|に従う|ルールに合わせて行動する|Comply with the law.
+contribute to|貢献する・一因となる|自分の力を足す|Exercise contributes to good health.
+cope with|対処する|困難にうまく対応する|He copes with stress.
+count for|価値がある|どれだけ重要か数える|Experience counts for a lot.
+count on|当てにする|信頼できる数に入れる|You can count on me.
+cover for|代理を務める|人の代わりをカバーする|Can you cover for me?
+cover up|隠す|上から覆って見えなくする|They covered up the mistake.
+crack up|大笑いする・精神的に参る|気持ちの緊張が破れる|His joke cracked me up.
+cross out|線を引いて消す|バツ印で消す|Cross out the wrong answer.
+cut back on|削減する|余分な部分を切り戻す|Cut back on spending.
+cut down on|減らす|量を切って小さくする|Cut down on sugar.
+cut in|割り込む|途中に入り込む|Don't cut in.
+deal in|商う|商品を取引する|They deal in antiques.
+deprive A of B|AからBを奪う|人から必要なものを取り上げる|The noise deprived me of sleep.
+die down|静まる|勢いが弱くなる|The wind died down.
+die out|絶滅する|最後まで消えてしまう|Many species have died out.
+dispose of|処分する|不要なものを片付ける|Dispose of the waste safely.
+do away with|廃止する|不要な仕組みをなくす|They did away with the old rule.
+drag on|長引く|ずるずると続いていく|The meeting dragged on.
+drag out|長引かせる|無理に引き延ばす|Don't drag out the meeting.
+draw on|利用する|持っている力を引き出す|Draw on your experience.
+draw up|作成する|計画を形にする|They drew up a contract.
+dream up|考え出す|想像からアイデアを生み出す|She dreamed up a new game.
+drive off|追い払う|遠くへ追いやる|The guard drove off the dog.
+drive up|急上昇させる|上へ押し上げる|Demand drove up prices.
+drop back|後退する|後ろへ落ちる|The runner dropped back.
+drop out|中途退学する・脱落する|集団から外へ落ちる|He dropped out of school.
+ease into|徐々に慣れる|ゆっくり新しい状態へ入る|Ease into your new routine.
+eat up|使い果たす|全部食べてしまう|The repairs ate up our savings.
+embark on|着手する|船に乗って出発する|They embarked on a new project.
+endear A to B|AをBに慕わせる|dearは大切な人|His kindness endeared him to us.
+even up|均等にする|evenは平らで等しい状態|Let's even up the teams.
+face off|対決する|向かい合って勝負する|The teams faced off.
+fall away|減少する・離れる|落ちて離れていく|Attendance fell away.
+fall back on|最後の頼みにする|困ったとき後ろの支えに戻る|I can fall back on my savings.
+fall for|だまされる|わなに落ちる|Don't fall for that trick.
+fall off|減少する|下へ落ちる|Sales fell off.
+fall on|降りかかる|責任などが上から落ちる|The duty fell on me.
+fall through|失敗する|計画が穴から落ちる|Our plan fell through.
+fall under|の範囲に入る|分類の下に入る|This falls under science.
+feel for|同情する|相手の気持ちを感じる|I feel for you.
+figure out|理解する・解決する|考えて答えを見つける|I figured out the answer.
+fill out|記入する|空欄を埋める|Fill out this form.
+fire up|始動させる・奮い立たせる|火をつけて動き出す|Fire up the engine.`;
 
-["affect","影響を与える"],
+const banks={
+1:vocab.split("\n").map((line,i)=>[i+1,...line.split("|")]),
+17:idioms.split("\n").map((line,i)=>[i+1601,...line.split("|")])
+};
+const faces=["🧟","👹","👾","💀","👽","🧟‍♂️","🤖"];
+const weapons={
+normal:"🗡️ ノーマルソード",
+gold:"⚔️ ゴールドソード",
+thunder:"⚡ サンダーソード",
+fire:"🔥 ファイヤーソード"
+};
+let profile={money:0,total:0,daily:0,date:"",tickets:0,weapon:"normal",sound:true};
+let sessions={};
+let selected=1,s=null,timer=null,animationTimer=null,voiceTimer=null,deadline=0,epoch=0,hintShown=false,busy=false;
 
-["decline","減少する"],
-
-["purchase","購入する"],
-
-["occur","起こる・発生する"],
-
-["reveal","明らかにする"]
-
-];
-
-const faces=["🧟","👹","👾","💀","👽"];
-
-let s,timer,deadline;
-
-function show(id,on){
-
-$(id).hidden=!on;
-
+try{
+const old=JSON.parse(localStorage.getItem(KEY));
+if(old){
+profile={...profile,...old.profile};
+sessions=old.sessions||{};
+}else{
+const v6=JSON.parse(localStorage.getItem("word-survivor-v6"));
+if(v6&&v6.profile){
+profile.money=Number(v6.profile.money)||0;
+profile.total=profile.money;
+profile.tickets=Number(v6.profile.tickets)||0;
 }
+}
+}catch(e){}
 
+function today(){
+return new Date().toLocaleDateString("ja-JP");
+}
+function refreshDay(){
+if(profile.date!==today()){
+profile.date=today();
+profile.daily=0;
+}
+}
 function save(){
-
 try{
-
-localStorage.setItem(key,JSON.stringify(s));
-
+localStorage.setItem(KEY,JSON.stringify({profile,sessions}));
 }catch(e){
-
-$("note").textContent="保存できませんでした";
-
+$("note").textContent="学習記録を保存できませんでした。";
 }
-
 }
-
+function header(){
+refreshDay();
+$("money").textContent=profile.money;
+$("need").textContent=Math.max(0,300-profile.money);
+$("daily").textContent=profile.daily;
+$("dailybar").value=Math.min(300,profile.daily);
+$("bookbar").value=Math.min(300,profile.money);
+$("weapon").textContent=weapons[profile.weapon]||weapons.normal;
+$("sound").textContent=profile.sound?"🔊 音声 ON":"🔇 音声 OFF";
+show("book",profile.money>=300);
+$("book").disabled=busy;
+}
+function cancelVoice(){
+clearTimeout(voiceTimer);
+try{speechSynthesis.cancel()}catch(e){}
+}
 function stop(){
-
+epoch++;
 clearInterval(timer);
-
+clearTimeout(animationTimer);
+cancelVoice();
 }
-
-function start(words){
-
-s={
-
-words,
-
-queue:words.map((_,i)=>i),
-
-pos:0,
-
-wrong:[],
-
-remaining:[],
-
-mode:"first",
-
-phase:"question",
-
-xp:0
-
-};
-
-render();
-
+function page(name){
+["home","store","game","reward"].forEach(id=>show(id,id===name));
+header();
 }
-
-function reveal(){
-
+function shuffle(a){
+a=[...a];
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+function home(){
+if(busy)return;
 stop();
-
-s.phase="answer";
-
+page("home");
+[1,17].forEach(n=>{
+const old=sessions[n];
+show("resume"+n,!!old&&old.phase!=="done");
+$("record"+n).textContent=old
+?"クリア済み "+old.cleared.length+" / 100語"
+:"未挑戦";
+});
+save();
+}
+function start(n){
+if(banks[n].length!==100){
+alert("収録語数を確認してください");
+return;
+}
+if(sessions[n]&&sessions[n].phase!=="done"){
+if(!confirm("最初から始めますか？"))return;
+}
+selected=n;
+s={queue:shuffle(banks[n].map((_,i)=>i)),pos:0,wrong:[],remaining:[],cleared:[],mode:"first",phase:"question"};
+sessions[n]=s;
 render();
-
 }
-
-function render(){
-
-stop();
-
-show("setup",false);
-
-show("game",true);
-
-for(const id of ["judge","show","go","pass","attack"]){
-
-show(id,false);
-
+function resume(n){
+selected=n;
+s=sessions[n];
+if(s)render();
 }
-
+function current(){
+return banks[selected][s.queue[s.pos]];
+}
+function clearControls(){
+["judge","show","pass","attack","next","go","hint"].forEach(id=>show(id,false));
+$("options").replaceChildren();
 $("word").textContent="";
-
 $("answer").textContent="";
-
 $("note").textContent="";
-
 $("clock").textContent="";
-
 $("enemy").className="";
-
-$("score").textContent=s.xp+" XP";
-
-$("status").textContent=s.mode==="first"
-
-?"初回 "+Math.min(s.pos+1,s.queue.length)+"/"+s.queue.length
-
-:"復習バトル "+Math.min(s.pos+1,s.queue.length)+"/"+s.queue.length;
-
-if(s.phase==="done"){
-
-$("enemy").textContent="🏆";
-
-$("word").textContent="完全クリア！";
-
-$("note").textContent="苦手単語 0 語";
-
-save();
-
-return;
-
 }
-
-if(s.phase==="study"){
-
-$("enemy").textContent="📚";
-
-$("word").textContent="覚え直しタイム";
-
-$("answer").textContent=s.queue.map(i=>s.words[i].join(" — ")).join("\n");
-
-$("note").textContent="この単語を全部覚えよう！";
-
-show("go",true);
-
-save();
-
-return;
-
-}
-
-const w=s.words[s.queue[s.pos]];
-
-$("word").textContent=w[0];
-
-$("enemy").textContent=faces[s.pos%5];
-
-if(s.phase==="attack"){
-
-show("attack",true);
-
-$("answer").textContent=w[1];
-
-$("note").textContent="正解！攻撃しよう！";
-
-}else if(s.phase==="answer"){
-
-$("answer").textContent=w[1];
-
-show("judge",true);
-
-$("bar").value=0;
-
-}else{
-
-show("show",true);
-
-show("pass",true);
-
-$("enemy").className="approach";
-
-deadline=Date.now()+7000;
-
-const tick=()=>{
-
-let left=Math.max(0,(deadline-Date.now())/1000);
-
+function clock(seconds,end){
+clearInterval(timer);
+const token=epoch;
+deadline=Date.now()+seconds*1000;
+$("bar").max=seconds;
+function tick(){
+if(token!==epoch)return;
+const left=Math.max(0,(deadline-Date.now())/1000);
 $("bar").value=left;
-
-$("clock").textContent=Math.ceil(left)+" 秒";
-
-if(left<=0)reveal();
-
-};
-
+$("clock").textContent="残り "+Math.ceil(left)+" 秒";
+if(left<=0){
+clearInterval(timer);
+end();
+}
+}
 timer=setInterval(tick,100);
-
 tick();
-
 }
-
-save();
-
-}
-
-function batch(){
-
-if(!s.remaining.length){
-
-s.phase="done";
-
-render();
-
-return;
-
-}
-
-s.queue=s.remaining.splice(0,10);
-
-s.pos=0;
-
-s.wrong=[];
-
-s.mode="review";
-
-s.phase="study";
-
-render();
-
-}
-
-function advance(ok){
-
-if(!ok)s.wrong.push(s.queue[s.pos]);
-
-s.pos++;
-
-if(s.pos<s.queue.length){
-
-s.phase="question";
-
-render();
-
-return;
-
-}
-
-if(s.mode==="first"){
-
-s.remaining=s.wrong.slice();
-
-batch();
-
-}else if(s.wrong.length){
-
-s.queue=s.wrong.slice();
-
-s.wrong=[];
-
-s.pos=0;
-
-s.phase="study";
-
-render();
-
-}else{
-
-batch();
-
-}
-
-}
-
-$("show").onclick=reveal;
-
-$("yes").onclick=()=>{
-
-s.phase="attack";
-
-render();
-
-};
-
-$("no").onclick=()=>advance(false);
-
-$("pass").onclick=()=>advance(false);
-
-$("attack").onclick=()=>{
-
-if(s.phase!=="attack")return;
-
-show("attack",false);
-
-s.xp+=100;
-
-$("score").textContent=s.xp+" XP";
-
-$("enemy").textContent="😵💥";
-
-$("enemy").className="dead";
-
-$("note").textContent="ウェーイ！100 XP GET！";
-
-try{
-
-const v=new SpeechSynthesisUtterance("ウォー！");
-
-v.lang="ja-JP";
-
-v.pitch=.6;
-
-speechSynthesis.speak(v);
-
-}catch(e){}
-
-setTimeout(()=>advance(true),600);
-
-};
-
-$("go").onclick=()=>{
-
-s.phase="question";
-
-render();
-
-};
-
-$("pause").onclick=()=>{
-
+function render(){
 stop();
-
+busy=false;
+hintShown=false;
+page("game");
+clearControls();
+$("pause").disabled=false;
+$("bar").max=7;
+$("bar").value=7;
+$("status").textContent="STAGE "+selected+" ｜ "+(s.mode==="first"?"初回":"苦手バトル")+" "+Math.min(s.pos+1,s.queue.length)+"/"+s.queue.length;
+$("weak").textContent="クリア済み "+s.cleared.length+" / 100語 ・ 残り "+(100-s.cleared.length)+"語";
+if(s.phase==="done"){
+$("enemy").textContent="🏆";
+$("word").textContent="完全クリア！";
+$("note").textContent="100語達成！ 苦手ゼロ！";
 save();
-
-show("game",false);
-
-show("setup",true);
-
-show("resume",true);
-
-};
-
-$("demo").onclick=()=>start(demo);
-
-$("start").onclick=()=>{
-
-let words=$("data").value.trim().split(/\n/).map(l=>l.split(/[,，\t]/).map(x=>x.trim())).filter(a=>a.length>=2&&a[0]&&a[1]).map(a=>[a[0],a.slice(1).join("、")]);
-
-if(!words.length){
-
-alert("単語と意味を入力してください");
-
 return;
-
 }
-
-start(words.slice(0,100));
-
-};
-
-try{
-
-if(localStorage.getItem(key))show("resume",true);
-
-}catch(e){}
-
-$("resume").onclick=()=>{
-
-try{
-
-s=JSON.parse(localStorage.getItem(key));
-
+if(s.phase==="study"){
+$("enemy").textContent="📚";
+$("word").textContent="覚え直しタイム";
+$("answer").textContent=s.queue.map(i=>{
+const w=banks[selected][i];
+return w[1]+" — "+w[2];
+}).join("\n\n");
+$("note").textContent="この"+s.queue.length+"問を覚えて再挑戦！";
+show("go",true);
+save();
+return;
+}
+const w=current();
+$("word").textContent=w[1];
+$("enemy").textContent=faces[s.queue[s.pos]%faces.length];
+if(s.phase==="attack"){
+$("answer").textContent=w[2];
+$("note").textContent="正解！ 攻撃しよう！";
+show("attack",true);
+}else if(s.phase==="wrong"){
+$("answer").textContent=w[2];
+$("note").textContent="覚えてから次へ進もう";
+if(selected===17){
+show("hint",true);
+$("hinttext").textContent=w[3];
+$("example").textContent=w[4];
+}
+show("next",true);
+}else if(s.phase==="answer"){
+$("answer").textContent=w[2];
+show("judge",true);
+$("bar").value=0;
+}else{
+$("enemy").className="approach";
+show("pass",true);
+if(selected===1){
+show("show",true);
+clock(7,reveal);
+}else{
+makeOptions(w);
+clock(3,displayHint);
+}
+}
+save();
+}
+function reveal(){
+if(s.phase!=="question")return;
+s.phase="answer";
 render();
-
-}catch(e){
-
-alert("保存データを読み込めません");
-
 }
-
+function different(a,b){
+if(a===b)return false;
+const aa=a.split(/[・、／]/);
+const bb=b.split(/[・、／]/);
+return !aa.some(x=>bb.some(y=>x===y||(x.length>=3&&y.includes(x))||(y.length>=3&&x.includes(y))));
+}
+function makeOptions(w){
+let others=shuffle(banks[17].map(x=>x[2]));
+const choices=[w[2]];
+for(const value of others){
+if(choices.every(x=>different(x,value)))choices.push(value);
+if(choices.length===4)break;
+}
+shuffle(choices).forEach(value=>{
+const b=document.createElement("button");
+b.textContent=value;
+b.onclick=()=>{
+if(s.phase!=="question")return;
+if(value===w[2]){
+s.phase="attack";
+render();
+}else wrongAnswer();
 };
-
+$("options").appendChild(b);
+});
+}
+function displayHint(){
+if(s.phase!=="question"||selected!==17)return;
+hintShown=true;
+const w=current();
+$("hinttext").textContent="💡 "+w[3];
+$("example").textContent=w[4];
+show("hint",true);
+readHint();
+}
+function readHint(){
+const w=current();
+const token=epoch;
+clearInterval(timer);
+cancelVoice();
+if(!profile.sound||!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+if(s.phase==="question")clock(5,wrongAnswer);
+return;
+}
+$("clock").textContent="🔊 ヒント読み上げ中";
+let finished=false;
+function done(){
+if(finished||token!==epoch)return;
+finished=true;
+clearTimeout(voiceTimer);
+if(s.phase==="question")clock(5,wrongAnswer);
+else $("clock").textContent="";
+}
+try{
+const ja=new SpeechSynthesisUtterance(w[3]);
+ja.lang="ja-JP";
+ja.rate=1.05;
+const en=new SpeechSynthesisUtterance(w[4]);
+en.lang="en-US";
+en.rate=.95;
+en.onend=done;
+en.onerror=done;
+ja.onend=()=>{
+if(!finished&&token===epoch)speechSynthesis.speak(en);
+};
+ja.onerror=()=>{
+if(!finished&&token===epoch)speechSynthesis.speak(en);
+};
+speechSynthesis.speak(ja);
+voiceTimer=setTimeout(()=>{
+if(token!==epoch||finished)return;
+finished=true;
+try{speechSynthesis.cancel()}catch(e){}
+if(s.phase==="question")clock(5,wrongAnswer);
+},12000);
+}catch(e){done()}
+}
+function wrongAnswer(){
+if(s.phase!=="question"&&s.phase!=="answer")return;
+s.phase="wrong";
+render();
+}
+function batch(){
+if(!s.remaining.length){
+s.phase="done";
+render();
+return;
+}
+s.queue=s.remaining.splice(0,10);
+s.pos=0;
+s.wrong=[];
+s.mode="review";
+s.phase="study";
+render();
+}
+function advance(ok){
+const i=s.queue[s.pos];
+if(ok){
+if(!s.cleared.includes(i)){
+s.cleared.push(i);
+refreshDay();
+profile.money++;
+profile.total++;
+profile.daily++;
+}
+}else{
+if(!s.wrong.includes(i))s.wrong.push(i);
+}
+s.pos++;
+if(s.pos<s.queue.length){
+s.phase="question";
+render();
+return;
+}
+if(s.mode==="first"){
+s.remaining=s.wrong.slice();
+batch();
+}else if(s.wrong.length){
+s.queue=shuffle(s.wrong);
+s.wrong=[];
+s.pos=0;
+s.phase="study";
+render();
+}else batch();
+}
+function attack(){
+if(s.phase!=="attack"||busy)return;
+busy=true;
+show("attack",false);
+$("pause").disabled=true;
+$("book").disabled=true;
+$("enemy").textContent={normal:"😵💥",gold:"🤪⚔️",thunder:"😵⚡",fire:"🥴🔥"}[profile.weapon];
+$("enemy").className="dead";
+$("note").textContent="ウェーーイ！！ ＋1ママ！";
+if(profile.sound){
+try{
+speechSynthesis.cancel();
+const v=new SpeechSynthesisUtterance("ウェーーイ！");
+v.lang="ja-JP";
+v.rate=.85;
+v.pitch=.7;
+speechSynthesis.speak(v);
+}catch(e){}
+}
+animationTimer=setTimeout(()=>{
+busy=false;
+advance(true);
+},1500);
+}
+function equip(name,need){
+if(profile.total<need){
+$("shopnote").textContent="あと"+(need-profile.total)+"ママで解放！";
+return;
+}
+profile.weapon=name;
+$("shopnote").textContent="新しい武器を装備しました！";
+header();
+save();
+}
+$("start1").onclick=()=>start(1);
+$("start17").onclick=()=>start(17);
+$("resume1").onclick=()=>resume(1);
+$("resume17").onclick=()=>resume(17);
+$("show").onclick=reveal;
+$("pass").onclick=wrongAnswer;
+$("yes").onclick=()=>{
+if(s.phase!=="answer")return;
+s.phase="attack";
+render();
+};
+$("no").onclick=wrongAnswer;
+$("attack").onclick=attack;
+$("next").onclick=()=>{
+if(s.phase==="wrong")advance(false);
+};
+$("go").onclick=()=>{
+if(s.phase!=="study")return;
+s.phase="question";
+render();
+};
+$("readhint").onclick=()=>{
+if(selected===17&&(s.phase==="wrong"||(s.phase==="question"&&hintShown)))readHint();
+};
+$("pause").onclick=home;
+$("shop").onclick=()=>page("store");
+$("back").onclick=home;
+$("normal").onclick=()=>equip("normal",0);
+$("gold").onclick=()=>equip("gold",30);
+$("thunder").onclick=()=>equip("thunder",60);
+$("fire").onclick=()=>equip("fire",100);
+$("sound").onclick=()=>{
+profile.sound=!profile.sound;
+cancelVoice();
+header();
+save();
+};
+$("book").onclick=()=>{
+if(busy||profile.money<300)return;
+stop();
+page("reward");
+};
+$("redeem").onclick=()=>{
+if(profile.money<300)return;
+if(!confirm("ママと本1冊を引き換えますか？"))return;
+profile.money-=300;
+profile.tickets++;
+save();
+alert("🎉 本1冊交換完了！");
+home();
+};
+$("cancelReward").onclick=home;
+home();
 </script>
-
 </body>
-
 </html>
