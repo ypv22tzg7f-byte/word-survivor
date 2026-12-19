@@ -21,7 +21,7 @@
 <h2>相棒を選ぼう！</h2><div id="pets" class="grid"></div><small id="petcount"></small>
 <div class="panel"><h2>熟語の出題設定</h2><button id="hintbtn">ヒント ON</button><small><span id="hintnote"></span></small></div><h2>ステージ選択｜全15ステージ</h2><p>英単語 10 ・ 熟語 3 ・ 総合 2</p><button id="jump">総合確認へ ↓</button><div id="stages"></div>
 <div id="summary" class="panel"><h2>14・15　銀河の総合確認</h2><p id="allcount"></p><label>次回の確認日 <input type="date" id="checkdate"></label><button id="startall" class="primary wide">14　英単語 1,000問 総合確認</button><button id="resumeall" hidden>英単語の続きから</button><button id="startidioms" class="primary wide">15　熟語 300問 総合確認</button><button id="resumeidioms" hidden>熟語の続きから</button></div>
-<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><p id="storagewarn"></p><details id="recovery" class="panel"><summary>保護者用：学習記録の引き継ぎ・復元</summary><p>記録はこの端末内に保存されます。</p><button id="backupout">今の記録をコピー</button><button id="backupin">コピーした記録を復元</button><button id="findold">端末内の旧記録を確認</button><textarea id="recordtext" hidden style="width:98%;height:100px" placeholder="引き継ぎコード"></textarea><div id="recoverymsg" aria-live="polite"></div><div id="oldrecords"></div><details style="margin-top:15px"><summary>失った記録を保護者が手動で戻す</summary><p>以前の記録が見つからないときだけ。現在の残高に、失った分を追加します。</p><label>追加するママポイント <input id="restorepoints" type="number" min="0" max="1000000" value="0" style="width:90px"></label><p><label>追加するカード <input id="restorecards" type="number" min="0" max="100000" value="0" style="width:75px"></label> <label>キラ <input id="restoreshiny" type="number" min="0" max="100000" value="0" style="width:75px"></label></p><p>以前獲得した相棒を選択</p><div id="restorepets" class="grid"></div><button id="restoreapply" class="primary">選んだ記録を追加する</button></details></details><button id="copycode">HTMLコードを全部コピー</button><textarea id="sourcebox" hidden readonly style="width:98%;height:180px"></textarea>
+<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><p id="storagewarn"></p><details id="recovery" class="panel"><summary>保護者用：学習記録の引き継ぎ・復元</summary><p>記録はこの端末内に保存されます。</p><button id="backupout">今の記録をコピー</button><button id="backupin">コピーした記録を復元</button><button id="findold">端末内の旧記録を確認</button><textarea id="recordtext" hidden style="width:98%;height:100px" placeholder="引き継ぎコード"></textarea><div id="recoverymsg" aria-live="polite"></div><div id="oldrecords"></div></details><button id="copycode">HTMLコードを全部コピー</button><textarea id="sourcebox" hidden readonly style="width:98%;height:180px"></textarea>
 </section>
 <section id="game" hidden>
 <div class="stats"><span id="stage"></span><span id="group"></span></div><div class="stats"><span id="clearcount"></span><span id="remaining"></span></div><div class="bar"><div id="fill"></div></div>
@@ -1489,17 +1489,9 @@ function recoveryCandidates(){
 $("backupout").onclick=async()=>{const raw=JSON.stringify({profile:P,sessions});const t=$("recordtext");t.hidden=false;t.value=raw;t.focus();t.select();try{await navigator.clipboard.writeText(raw);$("recoverymsg").textContent="記録をコピーしました。"}catch(e){$("recoverymsg").textContent="表示された記録をすべてコピーしてください。"}};
 $("backupin").onclick=()=>{const t=$("recordtext");if(t.hidden){t.hidden=false;t.focus();$("recoverymsg").textContent="引き継ぎコードを貼り付けて、もう一度復元を押してください。";return}restoreRecord(t.value)};
 $("findold").onclick=recoveryCandidates;
-function showRestorePets(){const box=$("restorepets");box.replaceChildren();pets.forEach((p,i)=>{if(unlocked().includes(i))return;const b=el("label");const ch=el("input");ch.type="checkbox";ch.value=String(i);b.append(creature(i,false,false),ch,el("span",p[0]));box.append(b)})}
-$("restoreapply").onclick=()=>{const vals=["restorepoints","restorecards","restoreshiny"].map(id=>$ (id).value);if(!vals.every(n=>validNumber(n))){$("recoverymsg").textContent="0以上の整数を入力してください。";return}
- const [m,c,k]=vals.map(Number),ids=[...$("restorepets").querySelectorAll("input:checked")].map(x=>Number(x.value)).filter(i=>pets[i]&&!unlocked().includes(i));if(!m&&!c&&!k&&!ids.length){$("recoverymsg").textContent="戻す記録を選んでください。";return}
- if(!confirm("失った記録を追加しますか？ "+m+"ママ、カード"+c+"枚、キラ"+k+"枚、相棒"+ids.length+"体。現在の学習記録はそのまま残ります。"))return;
- if(!snapshotRecovery())return;
- P.money+=m;P.total+=m;P.cards+=c;P.shiny+=k;ids.forEach(i=>P.hatches.push({pet:i,rare:i>=10?"legend":"normal",egg:"rainbow",date:dateKey(),restored:true}));save();home();showRestorePets();
- ["restorepoints","restorecards","restoreshiny"].forEach(id=>$(id).value="0");$("recovery").open=true;$("recoverymsg").textContent="記録を追加しました。";
-};
-load();home();showRestorePets();$("boot").hidden=true;
+load();home();$("boot").hidden=true;
 })();
 </script>
 </body>
 </html>
-<!-- V11 END 1300 | recovery tools -->
+<!-- V11 END 1300 | backup tools -->
