@@ -3,140 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORD SURVIVOR V8</title>
+<title>WORD SURVIVOR V9</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#28465a,#081522 75%);color:white;font:16px system-ui;text-align:center;min-height:100vh;padding:12px}
+body{margin:0;background:radial-gradient(ellipse at top,#29495b,#091725 75%);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:12px;min-height:100vh}
 main{max-width:540px;margin:auto}
-h1{font-size:25px;color:#b4ffbc}
-h2{font-size:21px}
+h1{font-size:25px;color:#baffc9}
+h2{font-size:20px}
 p{margin:8px 0}
-button{font:inherit;font-weight:bold;border:0;border-radius:13px;padding:12px;min-height:44px;background:#304c60;color:white;cursor:pointer;margin:4px;touch-action:manipulation}
+small{color:#c4dce5}
+button{font:inherit;font-weight:bold;background:#28485c;color:white;border:0;border-radius:13px;padding:12px;min-height:44px;margin:4px;touch-action:manipulation;cursor:pointer}
 button:disabled{opacity:.4}
-.primary{background:linear-gradient(135deg,#bfff96,#65e6b7);color:#123a2c}
-.good{background:#168959}
-.bad{background:#a34656}
-.wide{width:95%}
-.panel{background:#173042;border:1px solid #3d5b70;border-radius:18px;padding:13px;margin:12px 0}
+.primary{background:linear-gradient(125deg,#c8ff98,#65e5b6);color:#17362a}
+.good{background:#18945d}
+.bad{background:#a44655}
+.wide{width:96%}
+.panel{background:#163345;border:1px solid #3b5d6d;border-radius:16px;padding:12px;margin:10px 0}
 [hidden]{display:none!important}
-.wallet{display:flex;justify-content:space-around;font-size:13px}
-.wallet strong{display:block;color:#ffdc79;font-size:24px}
-#pets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.petbutton{padding:5px;font-size:11px;background:#203c4e;border:2px solid transparent;min-width:0}
-.chosen{border-color:#aaff88;box-shadow:0 0 15px #aaff8855}
-.petbutton .creature{transform:scale(.52);margin:-24px auto}
-.creature{--skin:#ffc85c;--shade:#b57630;position:relative;width:110px;height:126px;margin:auto;filter:drop-shadow(0 10px 7px #0006)}
-.body{position:absolute;left:15%;width:70%;height:53%;bottom:0;border-radius:48%;background:radial-gradient(circle at 35% 20%,#ffffff99,transparent 42%),linear-gradient(145deg,var(--skin),var(--shade));box-shadow:inset -7px -5px 10px #0003}
-.head{position:absolute;width:96%;height:72%;top:8%;left:2%;border-radius:48% 48% 43% 43%;background:radial-gradient(ellipse at 32% 18%,#ffffffaa,transparent 45%),linear-gradient(145deg,var(--skin),var(--shade));box-shadow:inset -7px -7px 12px #0003;z-index:2}
-.ear{position:absolute;width:32%;height:43%;top:0;background:linear-gradient(135deg,var(--skin),var(--shade));border-radius:70% 15% 45% 45%;transform:rotate(-25deg)}
-.ear.right{right:0;transform:rotate(25deg) scaleX(-1)}
-.eye{position:absolute;top:35%;width:31%;height:36%;background:radial-gradient(circle at 36% 22%,white 0 10%,transparent 11%),radial-gradient(circle at 65% 75%,#7ad9d0 0 8%,#172937 35%,#050e16 65%);border:3px solid #fff5db;border-radius:48%;box-shadow:0 3px 5px #0006}
-.eye.left{left:12%}
-.eye.right{right:12%}
-.muzzle{position:absolute;width:42%;height:25%;left:29%;bottom:7%;background:#fff1cf;border-radius:50%;box-shadow:inset 0 -4px 5px #d99a6a77}
-.muzzle:after{content:"";position:absolute;width:14px;height:8px;background:#653e40;left:calc(50% - 7px);top:3px;border-radius:50%}
-.cheek{position:absolute;width:14px;height:9px;background:#ffabb3aa;top:68%;border-radius:50%;filter:blur(1px)}
-.cheek.left{left:7%}
-.cheek.right{right:7%}
-.foot{position:absolute;bottom:-3px;left:15%;width:28%;height:17%;border-radius:50%;background:linear-gradient(150deg,var(--skin),var(--shade));z-index:3}
-.foot.right{left:auto;right:15%}
-.creature[data-type="0"] .ear{height:25%;width:25%;top:2%;left:35%;transform:rotate(-20deg)}
-.creature[data-type="0"] .ear.right{display:none}
-.creature[data-type="0"] .muzzle{background:#ff9847;height:17%;bottom:14%}
-.creature[data-type="0"] .muzzle:after{display:none}
-.creature[data-type="1"] .ear{border-radius:50%;height:35%;top:0}
-.creature[data-type="1"] .head{border-radius:55%}
-.creature[data-type="3"] .ear{height:60%;border-radius:45%;transform:rotate(28deg)}
-.creature[data-type="3"] .ear.right{transform:rotate(-28deg)}
-.creature[data-type="4"] .ear{background:linear-gradient(#fff3bc,#c0a568);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
-.creature[data-type="5"] .ear{display:none}
-.creature[data-type="5"] .muzzle{background:orange;height:13%}
-.creature[data-type="6"] .eye{border-width:6px}
-.creature[data-type="7"] .ear{display:none}
-.creature[data-type="7"] .body{background:repeating-conic-gradient(#27684b 0 25%,#78bd76 25% 50%);background-size:24px 24px}
-.creature[data-type="9"] .head{border-radius:25%;background:linear-gradient(145deg,#e3fcff,#628599)}
-.creature[data-type="9"] .eye{border:0;background:radial-gradient(circle,#c0fff9,#19d7e9);box-shadow:0 0 12px cyan}
-.creature[data-type="9"] .muzzle{background:#34566c}
-.creature[data-type="9"] .ear{border-radius:12px}
-.creature.rare{filter:drop-shadow(0 0 12px #ffdc6a)}
-.creature.legend{transform:scale(1.25);filter:drop-shadow(0 0 16px #ba8cff)}
-.accessory{position:absolute;z-index:6;left:50%;top:0;transform:translateX(-50%);font-size:31px}
-.accessory.face{top:36%}
-.accessory.bodypart{top:65%}
-.accessory.muscle{top:65%;width:130%;display:flex;justify-content:space-between;animation:flex .4s infinite alternate}
-@keyframes flex{to{transform:translateX(-50%) scale(1.15)}}
-.status{display:flex;justify-content:space-between;font-weight:bold;font-size:14px}
-.progress{height:8px;background:#274357;border-radius:20px;overflow:hidden;margin:8px 0}
-#fill{height:100%;background:#9af3bc;transition:width .2s}
-#arena{height:165px;background:radial-gradient(ellipse at bottom,#456d6455,transparent 70%),#102838;border-radius:18px;display:flex;align-items:center;justify-content:space-evenly;position:relative;overflow:hidden}
-#eggbox{min-width:100px}
-.egg{width:75px;height:106px;border-radius:49% 49% 46% 46%/65% 65% 35% 35%;margin:auto;position:relative;box-shadow:inset -8px -11px 15px #0006,inset 7px 9px 13px #fff8,0 8px 20px #0006}
-.rainbow{background:conic-gradient(#ff769c,#ffdf73,#86efb1,#74caff,#b38aff,#ff769c)}
-.fire{background:radial-gradient(ellipse at 30% 20%,#fff7c1,#ffbb42 25%,#f67331 50%,#aa2449)}
-.ice{background:repeating-linear-gradient(130deg,#cbffff,#68d7fa 20%,#367bc4 30%)}
-.star{background:radial-gradient(circle at 20% 20%,white 0 2%,transparent 4%),radial-gradient(circle at 70% 70%,white 0 3%,transparent 5%),linear-gradient(140deg,#aa85e9,#283a79)}
-.forest{background:repeating-radial-gradient(ellipse at 30% 20%,#c4ffd4 0 5%,#63c592 10% 15%,#137b59 20% 25%)}
-.gold{background:conic-gradient(#a26712,#fffac0,#edbd48,#fce8ac,#a26712)}
-.galaxy{width:95px;height:132px;background:conic-gradient(#fdf7b9,#ff879f,#a68bff,#69dfff,#b8ffcb,#fdf7b9);box-shadow:inset -8px -11px 15px #0006,inset 7px 9px 13px #fff8,0 0 30px #ddbbff}
-.crack{position:absolute;inset:4px;background:#3c263a;clip-path:polygon(44% 0,52% 23%,42% 29%,58% 40%,48% 47%,62% 61%,53% 66%,70% 85%,63% 85%,45% 67%,53% 61%,38% 46%,50% 39%,34% 29%,43% 22%);z-index:1}
-.peek{position:absolute;top:34%;left:15%;right:15%;background:#203142;border-radius:45%;height:25%;z-index:3;display:flex;align-items:center;justify-content:center;gap:5px}
-.peek i{width:12px;height:15px;border-radius:50%;background:radial-gradient(circle,#132136 35%,#64d6cd 40%,white 65%)}
-.eggfeet{position:absolute;bottom:-4px;left:4%;right:4%;display:flex;justify-content:space-between}
-.eggfeet i{width:25px;height:15px;border-radius:50%;background:linear-gradient(#ffd17b,#e58a33)}
-#bubble{position:absolute;top:6px;left:6px;color:#164c32;background:#e6ffe5;border-radius:12px;padding:5px 10px;font-weight:bold;font-size:13px;z-index:8}
-.jump{animation:jump .45s}
-.shake{animation:shake .5s}
-@keyframes jump{50%{transform:translateY(-15px) rotate(-6deg)}}
-@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
-#word{font-size:34px;font-weight:900;overflow-wrap:anywhere;margin:5px}
-#wordno{font-size:12px;color:#9dc3ce}
-.question{background:#0d2334;border:1px solid #35576d;border-radius:15px;margin-top:8px;padding:9px}
-#answer{min-height:30px;font-size:20px;color:#ffedaa;font-weight:bold;margin:8px 0}
-#options button{display:block;width:98%;text-align:left;margin:5px auto;padding:10px 13px;font-size:15px}
-#hint{background:#474135;color:#fff4ba;border-radius:12px;padding:9px;margin:8px 0;font-size:14px}
-#clock{height:19px;font-size:13px;color:#b6ccd7;text-align:right}
-#feedback{font-weight:bold;color:#c9ffbc;min-height:20px;font-size:14px}
-.actions{display:flex}
+.wallet,.stats,.actions{display:flex;gap:7px;justify-content:space-between}
+.wallet strong{display:block;font-size:24px;color:#ffda7e}
 .actions button{flex:1}
-#pause{background:transparent;border:1px solid #526c7e;font-size:13px}
-.studyrow{display:flex;justify-content:space-between;gap:8px;background:#244252;padding:10px;margin:5px 0;border-radius:9px;text-align:left}
-.studyrow span{color:#fff0b4}
-#items,#collectiongrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-#items button{font-size:13px}
-#resultbanner{background:radial-gradient(ellipse,#5d6339,#183244);padding:18px;border-radius:18px}
-#resultbanner h2{color:#ffe285}
-.hatch{animation:hatch 1.4s ease-out}
-@keyframes hatch{0%{transform:scale(.1);filter:brightness(3)}65%{transform:scale(1.2)}100%{transform:scale(1)}}
-small{color:#b0c7d6}
+.stats{font-weight:bold;font-size:14px}
+.bar{background:#2a4356;height:8px;border-radius:10px;overflow:hidden;margin:8px 0}
+#fill{height:100%;background:#a4ffba;transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.petbutton{font-size:12px;padding:5px;border:2px solid transparent;margin:0}
+.chosen{border-color:#adff99}
+.pet{position:relative;width:138px;height:138px;margin:auto}
+.pet canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px #0005)}
+.petbutton .pet,.colcard .pet{width:86px;height:86px;max-width:100%}
+.rare canvas{filter:drop-shadow(0 0 9px #ffe17e)}
+.legend canvas{filter:drop-shadow(0 0 15px #c19aff)}
+.decor{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:32px;pointer-events:none}
+.decor.face{top:32%}
+.decor.bodypart{top:65%}
+.decor.muscle{top:60%;width:120%;display:flex;justify-content:space-between;animation:flex .4s alternate infinite}
+@keyframes flex{to{transform:translateX(-50%) scale(1.15)}}
+#arena{height:184px;background:radial-gradient(ellipse at bottom,#51927e55,transparent 65%),#102a3b;border:1px solid #31596a;border-radius:16px;display:flex;align-items:center;justify-content:space-evenly;position:relative;overflow:hidden}
+#buddy,#eggbox{flex:1;min-width:0}
+#eggbox canvas{width:140px;height:140px;max-width:100%;display:block;margin:auto}
+#eggbox small{display:block;font-size:11px}
+#bubble{position:absolute;top:5px;left:5px;background:#edfff0;color:#1e5140;padding:5px 8px;border-radius:10px;font-size:13px;font-weight:bold}
+.peck{animation:peck .4s}
+.shake{animation:shake .5s}
+.burst{animation:burst .8s}
+@keyframes peck{40%{transform:translateX(24px) rotate(15deg)}}
+@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes burst{40%{transform:scale(1.14) rotate(-12deg);filter:brightness(1.5)}}
+#clock{height:19px;font-size:12px;text-align:right;color:#c6d8df}
+.question{background:#102638;border:1px solid #365d70;border-radius:14px;padding:8px;margin-top:6px}
+#word{font-size:34px;font-weight:900;overflow-wrap:anywhere}
+#wordno{font-size:12px;color:#b3d9e1}
+#pronounce{font-size:13px;padding:4px;min-height:32px;background:transparent}
+#answer{min-height:26px;font-size:20px;color:#fff1b0;font-weight:bold;margin:7px 0}
+#options button{width:97%;display:block;text-align:left;margin:5px auto;padding:9px 12px}
+#hint{background:#4b4432;border-radius:10px;color:#fff0b2;padding:8px;margin:5px 0;font-size:14px}
+#feedback{min-height:20px;color:#c6ffbe;font-size:14px;font-weight:bold}
+#pause{background:transparent;border:1px solid #526d80;font-size:13px}
+.studyrow{display:flex;justify-content:space-between;gap:10px;background:#254357;margin:5px 0;border-radius:10px;padding:10px;text-align:left}
+.studyrow span{color:#ffecad}
+#items{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#items button{font-size:13px;border:1px solid #4b6b79}
+.level{color:#ffdf8a;font-size:12px}
+.high{background:linear-gradient(135deg,#65512e,#254052)}
+.itemicon{font-size:29px}
+.colcard{background:#233d50;padding:5px;font-size:11px;border-radius:12px}
+#resultbanner{background:radial-gradient(ellipse,#62643b,#163445);padding:15px;border-radius:16px}
+#resultbanner h2{color:#ffe389}
+.hatch{animation:birth 1.5s ease-out}
+@keyframes birth{0%{transform:scale(.1);filter:brightness(3)}65%{transform:scale(1.2)}}
+@media(max-height:700px){
+#arena{height:155px}
+.pet{height:116px;width:116px}
+#eggbox canvas{width:115px;height:115px}
+}
 </style>
 </head>
 <body>
 <main>
 
 <section id="home">
-<h1>WORD SURVIVOR V8</h1>
+<h1>WORD SURVIVOR V9</h1>
 <div class="panel">
 <div class="wallet">
-<div>ママポイント<strong id="money">0</strong></div>
-<div>カード / キラ<strong id="cards">0 / 0</strong></div>
-<div>今日のクリア<strong id="daily">0/300</strong></div>
+<div>ママポイント<strong id="money"></strong></div>
+<div>カード / キラ<strong id="cards"></strong></div>
+<div>今日のクリア<strong id="daily"></strong></div>
 </div>
 <p id="booknote"></p>
 <button id="book" class="primary wide" hidden>本1冊と交換する</button>
 </div>
 <h2>相棒を選ぼう！</h2>
-<div id="pets"></div>
+<div id="pets" class="grid"></div>
+<small id="petcount"></small>
+
 <h2>ステージ選択</h2>
 <div id="stages"></div>
+
 <div class="panel">
-<h2>銀河の総合確認ステージ</h2>
+<h2>銀河の総合確認</h2>
 <p id="allcount"></p>
-<p>次回の確認日</p>
-<input id="checkdate" type="date">
-<br>
+<label>次回の確認日 <input type="date" id="checkdate"></label>
 <button id="startall" class="primary wide">全ステージ確認</button>
 <button id="resumeall" hidden>総合確認の続きから</button>
 </div>
+
 <button id="shopbtn">カードショップ</button>
 <button id="collectionbtn">相棒図鑑</button>
 <button id="soundbtn">音声 ON</button>
@@ -144,33 +115,37 @@ small{color:#b0c7d6}
 </section>
 
 <section id="game" hidden>
-<div class="status">
+<div class="stats">
 <span id="stage"></span>
 <span id="group"></span>
 </div>
-<div class="status">
+<div class="stats">
 <span id="clearcount"></span>
 <span id="remaining"></span>
 </div>
-<div class="progress"><div id="fill"></div></div>
+
+<div class="bar"><div id="fill"></div></div>
 <div id="arena">
 <div id="buddy"></div>
 <div id="eggbox"></div>
 <div id="bubble" hidden></div>
 </div>
 <div id="clock"></div>
+
 <div class="question">
 <div id="wordno"></div>
 <div id="word"></div>
 <button id="pronounce">🔊 発音</button>
 </div>
+
 <div id="answer"></div>
 <div id="options"></div>
 <div id="hint" hidden>
 <div id="hinttext"></div>
 <div id="example"></div>
-<button id="readhint">🔊 ヒント再生</button>
+<button id="readhint">ヒント再生</button>
 </div>
+
 <div id="feedback"></div>
 <div class="actions">
 <button id="reveal" class="primary">答えを見る</button>
@@ -201,13 +176,13 @@ small{color:#b0c7d6}
 
 <section id="collection" hidden>
 <h1>相棒図鑑</h1>
-<div id="collectiongrid"></div>
+<div id="collectiongrid" class="grid"></div>
 <button id="colback">ホームへ</button>
 </section>
-
 </main>
 
 <script>
+
 const vocab=`last|続く
 affect|影響を与える
 claim|主張する
@@ -414,132 +389,187 @@ const banks={
 1:vocab.split("\n").map((x,i)=>[i+1,...x.split("|")]),
 17:idioms.split("\n").map((x,i)=>[i+1601,...x.split("|")])
 };
+
 const stages=Object.keys(banks);
 banks.all=stages.flatMap(n=>banks[n]);
 
 const pets=[
-["ピヨ・プレゼント","present","提示する","#ffda65","#e79a32","ピヨピヨ！"],
-["バウンスゲコ","bounce back","立ち直る","#90ed82","#32885a","ゲコゲコ！"],
-["ミャオ・リヴィール","reveal","明らかにする","#ffba81","#b66b40","にゃん！"],
-["パピー・アフェクト","affect","影響を与える","#e7ca9d","#a37854","ワンワン！"],
-["ファイヤードラコ","fire up","始動させる","#64d9c8","#267b90","ガオー！"],
-["アイス・カレント","current","現在の","#8ec2f3","#415e89","キュッキュッ！"],
-["セオリー・ホウ","theory","理論","#cba777","#826442","ホーホー！"],
-["タートル・エンシュア","ensure","確実にする","#9ee18e","#418465","うんしょ！"],
-["ミセス・パーチェス","purchase","購入する","#ffab60","#ce613d","お買い上げ！"],
-["スパーク・コンストラクト","construct","建設する","#c7e7ff","#657eaa","ピピピ！"]
+["ピヨ・プレゼント","present","提示する","#ffe075","#db952d","🐥"],
+["バウンスゲコ","bounce back","立ち直る","#9cef87","#348858","🐸"],
+["ミャオ・リヴィール","reveal","明らかにする","#ffbd81","#ae6943","🐱"],
+["パピー・アフェクト","affect","影響を与える","#ebcca1","#98663d","🐶"],
+["ファイヤードラコ","fire up","始動させる","#72e0ce","#298393","🐉"],
+["アイス・カレント","current","現在の","#9ac8f5","#365d88","🐧"],
+["セオリー・ホウ","theory","理論","#dab57e","#876040","🦉"],
+["タートル・エンシュア","ensure","確実にする","#a4e68e","#4d8351","🐢"],
+["ミセス・パーチェス","purchase","購入する","#ffb364","#c9673d","🦊"],
+["スパーク・コンストラクト","construct","建設する","#d3f3ff","#647d98","🤖"]
 ];
 
 const accessories=[
-["黄金の王冠","👑","head"],
-["星の王冠","🌟","head"],
-["目玉飛び出しメガネ","👀","face"],
-["タラコくちびる","👄","face"],
-["ぐるぐるメガネ","🥸","face"],
-["アフロヘア","🟠","head"],
-["温泉たまご帽","🥚","head"],
-["バネ帽子","🌀","head"],
-["鼻ちょうちん","🫧","face"],
-["筋肉パワー・マッスル","💪","muscle"],
-["チャンピオンベルト","🏆","bodypart"],
-["雷のマント","⚡","bodypart"],
-["ロケットブーツ","🚀","bodypart"],
-["炎の王冠","🔥","head"],
-["氷のティアラ","❄️","head"],
-["虹のオーラ","🌈","bodypart"],
-["金のコイン","🪙","bodypart"],
-["探検ぼうし","🧢","head"],
-["怪盗マスク","🦹","face"],
-["銀河ヘッドホン","🎧","head"]
+["黄金の王冠","👑","head",8],
+["星の王冠","🌟","head",6],
+["目玉飛び出しメガネ","👀","face",2],
+["タラコくちびる","👄","face",1],
+["ぐるぐるメガネ","🥸","face",2],
+["アフロヘア","🟠","head",3],
+["温泉たまご帽","🥚","head",1],
+["バネ帽子","🌀","head",3],
+["鼻ちょうちん","🫧","face",2],
+["筋肉パワー","💪","muscle",5],
+["チャンピオンベルト","🏆","bodypart",6],
+["雷のマント","⚡","bodypart",7],
+["ロケットブーツ","🚀","bodypart",8],
+["炎の王冠","🔥","head",9],
+["氷のティアラ","❄️","head",9],
+["虹のオーラ","🌈","bodypart",10],
+["金のコイン","🪙","bodypart",4],
+["探検ぼうし","🧢","head",1],
+["怪盗マスク","🦹","face",4],
+["銀河ヘッドホン","🎧","head",10]
 ];
 
-const eggs=["rainbow","fire","ice","star","forest","gold"];
-const eggNames={
-rainbow:"虹色の卵",
-fire:"炎の卵",
-ice:"氷の卵",
-star:"星空の卵",
-forest:"森の卵",
-gold:"黄金の卵",
-galaxy:"銀河の伝説の卵"
+const eggColors={
+rainbow:["虹色","#ff95c5","#8ee0ff","#ffe18b"],
+fire:["炎","#fff0a2","#ff9a3f","#bd3946"],
+ice:["氷","#e5ffff","#73cdff","#4775c1"],
+star:["星空","#ead6ff","#936cdb","#3b2b72"],
+forest:["森","#d7ffbc","#79d6a0","#2a7857"],
+gold:["黄金","#fff9bb","#e8ba43","#aa6b28"],
+galaxy:["銀河伝説","#ffe8ad","#b696ff","#5cb7df"]
 };
+
+const eggNames=[
+"無傷の卵",
+"最初のひび！",
+"目が見えた！",
+"口が見えた！",
+"手が出た！",
+"足が出た！",
+"しっぽが出た！",
+"頭が見えた！",
+"殻が大きく割れた！",
+"もうすぐ誕生！",
+"誕生！"
+];
 
 const $=id=>document.getElementById(id);
 const show=(id,v)=>$(id).hidden=!v;
+
+function el(tag,t,c){
+const e=document.createElement(tag);
+if(t!==undefined)e.textContent=t;
+if(c)e.className=c;
+return e;
+}
+
+const unique=a=>[...new Set(a)];
+
+function shuffle(a){
+a=[...a];
+for(let i=a.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
 const KEY="word-survivor-v8-inline";
 
 let P={
-money:0,total:0,daily:0,date:"",
-tickets:0,sound:true,pet:0,cards:0,shiny:0,
-owned:[],outfits:{},hatches:[],weak:{},
-due:{},completed:{},lastEgg:{},
+money:0,
+total:0,
+daily:0,
+date:"",
+tickets:0,
+sound:true,
+pet:0,
+cards:0,
+shiny:0,
+owned:[],
+outfits:{},
+hatches:[],
+weak:{},
+due:{},
+completed:{},
+lastEgg:{},
 checkDate:"2026-12-24"
 };
 
-let sessions={},selected="1",s=null;
-let timer,delay,voicecap,token=0,busy=false;
+let sessions={};
+let selected="1";
+let s=null;
+let timer,delay,voicecap;
+let token=0;
+let busy=false;
+let ac=null;
 
-function dateKey(d=new Date()){
-return [d.getFullYear(),
+const dateKey=(d=new Date())=>[
+d.getFullYear(),
 String(d.getMonth()+1).padStart(2,"0"),
-String(d.getDate()).padStart(2,"0")].join("-");
-}
+String(d.getDate()).padStart(2,"0")
+].join("-");
+
 function addDays(n){
 const d=new Date();
 d.setDate(d.getDate()+n);
 return dateKey(d);
 }
-function refreshDay(){
+
+function day(){
 if(P.date!==dateKey()){
 P.date=dateKey();
 P.daily=0;
 }
 }
+
 function save(){
 try{
-localStorage.setItem(KEY,JSON.stringify({profile:P,sessions}));
+localStorage.setItem(KEY,JSON.stringify({
+profile:P,
+sessions
+}));
 $("storagewarn").textContent="";
 }catch(e){
-$("storagewarn").textContent="学習記録を保存できません。";
+$("storagewarn").textContent="記録の保存ができません";
 }
 }
+
 function load(){
 try{
-const now=JSON.parse(localStorage.getItem(KEY));
-if(now){
-P={...P,...now.profile};
-sessions=now.sessions||{};
-return;
-}
-const old=JSON.parse(localStorage.getItem("word-survivor-v7"));
-if(old&&old.profile){
-P.money=Number(old.profile.money)||0;
-P.total=Number(old.profile.total)||P.money;
-P.tickets=Number(old.profile.tickets)||0;
-P.sound=old.profile.sound!==false;
-if(old.profile.date===new Date().toLocaleDateString("ja-JP")){
+const old=JSON.parse(localStorage.getItem(KEY));
+if(old){
+P={...P,...old.profile};
+sessions=old.sessions||{};
+}else{
+const v7=JSON.parse(localStorage.getItem("word-survivor-v7"));
+if(v7&&v7.profile){
+P.money=Number(v7.profile.money)||0;
+P.total=Number(v7.profile.total)||P.money;
+P.tickets=Number(v7.profile.tickets)||0;
+P.sound=v7.profile.sound!==false;
+if(v7.profile.date===new Date().toLocaleDateString("ja-JP")){
 P.date=dateKey();
-P.daily=old.profile.daily||0;
+P.daily=v7.profile.daily||0;
+}
 }
 }
 }catch(e){}
+
+Object.values(sessions).forEach(q=>{
+if(!q.rewardV9){
+q.cardSteps=Math.floor(q.cleared.length/20);
+q.rewardV9=true;
+}
+});
 }
 
-function shuffle(a){
-a=[...a];
-for(let i=a.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[a[i],a[j]]=[a[j],a[i]];
-}
-return a;
-}
-function unique(a){return [...new Set(a)]}
-function el(tag,text,cls){
-const d=document.createElement(tag);
-if(text!==undefined)d.textContent=text;
-if(cls)d.className=cls;
-return d;
-}
+const unlocked=()=>unique([
+0,...P.hatches.map(h=>h.pet)
+]).filter(i=>pets[i]);
+
 function stop(){
 token++;
 clearInterval(timer);
@@ -547,6 +577,7 @@ clearTimeout(delay);
 clearTimeout(voicecap);
 try{speechSynthesis.cancel()}catch(e){}
 }
+
 function speak(text,lang="ja-JP",rate=1,done){
 if(!P.sound||!window.speechSynthesis){
 if(done)done();
@@ -559,572 +590,1368 @@ u.rate=rate;
 u.onend=()=>done&&done();
 u.onerror=()=>done&&done();
 speechSynthesis.speak(u);
-}catch(e){if(done)done()}
+}catch(e){
+if(done)done();
 }
-function page(name){
-["home","game","result","shop","collection"].forEach(id=>show(id,id===name));
+}
+
+function audio(){
+if(!P.sound)return;
+try{
+const A=window.AudioContext||window.webkitAudioContext;
+if(!ac&&A)ac=new A();
+if(ac&&ac.state==="suspended")ac.resume().catch(()=>{});
+}catch(e){}
+}
+
+document.addEventListener("pointerdown",audio,{passive:true});
+
+function chirp(i){
+audio();
+if(!P.sound||!ac||ac.state!=="running")return;
+const f=i===0?
+1800+Math.random()*850:
+([0,480,980,700,550,1450,600,420,1100,1250][i]);
+
+for(let k=0;k<2+Math.floor(Math.random()*2);k++){
+const t=ac.currentTime+k*.09;
+const o=ac.createOscillator();
+const v=ac.createGain();
+o.type=i===9?"triangle":"sine";
+o.frequency.setValueAtTime(f*(1+k*.1),t);
+o.frequency.exponentialRampToValueAtTime(f*1.4,t+.04);
+o.frequency.exponentialRampToValueAtTime(f*.72,t+.08);
+v.gain.setValueAtTime(.001,t);
+v.gain.exponentialRampToValueAtTime(.07,t+.012);
+v.gain.exponentialRampToValueAtTime(.001,t+.085);
+o.connect(v);
+v.connect(ac.destination);
+o.start(t);
+o.stop(t+.09);
+}
+}
+
+function page(p){
+["home","game","result","shop","collection"].forEach(id=>show(id,id===p));
 window.scrollTo(0,0);
 }
-function creature(i,rare=false,equip=true){
-const p=pets[i];
-const d=el("div",undefined,"creature"+(rare?" rare":""));
-d.dataset.type=i;
-d.style.setProperty("--skin",p[3]);
-d.style.setProperty("--shade",p[4]);
-d.innerHTML='<div class="ear"></div><div class="ear right"></div><div class="body"></div><div class="head"><div class="eye left"></div><div class="eye right"></div><div class="cheek left"></div><div class="cheek right"></div><div class="muzzle"></div></div><div class="foot"></div><div class="foot right"></div>';
-const a=equip?accessories[P.outfits[i]]:null;
-if(a){
-const z=el("div",a[1],"accessory "+a[2]);
-if(a[2]==="muscle"){
-z.textContent="";
-z.append(el("span","💪"),el("span","💪"));
+
+function cv(){
+const c=el("canvas");
+c.width=c.height=200;
+return c;
 }
-d.append(z);
+
+function oval(g,x,y,rx,ry,a,b,rot=0){
+g.save();
+g.translate(x,y);
+g.rotate(rot);
+const d=g.createRadialGradient(
+-rx*.3,-ry*.3,1,0,0,Math.max(rx,ry)
+);
+d.addColorStop(0,a);
+d.addColorStop(1,b);
+g.fillStyle=d;
+g.beginPath();
+g.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+g.fill();
+g.restore();
+}
+
+function poly(g,pts,color){
+g.fillStyle=color;
+g.beginPath();
+g.moveTo(...pts[0]);
+pts.slice(1).forEach(p=>g.lineTo(...p));
+g.closePath();
+g.fill();
+}
+
+function line(g,pts,color,w=3){
+g.strokeStyle=color;
+g.lineWidth=w;
+g.lineCap="round";
+g.lineJoin="round";
+g.beginPath();
+g.moveTo(...pts[0]);
+pts.slice(1).forEach(p=>g.lineTo(...p));
+g.stroke();
+}
+
+function eye(g,x,y,r,col="#8d7647"){
+oval(g,x,y,r+3,r+5,"#fffaf0","#e0d6c8");
+oval(g,x,y,r,r+2,col,"#101923");
+oval(g,x-r*.15,y-r*.3,r*.65,r*.8,"#223541","#060918");
+oval(g,x-r*.35,y-r*.48,r*.24,r*.24,"#fff","#fff");
+}
+
+function petArt(g,i){
+
+const [name,en,ja,a,b]=pets[i];
+
+const O=(x,y,rx,ry,c=a,d=b,r=0)=>oval(g,x,y,rx,ry,c,d,r);
+const T=(p,c=a)=>poly(g,p,c);
+const E=(x,y,r,c)=>eye(g,x,y,r,c);
+
+O(100,181,62,8,"#61857d77","#0a182500");
+
+if(i===0){
+
+O(100,136,52,42);
+O(52,130,23,33,a,b,-.5);
+O(148,130,23,33,a,b,.5);
+O(78,174,19,9,"#ffbd60","#b66b25");
+O(122,174,19,9,"#ffbd60","#b66b25");
+O(100,78,54,51);
+O(96,26,10,19,a,b,-.4);
+O(108,28,8,15);
+E(77,78,13);
+E(123,78,13);
+O(66,101,11,6,"#ffbcac","#f9a078");
+O(134,101,11,6,"#ffbcac","#f9a078");
+T([[84,94],[116,94],[100,112]],"#f5a146");
+
+}else if(i===1){
+
+O(43,160,33,19);
+O(157,160,33,19);
+O(100,130,62,48);
+O(100,137,42,32,"#ecffb7","#aed379");
+O(100,80,65,38);
+O(60,48,27,30);
+O(140,48,27,30);
+E(60,48,17);
+E(140,48,17);
+line(g,[[68,91],[100,106],[132,91]],"#3c6943");
+
+}else if(i===2){
+
+O(146,137,14,42,a,b,.65);
+O(100,139,40,46);
+O(76,175,22,10);
+O(124,175,22,10);
+T([[44,74],[40,15],[88,45]]);
+T([[112,45],[160,15],[156,74]]);
+T([[49,55],[47,28],[75,48]],"#ecb2ad");
+T([[125,48],[153,28],[151,55]],"#ecb2ad");
+O(100,79,58,44);
+E(76,76,14,"#5ba991");
+E(124,76,14,"#5ba991");
+O(100,101,29,17,"#fff1d8","#ddb69b");
+T([[94,94],[106,94],[100,102]],"#8b5759");
+
+for(let k=0;k<3;k++){
+line(g,[[58,97+k*5],[30,94+k*8]],b,2);
+line(g,[[142,97+k*5],[170,94+k*8]],b,2);
+}
+
+}else if(i===3){
+
+O(144,145,14,37,a,b,.7);
+O(100,137,45,46);
+O(74,174,24,11);
+O(126,174,24,11);
+O(48,80,22,51,"#ba906a","#6b462e",.25);
+O(152,80,22,51,"#ba906a","#6b462e",-.25);
+O(100,78,53,46);
+E(78,75,14);
+E(122,75,14);
+O(100,106,34,25,"#fff3db","#dbc4a5");
+O(100,96,16,10,"#544441","#261d1b");
+O(100,123,10,13,"#ffb7bf","#d27184");
+
+}else if(i===4){
+
+T([[73,142],[18,62],[28,130],[45,109]],"#489da8");
+T([[127,142],[182,62],[172,130],[155,109]],"#489da8");
+O(153,150,14,35,a,b,.8);
+O(100,138,38,45);
+O(100,143,24,34,"#fff0b8","#cdb175");
+O(76,175,20,10);
+O(124,175,20,10);
+T([[59,54],[52,13],[86,43]],"#ffe6a8");
+T([[114,43],[148,13],[141,54]],"#ffe6a8");
+O(100,75,48,44);
+E(76,74,14,"#e9b849");
+E(124,74,14,"#e9b849");
+O(100,104,31,19,"#a9e7cb","#489c84");
+O(89,99,3,4,"#285c59","#285c59");
+O(111,99,3,4,"#285c59","#285c59");
+
+}else if(i===5){
+
+O(100,105,57,75,"#6385aa","#263852");
+O(100,125,42,51,"#fffef5","#cbd9e5");
+O(47,126,15,36,"#7798b7","#31516d",.5);
+O(153,126,15,36,"#7798b7","#31516d",-.5);
+O(79,178,20,9,"#ffbb60","#da7f2d");
+O(121,178,20,9,"#ffbb60","#da7f2d");
+O(76,68,23,27,"#fff9ea","#dce7ed");
+O(124,68,23,27,"#fff9ea","#dce7ed");
+E(77,69,11,"#82add7");
+E(123,69,11,"#82add7");
+T([[87,86],[113,86],[100,100]],"#f4a745");
+
+}else if(i===6){
+
+T([[44,64],[36,18],[78,44]]);
+T([[122,44],[164,18],[156,64]]);
+O(100,122,52,62);
+O(54,129,18,38,a,b,.3);
+O(146,129,18,38,a,b,-.3);
+O(100,134,36,38,"#ffe8bd","#be9969");
+O(76,178,18,8,"#edb65d","#a77937");
+O(124,178,18,8,"#edb65d","#a77937");
+O(100,70,59,47);
+O(72,68,30,34,"#ffe1b4","#ba9566");
+O(128,68,30,34,"#ffe1b4","#ba9566");
+E(72,68,19,"#d9ad45");
+E(128,68,19,"#d9ad45");
+T([[91,89],[109,89],[100,108]],"#db9b3c");
+
+for(let k=0;k<6;k++){
+line(g,[
+[82+k%3*18,120+Math.floor(k/3)*18],
+[89+k%3*18,126+Math.floor(k/3)*18]
+],b,3);
+}
+
+}else if(i===7){
+
+O(43,157,22,13);
+O(67,170,23,12);
+O(137,161,22,13);
+O(82,124,58,49,"#a9d77a","#416c47");
+
+for(let k=0;k<5;k++){
+let x=55+k%3*24;
+let y=100+Math.floor(k/3)*28;
+T([[x,y-11],[x+12,y-4],[x+12,y+9],[x,y+16],[x-12,y+9],[x-12,y-4]],"#80ac65");
+}
+
+O(140,107,29,35);
+O(154,81,34,33);
+E(158,77,13,"#8fa96e");
+line(g,[[151,98],[163,103],[172,96]],b,3);
+
+}else if(i===8){
+
+O(145,143,25,47,a,b,.65);
+O(160,117,17,20,"#fff0cf","#d8bb93",.65);
+O(100,138,42,46);
+T([[75,116],[125,116],[114,155],[100,173],[86,155]],"#fff1d9");
+O(75,175,22,9);
+O(125,175,22,9);
+T([[40,73],[35,12],[86,45]]);
+T([[114,45],[165,12],[160,73]]);
+T([[46,49],[43,28],[70,46]],"#ffc8bd");
+T([[130,46],[157,28],[154,49]],"#ffc8bd");
+O(100,78,57,45);
+O(78,96,32,19,"#fff0d8","#e8bb91",.2);
+O(122,96,32,19,"#fff0d8","#e8bb91",-.2);
+E(75,73,12,"#68ab95");
+E(125,73,12,"#68ab95");
+O(100,102,12,7,"#564940","#241f1d");
+
+}else{
+
+O(100,140,40,44,"#d1e8f2","#698397");
+O(52,137,16,29,a,b,.25);
+O(148,137,16,29,a,b,-.25);
+O(76,177,24,11);
+O(124,177,24,11);
+line(g,[[100,30],[100,13]],"#a0bdce",5);
+O(100,11,9,9,"#d0ffff","#45bfc6");
+O(47,71,15,21);
+O(153,71,15,21);
+O(100,72,60,49,"#e7f6ff","#6d879a");
+O(100,73,49,35,"#30566a","#101d2d");
+O(78,69,10,14,"#eaffff","#2ac9da");
+O(122,69,10,14,"#eaffff","#2ac9da");
+O(100,140,18,18,"#daffff","#30b5c2");
+line(g,[[88,92],[100,96],[112,92]],"#b9ffff",3);
+
+}
+}
+
+function creature(i,rare=false,equip=true){
+const d=el("div",undefined,"pet"+(rare?" rare":""));
+const c=cv();
+petArt(c.getContext("2d"),i);
+d.append(c);
+
+const a=equip?accessories[P.outfits[i]]:null;
+
+if(a){
+const p=el("div",a[1],"decor "+a[2]);
+if(a[2]==="muscle"){
+p.textContent="";
+p.append(el("span","💪"),el("span","💪"));
+}
+d.append(p);
 }
 return d;
 }
-function drawBuddy(){
-$("buddy").replaceChildren(creature(s.pet,selected!=="1"));
+
+function progress(){
+return selected==="all"?
+s.pos/s.target:
+s.cleared.length/s.target;
 }
+
+function eggStep(){
+return Math.min(10,Math.floor(progress()*10+.000001));
+}
+
+function drawEgg(){
+const step=eggStep();
+const box=$("eggbox");
+const c=cv();
+const g=c.getContext("2d");
+const theme=eggColors[s.egg]||eggColors.rainbow;
+const p=pets[s.hatch];
+
+box.replaceChildren();
+
+const O=(x,y,rx,ry,a=p[3],b=p[4],r=0)=>oval(g,x,y,rx,ry,a,b,r);
+
+if(step===10){
+
+petArt(g,s.hatch);
+
+}else{
+
+if(step>=6){
+O(164,135,15,31,p[3],p[4],.8);
+}
+
+if(step>=4){
+O(42,115,15,26,p[3],p[4],.5);
+}
+
+if(step>=5){
+O(76,176,21,13);
+O(124,176,21,13);
+}
+
+const grad=g.createLinearGradient(45,20,157,179);
+
+theme.slice(1).forEach((v,i)=>{
+grad.addColorStop(i/2,v);
+});
+
+g.fillStyle=grad;
+g.beginPath();
+g.ellipse(100,101,61,82,0,0,Math.PI*2);
+g.fill();
+
+O(78,51,14,23,"#ffffffbb","#ffffff00",-.5);
+
+if(step>=1){
+line(g,[
+[95,19],[106,47],[89,64],
+[109,80],[94,102],[116,123],
+[102,145],[126,164]
+],"#694457",2+step*.45);
+}
+
+if(step>=2){
+O(100,77,30,18,"#49394c","#202433");
+eye(g,88,76,7);
+eye(g,112,76,7);
+}
+
+if(step>=3){
+O(100,111,22,13);
+O(100,109,9,5,"#ffa56a","#b96e45");
+}
+
+if(step>=7&&step<=8){
+g.save();
+g.beginPath();
+g.rect(38,5,124,step===7?90:129);
+g.clip();
+petArt(g,s.hatch);
+g.restore();
+
+line(g,[
+[43,step===7?94:134],
+[70,step===7?82:121],
+[100,step===7?103:144],
+[130,step===7?83:121],
+[157,step===7?95:134]
+],theme[3],4);
+}
+
+if(step===9){
+g.clearRect(0,0,200,200);
+petArt(g,s.hatch);
+
+poly(g,[
+[38,156],[60,140],[77,157],
+[98,143],[117,159],[137,142],
+[160,155],[142,187],[61,187]
+],theme[2]);
+}
+
+}
+
+box.append(
+c,
+el("small",theme[0]+"の卵"),
+el("small",eggNames[step])
+);
+
+}
+
 function wallet(){
-refreshDay();
+day();
 $("money").textContent=P.money;
 $("cards").textContent=P.cards+" / "+P.shiny;
 $("daily").textContent=P.daily+"/300";
+
 $("booknote").textContent=P.money>=300?
 "本1冊交換できます！":
 "本まであと "+(300-P.money)+" ママ";
+
 show("book",P.money>=300);
-$("soundbtn").textContent=P.sound?"音声 ON":"音声 OFF";
 $("checkdate").value=P.checkDate;
+$("soundbtn").textContent=P.sound?"音声 ON":"音声 OFF";
 }
 
 function home(){
+
 stop();
 busy=false;
+
+if(!unlocked().includes(P.pet))P.pet=0;
+
 page("home");
 wallet();
+
 $("pets").replaceChildren();
-pets.forEach((p,i)=>{
-const b=el("button",undefined,"petbutton"+(P.pet===i?" chosen":""));
-b.append(creature(i,false,false),el("div",p[0]));
+
+unlocked().forEach(i=>{
+const b=el("button",undefined,
+"petbutton"+(P.pet===i?" chosen":""));
+
+b.append(
+creature(i),
+el("div",pets[i][0])
+);
+
 b.onclick=()=>{
 P.pet=i;
 save();
 home();
 };
+
 $("pets").append(b);
 });
+
+$("petcount").textContent="仲間 "+unlocked().length+" / 10体";
+
 $("stages").replaceChildren();
+
 stages.forEach(n=>{
+
 const bank=banks[n];
 const d=el("div",undefined,"panel");
-d.append(el("h2","STAGE "+n+(Number(n)>=17?" 熟語":" 英単語")));
-d.append(el("p",bank[0][0]+"〜"+bank[bank.length-1][0]+"番"));
-const old=sessions[n];
-if(old&&old.phase!=="done"){
-const b=el("button","続きから "+old.cleared.length+"/"+old.target,"primary");
-b.onclick=()=>resumeStage(n);
+const q=sessions[n];
+
+d.append(
+el("h2","STAGE "+n+(n==="1"?" 英単語":" 熟語")),
+el("p",bank[0][0]+"〜"+bank.at(-1)[0]+"番")
+);
+
+if(q&&q.phase!=="done"){
+const b=el("button",
+"続きから "+q.cleared.length+"/"+q.target,
+"primary");
+b.onclick=()=>resume(n);
 d.append(b);
 }
+
 const done=P.completed[n];
 const weak=(P.weak[n]||[]).length;
-const a=el("button",done?"苦手だけ復習 "+weak+"問":"初回 "+bank.length+"問","primary");
-a.disabled=!!done&&!weak;
-a.onclick=()=>startStage(n,done?"weak":"full");
-d.append(a);
+
+const b=el("button",
+done?"苦手だけ復習 "+weak+"問":"初回 "+bank.length+"問",
+"primary");
+
+b.disabled=!!done&&!weak;
+b.onclick=()=>start(n,done?"weak":"full");
+
+d.append(b);
+
 if(done){
-const b=el("button","全"+bank.length+"問チェック");
-b.onclick=()=>startStage(n,"full");
-d.append(b,el("p","復習目安："+(P.due[n]||"")));
-}
-$("stages").append(d);
-});
-$("allcount").textContent="収録済み "+banks.all.length+"語を総合確認";
-show("resumeall",!!sessions.all&&sessions.all.phase!=="done");
-save();
+const c=el("button","全"+bank.length+"問チェック");
+c.onclick=()=>start(n,"full");
+d.append(c,el("small","復習目安："+(P.due[n]||"")));
 }
 
-function nextEgg(n){
-if(n==="all")return "galaxy";
-const list=eggs.filter(x=>x!==P.lastEgg[n]);
-const result=list[Math.floor(Math.random()*list.length)];
-P.lastEgg[n]=result;
-return result;
+$("stages").append(d);
+
+});
+
+$("allcount").textContent="収録済み "+banks.all.length+"語";
+
+show("resumeall",
+!!sessions.all&&sessions.all.phase!=="done");
+
+save();
+
 }
-function startStage(n,kind){
+
+function start(n,kind){
+
 n=String(n);
-if(sessions[n]&&sessions[n].phase!=="done"){
-if(!confirm("途中の学習をやり直しますか？"))return;
+
+if(sessions[n]&&sessions[n].phase!=="done"&&
+!confirm("途中の学習をやり直しますか？")){
+return;
 }
-let q=kind==="weak"?unique(P.weak[n]||[]):banks[n].map((_,i)=>i);
+
+let q=kind==="weak"?
+unique(P.weak[n]||[]):
+banks[n].map((_,i)=>i);
+
 q=q.filter(i=>banks[n][i]);
-if(!q.length)return alert("苦手単語はありません。");
-let hatch=shuffle(pets.map((_,i)=>i).filter(i=>i!==P.pet&&!P.hatches.some(h=>h.pet===i)))[0];
-if(hatch===undefined)hatch=shuffle(pets.map((_,i)=>i).filter(i=>i!==P.pet))[0];
+
+if(!q.length){
+return alert("苦手単語はありません");
+}
+
+const pool=pets.map((_,i)=>i)
+.filter(i=>!unlocked().includes(i));
+
+const hatch=pick(
+pool.length?pool:
+pets.map((_,i)=>i).filter(i=>i!==0&&i!==P.pet)
+);
+
+const egg=n==="all"?"galaxy":
+pick(Object.keys(eggColors).filter(
+x=>x!=="galaxy"&&x!==P.lastEgg[n]
+));
+
+P.lastEgg[n]=egg;
 selected=n;
+
 s={
-queue:shuffle(q),pos:0,wrong:[],remaining:[],
-cleared:[],missed:[],target:q.length,
-mode:"first",phase:"question",kind,
-pet:P.pet,egg:nextEgg(n),hatch,
-pending:0,earned:0,lastGain:0,
-attempts:0,mistakes:0,cardSteps:0,
-summary:false,hatched:false
+queue:shuffle(q),
+pos:0,
+wrong:[],
+remaining:[],
+cleared:[],
+missed:[],
+target:q.length,
+mode:"first",
+phase:"question",
+kind,
+pet:P.pet,
+egg,
+hatch,
+pending:0,
+earned:0,
+lastGain:0,
+attempts:0,
+mistakes:0,
+cardSteps:0,
+rewardV9:true,
+summary:false,
+hatched:false
 };
+
 sessions[n]=s;
 save();
-renderQuestion();
+question();
+
 }
-function resumeStage(n){
+
+function resume(n){
+
 selected=String(n);
 s=sessions[selected];
+
 if(!s)return;
-if(s.phase==="study"||s.phase==="done")renderResult();
-else renderQuestion();
+
+if(!unlocked().includes(s.pet))s.pet=0;
+
+if(["study","done"].includes(s.phase)){
+result();
+}else{
+question();
 }
-function current(){
-return banks[selected][s.queue[s.pos]];
+
 }
-function isIdiom(w){return w[0]>=1601}
-function eggProgress(){
-return selected==="all"?s.pos/s.target:s.cleared.length/s.target;
-}
-function drawEgg(){
-const p=eggProgress();
-const box=$("eggbox");
-box.replaceChildren();
-const e=el("div",undefined,"egg "+s.egg);
-if(p>=.05){
-const c=el("div",undefined,"crack");
-c.style.opacity=Math.min(1,p+.3);
-c.style.transform="scaleX("+Math.min(1.7,.7+p)+")";
-e.append(c);
-}
-if(p>=.25){
-const eyes=el("div",undefined,"peek");
-eyes.append(el("i"),el("i"));
-e.append(eyes);
-}
-if(p>=.5){
-const feet=el("div",undefined,"eggfeet");
-feet.append(el("i"),el("i"));
-e.append(feet);
-}
-box.append(e,el("small",eggNames[s.egg]));
-}
-function updateGame(){
-$("stage").textContent=selected==="all"?"総合確認":"STAGE "+selected;
-$("group").textContent=s.mode==="review"?
-"苦手バトル "+Math.min(s.pos+1,s.queue.length)+"/"+s.queue.length:
-"初回 "+Math.min(s.pos+1,s.queue.length)+"/"+s.target;
-const count=selected==="all"?s.pos:s.cleared.length;
-$("clearcount").textContent=(selected==="all"?"確認済み ":"クリア ")+count+" / "+s.target+"問";
+
+const current=()=>banks[selected][s.queue[s.pos]];
+const idiom=w=>w[0]>=1601;
+
+function update(){
+
+const count=selected==="all"?
+s.pos:s.cleared.length;
+
+$("stage").textContent=selected==="all"?
+"総合確認":"STAGE "+selected;
+
+$("group").textContent=
+(s.mode==="review"?"苦手バトル ":"初回 ")+
+Math.min(s.pos+1,s.queue.length)+"/"+s.queue.length;
+
+$("clearcount").textContent=
+(selected==="all"?"確認済み ":"クリア ")+
+count+"/"+s.target+"問";
+
 $("remaining").textContent="残り "+(s.target-count)+"問";
-$("fill").style.width=Math.min(100,eggProgress()*100)+"%";
+$("fill").style.width=progress()*100+"%";
+
 }
+
 function clock(sec,end){
+
 clearInterval(timer);
+
 const t=token;
 const deadline=Date.now()+sec*1000;
+
 function tick(){
+
 if(t!==token)return;
+
 const left=Math.max(0,deadline-Date.now());
+
 $("clock").textContent="残り "+Math.ceil(left/1000)+"秒";
-if(left<=0){
+
+if(!left){
 clearInterval(timer);
 end();
 }
+
 }
+
 timer=setInterval(tick,100);
 tick();
+
 }
-function renderQuestion(){
+
+function question(){
+
 stop();
 busy=false;
 page("game");
 s.phase="question";
-updateGame();
-drawBuddy();
+
+update();
+
+$("buddy").replaceChildren(
+creature(s.pet,selected!=="1")
+);
+
 drawEgg();
-show("bubble",false);
-show("hint",false);
-show("reveal",false);
-show("yes",false);
-show("no",false);
+
+["bubble","hint","yes","no","reveal"].forEach(id=>show(id,false));
+
 show("pass",true);
-$("pause").disabled=false;
-$("pass").disabled=false;
+
+$("pass").disabled=$("pause").disabled=false;
+
 $("answer").textContent="";
 $("feedback").textContent="";
 $("clock").textContent="";
 $("options").replaceChildren();
+
 const w=current();
+
 $("wordno").textContent="No. "+w[0];
 $("word").textContent=w[1];
+
 speak(w[1],"en-US",.96);
-if(isIdiom(w)){
-makeOptions(w);
-clock(3,displayHint);
+
+if(idiom(w)){
+options(w);
+clock(3,hint);
 }else{
 show("reveal",true);
 clock(5,reveal);
 }
+
 save();
+
 }
+
 function reveal(){
-if(busy||s.phase!=="question"||isIdiom(current()))return;
+
+if(busy||s.phase!=="question"||idiom(current()))return;
+
 clearInterval(timer);
+
 $("clock").textContent="";
 $("answer").textContent=current()[2];
+
 show("reveal",false);
 show("yes",true);
 show("no",true);
+
 s.phase="answer";
 save();
+
 }
+
 function different(a,b){
 return a!==b&&!a.split(/[・、／]/).some(x=>
 b.split(/[・、／]/).some(y=>
 x===y||
 (x.length>=3&&y.includes(x))||
-(y.length>=3&&x.includes(y))));
+(y.length>=3&&x.includes(y))
+));
 }
-function makeOptions(w){
-const choices=[w[2]];
-const pool=banks.all.filter(x=>isIdiom(x)).map(x=>x[2]);
-for(const v of shuffle(pool)){
-if(choices.every(x=>different(x,v)))choices.push(v);
-if(choices.length===4)break;
+
+function options(w){
+
+const c=[w[2]];
+
+for(const v of shuffle(banks.all.filter(idiom).map(x=>x[2]))){
+if(c.every(x=>different(x,v)))c.push(v);
+if(c.length===4)break;
 }
-shuffle(choices).forEach(v=>{
+
+shuffle(c).forEach(v=>{
 const b=el("button",v);
 b.onclick=()=>answer(v===w[2]);
 $("options").append(b);
 });
+
 }
-function displayHint(){
-if(busy||s.phase!=="question"||!isIdiom(current()))return;
+
+function hint(){
+
+if(busy||s.phase!=="question"||!idiom(current()))return;
+
 const w=current();
+
 $("hinttext").textContent="ヒント："+w[3];
 $("example").textContent=w[4];
+
 show("hint",true);
 readHint();
+
 }
+
 function readHint(){
+
 if(busy||s.phase!=="question")return;
+
 clearInterval(timer);
 clearTimeout(voicecap);
+
 token++;
+
 try{speechSynthesis.cancel()}catch(e){}
-const t=token,w=current();
-let finished=false;
-function done(){
-if(finished||t!==token)return;
-finished=true;
+
+const t=token;
+const w=current();
+
+let done=false;
+
+function finish(){
+
+if(done||t!==token)return;
+done=true;
+
 clearTimeout(voicecap);
 clock(5,()=>answer(false));
+
 }
+
 $("clock").textContent="ヒント読み上げ中";
-if(!P.sound){done();return}
-voicecap=setTimeout(done,8000);
+
+if(!P.sound){
+finish();
+return;
+}
+
+voicecap=setTimeout(finish,8000);
+
 speak(w[3],"ja-JP",1.12,()=>{
-if(t===token&&!finished)speak(w[4],"en-US",1.02,done);
+if(t===token&&!done){
+speak(w[4],"en-US",1.02,finish);
+}
 });
+
 }
-function celebrate(msg,voice){
-$("bubble").textContent=msg;
-show("bubble",true);
-const buddy=$("buddy").firstElementChild;
-const egg=$("eggbox").firstElementChild;
-if(buddy)buddy.classList.add("jump");
-if(egg)egg.classList.add("shake");
-if(voice)speak(voice,"ja-JP",1.25);
+
+function award(){
+
+const k=Math.floor(s.cleared.length/20);
+
+if(k<=s.cardSteps)return 0;
+
+const n=(k-s.cardSteps)*(selected==="1"?1:2);
+
+s.cardSteps=k;
+
+if(selected==="1"){
+P.cards+=n;
+}else{
+P.shiny+=n;
 }
-function awardCards(){
-const count=Math.floor(s.cleared.length/25);
-if(count<=s.cardSteps)return 0;
-const n=(count-s.cardSteps)*(selected==="1"?1:2);
-s.cardSteps=count;
-if(selected==="1")P.cards+=n;
-else P.shiny+=n;
+
 return n;
+
 }
+
+const cheers=[
+"みつ、すごい！",
+"その調子！",
+"やったね！",
+"いいぞ、みつ！"
+];
+
+const support=[
+"みつ、がんばれ！",
+"大丈夫、次はいけるよ！",
+"一緒に覚えよう！"
+];
+
 function answer(ok){
+
 if(busy||!["question","answer"].includes(s.phase))return;
+
 const w=current();
-if(ok&&!isIdiom(w)&&s.phase!=="answer")return;
+
+if(ok&&!idiom(w)&&s.phase!=="answer")return;
+
+const before=eggStep();
+
 busy=true;
+
 stop();
-$("pause").disabled=true;
-$("pass").disabled=true;
-show("reveal",false);
-show("yes",false);
-show("no",false);
-show("hint",false);
+
+$("pause").disabled=$("pass").disabled=true;
+
+["reveal","yes","no","hint"].forEach(id=>show(id,false));
+
 $("options").replaceChildren();
 $("answer").textContent=w[2];
 $("clock").textContent="";
-const idx=s.queue[s.pos];
+
+const i=s.queue[s.pos];
+
+let msg="正解！";
+let voice="";
+
 s.attempts++;
-let msg,voice="";
+
 if(ok){
+
 s.mistakes=0;
-if(!s.cleared.includes(idx)){
-s.cleared.push(idx);
+
+if(!s.cleared.includes(i)){
+s.cleared.push(i);
 s.pending++;
 }
-msg="正解！";
-voice=pets[s.pet][5];
-const card=awardCards();
-if(card){
-msg=(selected==="1"?"カード":"キラカード")+" "+card+"枚ゲット！";
+
+const k=award();
+
+if(k){
+
+msg=(selected==="1"?"カード":"キラカード")+" "+k+"枚ゲット！";
 voice="カードゲット！";
+
 }else if(s.cleared.length%5===0){
-msg="あと "+(25-s.cleared.length%25)+"問でカード！";
-voice=pets[s.pet][5];
+
+msg="あと "+(20-s.cleared.length%20)+"問でカード！";
+voice=pick(cheers);
+
 }
+
 }else{
-s.wrong=unique([...s.wrong,idx]);
-s.missed=unique([...s.missed,idx]);
+
+s.wrong=unique([...s.wrong,i]);
+s.missed=unique([...s.missed,i]);
+
 s.mistakes++;
+
+s.totalMistakes=(s.totalMistakes||0)+1;
+
 msg="答えを覚えよう！";
-if(s.mistakes%5===0){
-msg="みつ、がんばれ！";
-voice="みつ、がんばれ！";
+
+if(s.totalMistakes%5===0){
+msg=voice=pick(support);
 }
+
 }
+
 s.pos++;
 s.phase="question";
-updateGame();
-drawEgg();
-$("feedback").textContent=msg;
-celebrate(msg,voice);
-const ended=s.pos>=s.queue.length;
-if(ended)finishRound();
-save();
-delay=setTimeout(()=>{
-busy=false;
-if(ended)renderResult();
-else renderQuestion();
-},ok?600:1000);
+
+const milestone=eggStep()>before;
+
+if(ok&&milestone&&!voice){
+msg=eggNames[eggStep()];
+voice=pick(cheers);
 }
+
+update();
+drawEgg();
+
+$("feedback").textContent=msg;
+$("bubble").textContent=msg;
+
+show("bubble",true);
+
+if(ok){
+
+$("buddy").firstElementChild.classList.add("peck");
+
+$("eggbox").firstElementChild.classList.add(
+milestone?"burst":"shake"
+);
+
+chirp(s.pet);
+
+}
+
+if(voice){
+speak(voice,"ja-JP",1.25);
+}
+
+const ended=s.pos>=s.queue.length;
+
+if(ended)finishRound();
+
+save();
+
+delay=setTimeout(()=>{
+
+busy=false;
+
+if(ended){
+result();
+}else{
+question();
+}
+
+},ok?(milestone?1000:voice?850:550):1000);
+
+}
+
 function credit(){
-refreshDay();
+
+day();
+
 s.lastGain=s.pending||0;
+
 P.money+=s.lastGain;
 P.total+=s.lastGain;
 P.daily+=s.lastGain;
+
 s.earned+=s.lastGain;
 s.pending=0;
+
 }
-function nextBatch(){
+
+function batch(){
+
 s.queue=s.remaining.splice(0,10);
 s.pos=0;
 s.wrong=[];
 s.mode="review";
 s.phase="study";
+
 }
+
 function finishRound(){
+
 if(s.mode==="first"){
+
 credit();
+
 s.summary=true;
+
 if(selected==="all"){
+
 stages.forEach(n=>{
+
 P.weak[n]=s.missed.map(i=>banks.all[i][0])
 .map(id=>banks[n].findIndex(w=>w[0]===id))
 .filter(i=>i>=0);
+
 P.completed[n]=true;
 P.due[n]=addDays(3);
+
 });
+
 P.checkDate=addDays(7);
+
 finish();
 return;
+
 }
-if(!s.wrong.length){finish();return}
-s.remaining=s.wrong.slice();
-nextBatch();
+
+if(!s.wrong.length){
+
+finish();
 return;
+
 }
+
+s.remaining=s.wrong.slice();
+
+batch();
+
+return;
+
+}
+
 if(s.wrong.length){
+
 s.queue=shuffle(s.wrong);
 s.pos=0;
 s.wrong=[];
 s.phase="study";
 s.summary=false;
 s.lastGain=0;
+
 return;
+
 }
+
 credit();
+
 s.summary=true;
-if(s.remaining.length)nextBatch();
-else finish();
+
+if(s.remaining.length){
+batch();
+}else{
+finish();
 }
+
+}
+
 function finish(){
+
 s.phase="done";
+
 if(selected!=="all"){
+
 P.weak[selected]=unique(s.missed);
 P.completed[selected]=true;
 P.due[selected]=addDays(3);
+
 }
+
 if(!s.hatched){
+
 P.hatches.push({
 pet:s.hatch,
-rare:selected==="all"?"legend":selected==="1"?"normal":"shiny",
+rare:selected==="all"?
+"legend":
+selected==="1"?"normal":"shiny",
 egg:s.egg,
 date:dateKey()
 });
+
 s.hatched=true;
+
 }
+
 save();
+
 }
-function renderResult(){
+
+function result(){
+
 stop();
 busy=false;
 page("result");
-const banner=$("resultbanner");
-const list=$("studylist");
-banner.replaceChildren();
-list.replaceChildren();
+
+const b=$("resultbanner");
+const l=$("studylist");
+
+b.replaceChildren();
+l.replaceChildren();
+
 if(s.phase==="done"){
+
 const all=selected==="all";
 const p=pets[s.hatch];
-const character=creature(s.hatch,selected!=="1",false);
-character.classList.add("hatch");
-if(all)character.classList.add("legend");
-banner.append(
-el("h2",all?"銀河の伝説級キャラクター！":"卵が生まれたよ！"),
-character,
+const c=creature(s.hatch,selected!=="1",false);
+
+c.classList.add("hatch");
+
+if(all)c.classList.add("legend");
+
+b.append(
+
+el("h2",all?"銀河の伝説級！":"卵が生まれたよ！"),
+
+c,
+
 el("h2",(all?"銀河の守護者・":"")+p[0]+" 誕生！"),
+
 el("p",p[1]+"＝"+p[2]),
-el("p",all?"総合確認 "+s.target+"問完了！":"苦手ゼロ！ "+s.target+"問完全クリア！"),
+
+el("p",all?
+"総合確認 "+s.target+"問完了！":
+"苦手ゼロ！ "+s.target+"問完全クリア！"),
+
 el("h2","＋"+s.lastGain+" ママ GET！"),
-el("p","今回の合計 "+s.earned+" ママ")
+
+el("p","今回の合計 "+s.earned+" ママ"),
+
+el("p","新しい相棒が見守りに加わります！"),
+
+el("p",all?
+"次回総合確認 "+P.checkDate:
+"次回の苦手復習 "+(P.weak[selected]||[]).length+"問")
+
 );
-banner.append(el("p",all?
-"次回の総合確認 "+P.checkDate:
-"次回の苦手復習 "+(P.weak[selected]||[]).length+"問"));
+
 show("continue",false);
-speak("みつ、やったー！ やったね！ 新しい仲間が生まれたよ！");
+
+speak("みつ、やったー！ 新しい仲間が生まれたよ！");
+
 return;
+
 }
-if(s.summary){
-banner.append(el("h2","＋"+s.lastGain+" ママ GET！"));
-}else{
-banner.append(el("h2","もう一度覚えよう！"));
-}
-banner.append(
+
+b.append(
+
+el("h2",s.summary?
+"＋"+s.lastGain+" ママ GET！":
+"もう一度覚えよう！"),
+
 el("p","残り "+(s.target-s.cleared.length)+"語"),
+
 el("h2","次の "+s.queue.length+"問を覚えよう")
+
 );
+
 s.queue.forEach(i=>{
+
 const w=banks[selected][i];
-const row=el("div",undefined,"studyrow");
-row.append(el("strong",w[1]),el("span",w[2]));
-list.append(row);
+const r=el("div",undefined,"studyrow");
+
+r.append(
+el("strong",w[1]),
+el("span",w[2])
+);
+
+l.append(r);
+
 });
+
 show("continue",true);
+
 save();
+
 }
+
 function shop(){
+
 stop();
 page("shop");
+
 $("shopbuddy").replaceChildren(creature(P.pet));
-$("shopcards").textContent="カード "+P.cards+"枚 ／ キラ "+P.shiny+"枚";
-$("shopmsg").textContent="合計5枚で好きな飾りに交換！";
+
+$("shopcards").textContent=
+"カード "+P.cards+"枚 / キラ "+P.shiny+"枚";
+
+$("shopmsg").textContent="レベル1〜10・好きな装備と交換";
+
 $("items").replaceChildren();
-accessories.forEach((a,i)=>{
+
+accessories.map((a,i)=>({a,i}))
+.sort((x,y)=>x.a[3]-y.a[3])
+.forEach(({a,i})=>{
+
+const lv=a[3];
 const owned=P.owned.includes(i);
-const b=el("button");
-b.append(el("div",a[1]),el("div",a[0]),el("small",owned?"装備する":"カード5枚"));
+
+const b=el("button",undefined,lv>=8?"high":"");
+
+b.append(
+
+el("div","LEVEL "+lv,"level"),
+
+el("div",a[1],"itemicon"),
+
+el("div",a[0]),
+
+el("small",owned?"装備する":"カード "+lv+"枚")
+
+);
+
 b.onclick=()=>{
+
 if(!owned){
-if(P.cards+P.shiny<5){
-$("shopmsg").textContent="あと "+(5-P.cards-P.shiny)+"枚で交換！";
+
+if(P.cards+P.shiny<lv){
+
+$("shopmsg").textContent=
+"あと "+(lv-P.cards-P.shiny)+"枚で交換！";
+
 return;
+
 }
-const n=Math.min(5,P.cards);
+
+const n=Math.min(lv,P.cards);
+
 P.cards-=n;
-P.shiny-=5-n;
+P.shiny-=lv-n;
+
 P.owned.push(i);
+
 }
+
 P.outfits[P.pet]=i;
+
 save();
 shop();
+
 $("shopmsg").textContent=a[0]+" 装備完了！";
-if(a[2]==="muscle")speak("ムキムキマッスル！");
-};
-$("items").append(b);
-});
+
+if(a[2]==="muscle"){
+speak("ムキムキマッスル！");
 }
+
+};
+
+$("items").append(b);
+
+});
+
+}
+
 function collection(){
+
 stop();
 page("collection");
+
 const g=$("collectiongrid");
+
 g.replaceChildren();
-if(!P.hatches.length){
-g.append(el("p","まだ卵から生まれた相棒はいません。"));
-return;
-}
-P.hatches.forEach(h=>{
-const d=el("div",undefined,"panel");
-const c=creature(h.pet,h.rare!=="normal",false);
-if(h.rare==="legend")c.classList.add("legend");
-d.append(c,el("p",pets[h.pet][0]),
-el("small",h.rare==="legend"?"銀河の伝説級":h.rare==="shiny"?"キラ":"ふ化成功"));
+
+unlocked().forEach(i=>{
+
+const h=P.hatches.find(x=>x.pet===i);
+const d=el("div",undefined,"colcard");
+
+d.append(
+
+creature(i,!!h&&h.rare!=="normal",false),
+
+el("p",pets[i][0]),
+
+el("small",pets[i][1]+"＝"+pets[i][2])
+
+);
+
 g.append(d);
+
 });
+
 }
 
 $("reveal").onclick=reveal;
+
 $("yes").onclick=()=>answer(true);
+
 $("no").onclick=()=>answer(false);
+
 $("pass").onclick=()=>answer(false);
-$("pause").onclick=()=>{if(!busy)home()};
-$("pronounce").onclick=()=>{
-try{speechSynthesis.cancel()}catch(e){}
-if(s&&!busy)speak(current()[1],"en-US",.94);
+
+$("pause").onclick=()=>{
+if(!busy)home();
 };
+
+$("pronounce").onclick=()=>{
+
+if(s&&!busy){
+
+try{speechSynthesis.cancel()}catch(e){}
+
+speak(current()[1],"en-US",.94);
+
+}
+
+};
+
 $("readhint").onclick=readHint;
+
 $("continue").onclick=()=>{
+
 s.summary=false;
 s.phase="question";
-renderQuestion();
+
+question();
+
 };
+
 $("resultback").onclick=home;
+
 $("shopbtn").onclick=shop;
+
 $("collectionbtn").onclick=collection;
+
 $("shopback").onclick=home;
+
 $("colback").onclick=home;
+
 $("unequip").onclick=()=>{
+
 delete P.outfits[P.pet];
+
 save();
 shop();
+
 };
+
 $("soundbtn").onclick=()=>{
+
 P.sound=!P.sound;
+
 try{speechSynthesis.cancel()}catch(e){}
+
 wallet();
 save();
+
 };
+
+$("startall").onclick=()=>start("all","all");
+
+$("resumeall").onclick=()=>resume("all");
+
 $("checkdate").onchange=()=>{
+
 P.checkDate=$("checkdate").value;
+
 save();
+
 };
-$("startall").onclick=()=>startStage("all","all");
-$("resumeall").onclick=()=>resumeStage("all");
+
 $("book").onclick=()=>{
-if(P.money<300)return;
-if(confirm("300ママを本1冊と交換しますか？")){
+
+if(P.money>=300&&confirm("300ママを本1冊と交換しますか？")){
+
 P.money-=300;
 P.tickets++;
+
 save();
 wallet();
+
 alert("本1冊交換完了！ ママに見せよう！");
+
 }
+
 };
 
 load();
+
 home();
 
 </script>
