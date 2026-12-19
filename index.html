@@ -1,205 +1,515 @@
 <!DOCTYPE html>
+
 <html lang="ja">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORD SURVIVOR V3</title>
+
+<title>WORD SURVIVOR V4</title>
+
 <style>
-body{background:#101b16;color:white;text-align:center;font-family:sans-serif;padding:16px}
+
+body{background:#101b16;color:white;text-align:center;font-family:sans-serif;padding:20px}
+
 h1{color:#9cff57}
-button{background:#9cff57;color:#152015;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:bold;margin:6px}
-[hidden]{display:none!important}
-#enemy{font-size:100px;margin:24px;display:inline-block}
-#word{font-size:42px;font-weight:bold;margin:20px}
-#msg{min-height:48px;font-size:20px}
-#status{font-size:14px;color:#b9c9bd}
+
+button{background:#9cff57;border:0;border-radius:14px;padding:15px;font-size:18px;margin:6px;font-weight:bold}
+
+button:disabled{opacity:.45}
+
+#enemy{font-size:100px;margin:20px}
+
+#word{font-size:42px;font-weight:bold}
+
+#status{min-height:45px;color:#b9c9bd}
+
+input{font-size:20px;padding:12px;width:85%;border-radius:10px}
+
 #attack{background:#ffca38}
-input{font-size:22px;padding:12px;width:85%;border-radius:10px}
-.approach{animation:approach 5s linear forwards}
-.dead{animation:dead .8s forwards}
-@keyframes approach{from{transform:scale(.45)}to{transform:scale(1.35)}}
-@keyframes dead{to{transform:rotate(90deg) scale(.2);opacity:0}}
-#review{white-space:pre-line;line-height:2}
+
+.dead{opacity:.3;transform:rotate(90deg);transition:.5s}
+
+.approach{animation:approach 7s linear forwards}
+
+@keyframes approach{
+
+from{transform:scale(.45)}
+
+to{transform:scale(1.35)}
+
+}
+
 </style>
+
 </head>
+
 <body>
+
 <h1>WORD SURVIVOR</h1>
-<p>STAGE 1 — 音声バトル V3</p>
+
+<p>STAGE 1 — 音声バトル V4</p>
+
 <p id="score">0 XP</p>
+
 <div id="enemy">🧟</div>
-<div id="progress">全5問</div>
+
+<p id="progress">全5問</p>
+
 <div id="word">READY?</div>
-<div id="msg">声で日本語の意味を答えよう！</div>
-<div id="status"></div>
+
+<p id="msg">声で日本語の意味を答えよう！</p>
+
+<p id="status"></p>
+
 <button id="start">ゲームスタート</button>
-<button id="mic" hidden>🎤 音声認識</button>
-<div id="manual" hidden>
-<p>入力欄を押してキーボードのマイクでも回答できます</p>
-<input id="answer" placeholder="日本語の意味" autocomplete="off">
-<button id="check">答え合わせ</button>
-</div>
+
+<button id="mic" hidden>🎤 回答する</button>
+
+<button id="reset" hidden>マイク停止・再試行</button>
+
 <button id="pass" hidden>パス</button>
+
+<div id="manual" hidden>
+
+<input id="answer" placeholder="キーボードのマイクでも回答">
+
+<button id="check">答え合わせ</button>
+
+</div>
+
 <button id="attack" hidden>⚔️ 攻撃！</button>
+
 <button id="next" hidden>次へ</button>
+
 <button id="retry" hidden>苦手単語に再挑戦</button>
+
 <div id="review"></div>
+
 <script>
+
 const words=[
+
 ["affect","影響を与える","影響する","影響を及ぼす","えいきょうする","えいきょうをあたえる"],
+
 ["decline","減少する","衰える","減る","げんしょうする","へる"],
+
 ["purchase","購入する","買う","こうにゅうする","かう"],
+
 ["occur","起こる","発生する","生じる","おこる","はっせいする"],
+
 ["reveal","明らかにする","公開する","あきらかにする"]
+
 ];
+
 const $=id=>document.getElementById(id);
+
+const show=(id,v)=>$(id).hidden=!v;
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const faces=["🧟","👹","👾","💀","👽"];
-let queue=[],wrong=[],i=0,xp=0,rec=null,watchdog,answered=false;
-function show(id,on){$(id).hidden=!on}
-function norm(s){return s.normalize("NFKC").replace(/[、。！？!?.,\s]/g,"").replace(/です$/,"")}
-function stop(){
-clearTimeout(watchdog);
-const old=rec;
-rec=null;
-if(old){try{old.abort()}catch(e){}}
+
+let queue=[],wrong=[],i=0,xp=0,s=null,answered=false;
+
+const norm=x=>x.normalize("NFKC")
+
+.replace(/[、。！？!?.,\s]/g,"")
+
+.replace(/です$/,"");
+
+function clear(a){
+
+clearTimeout(a.boot);
+
+clearTimeout(a.listen);
+
+clearTimeout(a.finish);
+
+}
+
+function release(a){
+
+if(s!==a)return;
+
+clear(a);
+
+s=null;
+
+$("mic").disabled=false;
+
+$("reset").disabled=false;
+
 $("enemy").classList.remove("approach");
+
 }
-function begin(list){
-stop();
-queue=[...list].sort(()=>Math.random()-.5);
-wrong=[];i=0;
-$("review").textContent="";
-show("start",false);
-show("retry",false);
-question();
+
+function stop(a){
+
+if(s!==a)return;
+
+clear(a);
+
+a.cancel=true;
+
+try{a.r.abort()}catch(e){}
+
+a.finish=setTimeout(()=>release(a),1500);
+
 }
+
 function question(){
-stop();
+
 answered=false;
+
 $("enemy").className="";
+
 $("answer").value="";
+
 $("status").textContent="";
+
 show("attack",false);
+
 show("next",false);
-if(i>=queue.length){
-show("mic",false);
-show("pass",false);
-show("manual",false);
+
+const done=i>=queue.length;
+
+for(const id of ["mic","reset","pass","manual"])
+
+show(id,!done);
+
+show("start",done);
+
+show("retry",done&&wrong.length>0);
+
+$("mic").disabled=!!s;
+
+if(done){
+
 $("enemy").textContent=wrong.length?"📚":"🏆";
+
 $("word").textContent=wrong.length?"復習タイム":"完全クリア！";
+
 $("progress").textContent="苦手単語："+wrong.length;
+
 $("msg").textContent=wrong.length?"覚えてから再挑戦！":"苦手単語ゼロ！";
+
 $("review").innerText=wrong.map(w=>w[0]+" — "+w[1]).join("\n");
-show("retry",wrong.length>0);
-show("start",true);
-try{localStorage.setItem("weakStage1",JSON.stringify(wrong))}catch(e){}
-return;
-}
-$("enemy").textContent=faces[i%5];
-$("word").textContent=queue[i][0];
-$("progress").textContent=(i+1)+" / "+queue.length;
-$("msg").textContent="日本語の意味を答えよう！";
-show("mic",true);
-show("pass",true);
-show("manual",true);
-}
-function judge(ok,said,passed=false){
-if(answered)return;
-answered=true;
-stop();
-show("mic",false);
-show("pass",false);
-show("manual",false);
-if(ok){
-$("msg").textContent="正解！ "+said;
-show("attack",true);
-}else{
-wrong.push(queue[i]);
-$("msg").textContent=(passed?"パス":"不正解")+"　正解："+queue[i][1];
-show("next",true);
-}
-}
-function evaluate(results){
-if(!results.length)return;
-$("status").textContent="認識した言葉："+results.join(" / ");
-const ok=results.some(s=>queue[i].slice(1).some(a=>norm(a)===norm(s)));
-judge(ok,results[0]);
-}
-function fail(reason){
-stop();
-$("status").textContent=reason;
-$("msg").textContent="認識できませんでした。入力欄のキーボードのマイクでも回答できます。";
-}
-$("mic").onclick=()=>{
-if(rec||answered)return;
-if(!SR){fail("ブラウザの音声認識機能が利用できません");return}
-const r=new SR();
-rec=r;
-r.lang="ja-JP";
-r.interimResults=true;
-r.continuous=false;
-r.maxAlternatives=3;
-let heard=[];
-$("status").textContent="音声認識を起動中";
-r.onstart=()=>{
-if(rec===r)$("status").textContent="音声認識開始";
-};
-r.onaudiostart=()=>{
-if(rec!==r)return;
-$("status").textContent="マイク入力開始";
-$("msg").textContent="日本語で答えて！";
-$("enemy").classList.add("approach");
-};
-r.onspeechstart=()=>{
-if(rec===r)$("status").textContent="声を検出しました";
-};
-r.onresult=e=>{
-if(rec!==r)return;
-let result=e.results[e.results.length-1];
-heard=Array.from(result).map(x=>x.transcript);
-$("status").textContent="認識中："+heard.join(" / ");
-if(result.isFinal)evaluate(heard);
-};
-r.onerror=e=>{
-if(rec===r)fail("音声認識エラー："+e.error);
-};
-r.onend=()=>{
-if(rec!==r)return;
-if(heard.length){
-$("answer").value=heard[0];
-fail("認識途中で終了。入力欄の文字を確認してください");
-}else{fail("音声認識終了：認識結果なし")}
-};
-watchdog=setTimeout(()=>{
-if(rec===r)fail("音声認識が完了しませんでした");
-},15000);
-try{r.start()}catch(e){fail("開始エラー："+e.message)}
-};
-$("answer").onfocus=()=>{if(rec)stop()};
-$("check").onclick=()=>{
-const s=$("answer").value.trim();
-if(!s){$("msg").textContent="日本語の意味を入力してね";return}
-evaluate([s]);
-};
-$("pass").onclick=()=>judge(false,"",true);
-$("attack").onclick=()=>{
-show("attack",false);
-xp+=100;
-$("score").textContent=xp+" XP";
-$("enemy").textContent="😵💥";
-$("enemy").className="dead";
-$("msg").textContent="ウォー！ 100 XP GET！";
+
 try{
-const voice=new SpeechSynthesisUtterance("ウォー！");
-voice.lang="ja-JP";
-voice.pitch=.6;
-speechSynthesis.speak(voice);
+
+localStorage.setItem("weakStage1",JSON.stringify(wrong))
+
 }catch(e){}
-setTimeout(()=>{i++;question()},1000);
+
+return;
+
+}
+
+$("enemy").textContent=["🧟","👹","👾","💀","👽"][i%5];
+
+$("word").textContent=queue[i][0];
+
+$("progress").textContent=(i+1)+" / "+queue.length;
+
+$("msg").textContent="マイクを押して答えよう！";
+
+}
+
+function begin(list){
+
+queue=[...list];
+
+for(let j=queue.length-1;j>0;j--){
+
+const k=Math.floor(Math.random()*(j+1));
+
+[queue[j],queue[k]]=[queue[k],queue[j]];
+
+}
+
+wrong=[];
+
+i=0;
+
+$("review").textContent="";
+
+question();
+
+}
+
+function judge(ok,said){
+
+if(answered)return;
+
+answered=true;
+
+if(s)stop(s);
+
+for(const id of ["mic","reset","pass","manual"])
+
+show(id,false);
+
+$("msg").textContent=ok?"正解！ "+said:"不正解・パス　正解："+queue[i][1];
+
+if(!ok)wrong.push(queue[i]);
+
+show("attack",ok);
+
+show("next",!ok);
+
+}
+
+function evaluate(list){
+
+if(answered||!list.some(x=>norm(x)))return;
+
+$("status").textContent="認識した言葉："+list.join(" / ");
+
+judge(list.some(x=>queue[i].slice(1).some(y=>norm(x)===norm(y))),list[0]);
+
+}
+
+function fail(a,msg){
+
+if(s!==a)return;
+
+$("status").textContent=msg;
+
+$("msg").textContent="不正解にはなりません。もう一度答えてね。";
+
+stop(a);
+
+}
+
+$("mic").onclick=()=>{
+
+if(s||answered)return;
+
+if(!SR){
+
+$("status").textContent="音声認識非対応。入力欄のマイクを使ってね。";
+
+return;
+
+}
+
+const r=new SR();
+
+const a={r,cancel:false,heard:[]};
+
+s=a;
+
+$("mic").disabled=true;
+
+r.lang="ja-JP";
+
+r.interimResults=true;
+
+r.continuous=false;
+
+r.maxAlternatives=3;
+
+const live=()=>s===a&&!a.cancel&&!answered;
+
+$("status").textContent="マイク起動中";
+
+a.boot=setTimeout(()=>{
+
+fail(a,"マイクが起動しませんでした");
+
+},4000);
+
+r.onstart=()=>{
+
+if(live())
+
+$("status").textContent="音声認識開始・マイク待機中";
+
 };
-$("next").onclick=()=>{i++;question()};
-$("start").onclick=()=>{xp=0;$("score").textContent="0 XP";begin(words)};
+
+r.onaudiostart=()=>{
+
+if(!live())return;
+
+clearTimeout(a.boot);
+
+$("status").textContent="🎤 聞き取り中（7秒）";
+
+$("enemy").classList.add("approach");
+
+a.listen=setTimeout(()=>{
+
+if(!live())return;
+
+$("status").textContent="認識結果を確認中";
+
+try{r.stop()}catch(e){
+
+fail(a,"停止エラー");
+
+return;
+
+}
+
+a.finish=setTimeout(()=>{
+
+fail(a,"認識結果が返りませんでした");
+
+},1500);
+
+},7000);
+
+};
+
+r.onspeechstart=()=>{
+
+if(live())
+
+$("status").textContent="声を検出しました";
+
+};
+
+r.onresult=e=>{
+
+if(!live())return;
+
+const v=e.results[e.results.length-1];
+
+a.heard=Array.from(v).map(x=>x.transcript);
+
+$("status").textContent="認識中："+a.heard.join(" / ");
+
+if(v.isFinal)evaluate(a.heard);
+
+};
+
+r.onerror=e=>{
+
+if(live())
+
+fail(a,"音声認識エラー："+e.error);
+
+};
+
+r.onend=()=>{
+
+if(s!==a)return;
+
+const cancelled=a.cancel;
+
+release(a);
+
+if(cancelled||answered)return;
+
+if(a.heard.length)
+
+$("answer").value=a.heard[0];
+
+$("status").textContent=a.heard.length?
+
+"途中の認識結果を入力欄に表示しました":
+
+"認識結果なし";
+
+$("msg").textContent="もう一度、または入力欄で回答してね。";
+
+};
+
+try{r.start()}catch(e){
+
+fail(a,"開始エラー："+e.message);
+
+}
+
+};
+
+$("reset").onclick=()=>{
+
+if(s){
+
+stop(s);
+
+$("status").textContent="停止中。回答ボタンが有効になったら押してね。";
+
+}else{
+
+$("status").textContent="再試行できます。回答ボタンを押してね。";
+
+}
+
+};
+
+$("check").onclick=()=>{
+
+const x=$("answer").value.trim();
+
+if(x)evaluate([x]);
+
+else $("msg").textContent="日本語の意味を入力してね。";
+
+};
+
+$("pass").onclick=()=>judge(false,"");
+
+$("attack").onclick=()=>{
+
+show("attack",false);
+
+xp+=100;
+
+$("score").textContent=xp+" XP";
+
+$("enemy").textContent="😵💥";
+
+$("enemy").className="dead";
+
+$("msg").textContent="ウェーイ！ 100 XP GET！";
+
+try{
+
+const voice=new SpeechSynthesisUtterance("ウォー！");
+
+voice.lang="ja-JP";
+
+voice.pitch=0.6;
+
+speechSynthesis.speak(voice);
+
+}catch(e){}
+
+setTimeout(()=>{
+
+i++;
+
+question();
+
+},800);
+
+};
+
+$("next").onclick=()=>{
+
+i++;
+
+question();
+
+};
+
+$("start").onclick=()=>{
+
+xp=0;
+
+$("score").textContent="0 XP";
+
+begin(words);
+
+};
+
 $("retry").onclick=()=>begin([...wrong]);
+
 </script>
+
 </body>
+
 </html>
