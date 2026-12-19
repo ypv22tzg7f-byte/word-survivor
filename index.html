@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORD SURVIVOR V11</title>
+<title>WORD SURVIVOR V11.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29495b,#091725 75%);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:12px;min-height:100vh}main{max-width:540px;margin:auto}h1{font-size:25px;color:#baffc9}h2{font-size:20px}p{margin:8px 0}small{color:#c4dce5}button{font:inherit;font-weight:bold;background:#28485c;color:white;border:0;border-radius:13px;padding:12px;min-height:44px;margin:4px;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.4}.primary{background:linear-gradient(125deg,#c8ff98,#65e5b6);color:#17362a}.good{background:#18945d}.bad{background:#a44655}.wide{width:96%}.panel{background:#163345;border:1px solid #3b5d6d;border-radius:16px;padding:12px;margin:10px 0}[hidden]{display:none!important}.wallet,.stats,.actions{display:flex;gap:7px;justify-content:space-between}.wallet strong{display:block;font-size:24px;color:#ffda7e}.actions button{flex:1}.stats{font-weight:bold;font-size:14px}.bar{background:#2a4356;height:8px;border-radius:10px;overflow:hidden;margin:8px 0}#fill{height:100%;background:#a4ffba;transition:width .2s}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.petbutton{font-size:12px;padding:5px;border:2px solid transparent;margin:0}.chosen{border-color:#adff99}.pet{position:relative;width:138px;height:138px;margin:auto}.pet canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px #0005)}.petbutton .pet,.colcard .pet{width:86px;height:86px;max-width:100%}.rare canvas{filter:drop-shadow(0 0 9px #ffe17e)}.legend canvas{filter:drop-shadow(0 0 15px #c19aff)}.decor{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:32px;pointer-events:none}.decor.face{top:32%}.decor.bodypart{top:65%}.decor.muscle{top:60%;width:120%;display:flex;justify-content:space-between;animation:flex .4s alternate infinite}@keyframes flex{to{transform:translateX(-50%) scale(1.15)}}#arena{height:184px;background:radial-gradient(ellipse at bottom,#51927e55,transparent 65%),#102a3b;border:1px solid #31596a;border-radius:16px;display:flex;align-items:center;justify-content:space-evenly;position:relative;overflow:hidden}#buddy,#eggbox{flex:1;min-width:0}#eggbox canvas{width:140px;height:140px;max-width:100%;display:block;margin:auto}#eggbox small{display:block;font-size:11px}#bubble{position:absolute;top:5px;left:5px;background:#edfff0;color:#1e5140;padding:5px 8px;border-radius:10px;font-size:13px;font-weight:bold}.peck{animation:peck .4s}.shake{animation:shake .5s}.burst{animation:burst .8s}@keyframes peck{40%{transform:translateX(24px) rotate(15deg)}}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}@keyframes burst{40%{transform:scale(1.14) rotate(-12deg);filter:brightness(1.5)}}#clock{height:19px;font-size:12px;text-align:right;color:#c6d8df}.question{background:#102638;border:1px solid #365d70;border-radius:14px;padding:8px;margin-top:6px}#word{font-size:34px;font-weight:900;overflow-wrap:anywhere}#wordno{font-size:12px;color:#b3d9e1}#pronounce{font-size:13px;padding:4px;min-height:32px;background:transparent}#answer{min-height:26px;font-size:20px;color:#fff1b0;font-weight:bold;margin:7px 0}#options button{width:97%;display:block;text-align:left;margin:5px auto;padding:9px 12px}#hint{background:#4b4432;border-radius:10px;color:#fff0b2;padding:8px;margin:5px 0;font-size:14px}#feedback{min-height:20px;color:#c6ffbe;font-size:14px;font-weight:bold}#pause{background:transparent;border:1px solid #526d80;font-size:13px}.studyrow{display:flex;justify-content:space-between;gap:10px;background:#254357;margin:5px 0;border-radius:10px;padding:10px;text-align:left}.studyrow span{color:#ffecad}#items{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}#items button{font-size:13px;border:1px solid #4b6b79}.level{color:#ffdf8a;font-size:12px}.high{background:linear-gradient(135deg,#65512e,#254052)}.itemicon{font-size:29px}.colcard{background:#233d50;padding:5px;font-size:11px;border-radius:12px}#resultbanner{background:radial-gradient(ellipse,#62643b,#163445);padding:15px;border-radius:16px}#resultbanner h2{color:#ffe389}.hatch{animation:birth 1.5s ease-out}@keyframes birth{0%{transform:scale(.1);filter:brightness(3)}65%{transform:scale(1.2)}}@media(max-height:700px){#arena{height:155px}.pet{height:116px;width:116px}#eggbox canvas{width:115px;height:115px}}
 
@@ -15,13 +15,13 @@
 <body>
 <main>
 <p id="boot">読み込み中… この表示が消えない場合はファイル全体を確認してください。</p><section id="home">
-<h1>WORD SURVIVOR V11</h1>
+<h1>WORD SURVIVOR V11.1</h1>
 <div class="panel"><div class="wallet"><button id="pointsbtn" aria-expanded="false">ママポイント<strong id="money"></strong></button><button id="cardsbtn">カード / キラ<strong id="cards"></strong></button><button id="dailybtn" aria-expanded="false">今日のクリア<strong id="daily"></strong></button></div>
 <div id="info" hidden></div><p id="booknote"></p><button id="book" class="primary wide" hidden>本1冊と交換する</button></div>
 <h2>相棒を選ぼう！</h2><div id="pets" class="grid"></div><small id="petcount"></small>
 <div class="panel"><h2>熟語の出題設定</h2><button id="hintbtn">ヒント ON</button><small><span id="hintnote"></span></small></div><h2>ステージ選択｜全15ステージ</h2><p>英単語 10 ・ 熟語 3 ・ 総合 2</p><button id="jump">総合確認へ ↓</button><div id="stages"></div>
 <div id="summary" class="panel"><h2>14・15　銀河の総合確認</h2><p id="allcount"></p><label>次回の確認日 <input type="date" id="checkdate"></label><button id="startall" class="primary wide">14　英単語 1,000問 総合確認</button><button id="resumeall" hidden>英単語の続きから</button><button id="startidioms" class="primary wide">15　熟語 300問 総合確認</button><button id="resumeidioms" hidden>熟語の続きから</button></div>
-<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><p id="storagewarn"></p><details id="recovery" class="panel"><summary>保護者用：学習記録の引き継ぎ・復元</summary><p>記録はこの端末内に保存されます。</p><button id="backupout">今の記録をコピー</button><button id="backupin">コピーした記録を復元</button><button id="findold">端末内の旧記録を確認</button><textarea id="recordtext" hidden style="width:98%;height:100px" placeholder="引き継ぎコード"></textarea><div id="recoverymsg" aria-live="polite"></div><div id="oldrecords"></div></details><button id="copycode">HTMLコードを全部コピー</button><textarea id="sourcebox" hidden readonly style="width:98%;height:180px"></textarea>
+<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><p id="storagewarn"></p><button id="copycode">HTMLコードを全部コピー</button><textarea id="sourcebox" hidden readonly style="width:98%;height:180px"></textarea>
 </section>
 <section id="game" hidden>
 <div class="stats"><span id="stage"></span><span id="group"></span></div><div class="stats"><span id="clearcount"></span><span id="remaining"></span></div><div class="bar"><div id="fill"></div></div>
@@ -1461,37 +1461,9 @@ $("dailybtn").onclick=()=>{wallet();panel("daily")};
 $("cardsbtn").onclick=shop;
 $("jump").onclick=()=>$("summary").scrollIntoView();
 
-const recoveryKey=KEY+"-recovery-before-restore";
-const validNumber=(n,limit=1000000)=>Number.isSafeInteger(Number(n))&&Number(n)>=0&&Number(n)<=limit;
-function decodeRecord(raw){
- const d=JSON.parse(raw);if(!d||typeof d.profile!=="object"||!d.profile||!validNumber(d.profile.money))throw Error("記録が確認できません");
- const p=d.profile;if(p.hatches!==undefined&&(!Array.isArray(p.hatches)||p.hatches.some(h=>!h||!Number.isInteger(h.pet)||!pets[h.pet])))throw Error("相棒の記録が確認できません");
- if(d.sessions!==undefined&&(!d.sessions||typeof d.sessions!=="object"||Array.isArray(d.sessions)))throw Error("学習記録の形式が違います");
- for(const [k,q] of Object.entries(d.sessions||{})){if(!banks[k]||!q||!Array.isArray(q.cleared)||!Array.isArray(q.queue)||!Array.isArray(q.missed)||!Number.isInteger(q.target)||q.target<1||q.target>banks[k].length)throw Error("学習記録の形式が違います")}
- return d;
-}
-function snapshotRecovery(){try{localStorage.setItem(recoveryKey,JSON.stringify({profile:P,sessions}));return true}catch(e){$("recoverymsg").textContent="保存できないため、復元を中止しました。";return false}}
-function restoreRecord(raw){
- try{const d=decodeRecord(raw);
- if(!confirm("現在の記録をこの記録（"+d.profile.money+"ママ）に置き換えます。よろしいですか？"))return;
- if(!snapshotRecovery())return;
- localStorage.setItem(KEY,JSON.stringify(d));location.reload();
- }catch(e){$("recoverymsg").textContent="復元できません："+e.message;}
-}
-function recoveryCandidates(){
- const box=$("oldrecords");box.replaceChildren();let count=0;
- try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith("word-survivor")||k===KEY)continue;
- let d;const raw=localStorage.getItem(k);try{d=decodeRecord(raw)}catch(e){continue}
- const p=d.profile,b=el("button","旧記録："+p.money+"ママ・相棒"+(1+new Set((p.hatches||[]).map(h=>h.pet).filter(i=>i!==0)).size)+"体");b.onclick=()=>restoreRecord(raw);box.append(b);count++;
- }}catch(e){}
- $("recoverymsg").textContent=count?"復元する記録を選択してください。":"このブラウザ内に別の旧記録は見つかりませんでした。";
-}
-$("backupout").onclick=async()=>{const raw=JSON.stringify({profile:P,sessions});const t=$("recordtext");t.hidden=false;t.value=raw;t.focus();t.select();try{await navigator.clipboard.writeText(raw);$("recoverymsg").textContent="記録をコピーしました。"}catch(e){$("recoverymsg").textContent="表示された記録をすべてコピーしてください。"}};
-$("backupin").onclick=()=>{const t=$("recordtext");if(t.hidden){t.hidden=false;t.focus();$("recoverymsg").textContent="引き継ぎコードを貼り付けて、もう一度復元を押してください。";return}restoreRecord(t.value)};
-$("findold").onclick=recoveryCandidates;
 load();home();$("boot").hidden=true;
 })();
 </script>
 </body>
 </html>
-<!-- V11 END 1300 | backup tools -->
+<!-- V11.1 END 1300 -->
