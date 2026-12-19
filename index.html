@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORD SURVIVOR</title>
+<style>
+body{background:#101b16;color:white;text-align:center;font-family:sans-serif;padding:20px}
+h1{color:#9cff57;font-size:30px}
+button{background:#9cff57;color:#152015;border:0;border-radius:14px;padding:18px;font-size:20px;font-weight:bold;margin:8px}
+#enemy{font-size:110px;animation:move 1s infinite alternate}
+#word{font-size:42px;font-weight:bold;margin:20px}
+#msg{min-height:60px;font-size:20px}
+#attack{background:#ffca38}
+@keyframes move{from{transform:translateX(-15px) rotate(-5deg)}to{transform:translateX(15px) rotate(5deg)}}
+</style>
+</head>
+<body>
+<h1>WORD SURVIVOR</h1>
+<p>STAGE 1 — 音声バトル</p>
+<p id="score">0 XP</p>
+<div id="enemy">🧟</div>
+<div id="progress">全5問</div>
+<div id="word">READY?</div>
+<div id="msg">声で日本語の意味を答えよう！</div>
+<button id="start">ゲームスタート</button>
+<button id="mic" hidden>🎤 回答する</button>
+<button id="pass" hidden>パス</button>
+<button id="attack" hidden>⚔️ 攻撃！</button>
+<button id="next" hidden>次へ</button>
+<button id="retry" hidden>苦手単語に再挑戦</button>
+<div id="review"></div>
+<script>
+const words=[
+["affect","影響を与える","影響する","影響を及ぼす","えいきょうする","えいきょうをあたえる"],
+["decline","減少する","衰える","減る","げんしょうする","へる"],
+["purchase","購入する","買う","こうにゅうする","かう"],
+["occur","起こる","発生する","生じる","おこる","はっせいする"],
+["reveal","明らかにする","公開する","あきらかにする"]
+];
+const faces=["🧟","👹","👾","💀","👽"];
+const $=id=>document.getElementById(id);
+let queue=[],wrong=[],i=0,xp=0,active=false,attempt=0,rec,timer;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function show(id,on){$(id).hidden=!on}
+function norm(s){return s.replace(/[、。！？\s]/g,"").replace(/です$/,"")}
+function stop(){
+clearTimeout(timer);
+active=false;
+if(rec){try{rec.abort()}catch(e){}}
+}
+function begin(list){
+stop();queue=[...list].sort(()=>Math.random()-.5);
+wrong=[];i=0;
+$("review").textContent="";
+show("start",false);show("retry",false);
+question();
+}
+function question(){
+stop();attempt=0;
+show("attack",false);show("next",false);
+if(i>=queue.length){
+show("mic",false);show("pass",false);
+$("enemy").textContent=wrong.length?"📚":"🏆";
+$("word").textContent=wrong.length?"復習タイム":"完全クリア！";
+$("progress").textContent="苦手単語："+wrong.length;
+$("msg").textContent=wrong.length?"覚えてから再挑戦しよう！":"苦手単語ゼロ！";
+$("review").innerText=wrong.map(w=>w[0]+" — "+w[1]).join("\n");
+show("retry",wrong.length>0);show("start",true);
+try{localStorage.setItem("weakStage1",JSON.stringify(wrong))}catch(e){}
+return;
+}
+$("enemy").textContent=faces[i%5];
+$("word").textContent=queue[i][0];
+$("progress").textContent=(i+1)+" / "+queue.length;
+$("msg").textContent="マイクを押して答えよう";
+show("mic",true);show("pass",true);
+}
+function judge(ok,said){
+stop();show("mic",false);show("pass",false);
+if(ok){
+$("msg").textContent="正解！ "+said;
+show("attack",true);
+}else{
+wrong.push(queue[i]);
+$("msg").textContent="不正解・パス　正解："+queue[i][1];
+show("next",true);
+}
+}
+$("mic").onclick=()=>{
+if(active)return;
+if(!SR){$("msg").textContent="このブラウザでは音声認識を利用できません";return}
+rec=new SR();
+rec.lang="ja-JP";
+rec.interimResults=false;
+rec.maxAlternatives=3;
+active=true;
+rec.onstart=()=>{
+if(!active)return;
+$("msg").textContent="🎤 3秒以内に答えて！";
+timer=setTimeout(()=>{if(active){try{rec.stop()}catch(e){judge(false,"")}}},3000);
+};
+rec.onresult=e=>{
+if(!active)return;
+let results=Array.from(e.results[0]).map(r=>norm(r.transcript));
+judge(results.some(s=>queue[i].slice(1).some(a=>norm(a)===s)),results[0]);
+};
+function retry(){
+if(!active)return;
+stop();
+if(attempt++===0){$("msg").textContent="聞き取れなかったよ。もう一度マイクを押してね";}
+else judge(false,"");
+}
+rec.onend=retry;
+rec.onerror=e=>{
+if(!active)return;
+if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+stop();$("msg").textContent="マイク・音声認識の許可を確認してね";
+}else retry();
+};
+try{rec.start()}catch(e){stop();$("msg").textContent="音声認識を開始できません"}
+};
+$("pass").onclick=()=>judge(false,"");
+$("attack").onclick=()=>{
+show("attack",false);
+xp+=100;$("score").textContent=xp+" XP";
+$("enemy").textContent="🤪💥";
+$("msg").textContent="ウェーイ！ 100 XP GET！";
+setTimeout(()=>{i++;question()},900);
+};
+$("next").onclick=()=>{i++;question()};
+$("start").onclick=()=>{xp=0;$("score").textContent="0 XP";begin(words)};
+$("retry").onclick=()=>begin([...wrong]);
+</script>
+</body>
+</html>
