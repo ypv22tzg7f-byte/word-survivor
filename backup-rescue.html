@@ -1,0 +1,17 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WORD SURVIVOR データ救出</title><style>*{box-sizing:border-box}body{font:17px system-ui;background:#102638;color:#f0fff8;padding:18px;margin:auto;max-width:550px}h1{font-size:24px}strong{font-size:35px;color:#ffdf8a}section{background:#1d4055;border-radius:16px;padding:16px;margin:14px 0}button{display:block;width:100%;padding:15px;border:0;border-radius:12px;background:#a4f2c5;color:#153828;font: bold 17px system-ui;margin:10px 0}button:disabled{opacity:.4}textarea{width:100%;height:130px;font-size:16px}p{line-height:1.6}</style></head><body><h1>WORD SURVIVOR データ救出</h1><p>この画面は保存済みデータを読み取るだけです。元のゲームは変更しません。学習データは外部に送信しません。</p><section><p>ママポイント</p><strong id="points">確認中</strong><p id="details"></p><p id="message" role="status"></p></section><button id="copy" disabled>学習データをコピー</button><button id="download" disabled>バックアップファイルを保存</button><textarea id="data" readonly hidden aria-label="バックアップデータ"></textarea><p>探している記録と同じポイント・仲間の数であれば、コピーまたはファイル保存をしてください。違う場合は元のゲームを閉じないでください。</p><script>
+"use strict";
+const key="word-survivor-v8-inline",el=id=>document.getElementById(id);
+let txt="";
+try{
+ const raw=localStorage.getItem(key);
+ if(raw===null)throw Error("このタブからは保存データが見つかりません");
+ const r=JSON.parse(raw),p=r.profile;
+ if(!p||!r.sessions||!Number.isFinite(p.money)||!Array.isArray(p.hatches)||!Array.isArray(p.owned))throw Error("記録の形式を確認できません");
+ el("points").textContent=p.money;
+ el("details").textContent="仲間 "+new Set([0,...p.hatches.map(h=>h.pet)]).size+"体 ／ カード "+p.cards+" ／ キラ "+p.shiny+" ／ 装備 "+p.owned.length+"個";
+ txt=JSON.stringify({format:"WORD-SURVIVOR-BACKUP",version:1,key,exportedAt:new Date().toISOString(),record:r});
+ el("data").value=txt;el("copy").disabled=el("download").disabled=false;el("message").textContent="保存データが見つかりました。数字を確認してください。";
+}catch(e){el("points").textContent="未確認";el("message").textContent=e.message+"。元のゲームを閉じたり、初期化したりしないでください。"}
+el("copy").onclick=async()=>{el("data").hidden=false;try{await navigator.clipboard.writeText(txt);el("message").textContent="コピーしました！ メモに貼り付けて保管してください。"}catch(e){el("data").focus();el("data").select();try{if(document.execCommand("copy")){el("message").textContent="コピーしました！ メモに貼り付けて保管してください。";return}}catch(e){}el("message").textContent="枠内を長押しして、すべて選択→コピーしてください。"}};
+el("download").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.href=url;a.download="word-survivor-backup.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);el("message").textContent="ファイルの保存先を確認してください。元のゲームは変更していません。"};
+</script></body></html>
