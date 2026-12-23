@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORD SURVIVOR V11.4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29495b,#091725 75%);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:12px;min-height:100vh}main{max-width:540px;margin:auto}h1{font-size:25px;color:#baffc9}h2{font-size:20px}p{margin:8px 0}small{color:#c4dce5}button{font:inherit;font-weight:bold;background:#28485c;color:white;border:0;border-radius:13px;padding:12px;min-height:44px;margin:4px;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.4}.primary{background:linear-gradient(125deg,#c8ff98,#65e5b6);color:#17362a}.good{background:#18945d}.bad{background:#a44655}.wide{width:96%}.panel{background:#163345;border:1px solid #3b5d6d;border-radius:16px;padding:12px;margin:10px 0}[hidden]{display:none!important}.wallet,.stats,.actions{display:flex;gap:7px;justify-content:space-between}.wallet strong{display:block;font-size:24px;color:#ffda7e}.actions button{flex:1}.stats{font-weight:bold;font-size:14px}.bar{background:#2a4356;height:8px;border-radius:10px;overflow:hidden;margin:8px 0}#fill{height:100%;background:#a4ffba;transition:width .2s}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.petbutton{font-size:12px;padding:5px;border:2px solid transparent;margin:0}.chosen{border-color:#adff99}.pet{position:relative;width:138px;height:138px;margin:auto}.pet canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px #0005)}.petbutton .pet,.colcard .pet{width:86px;height:86px;max-width:100%}.rare canvas{filter:drop-shadow(0 0 9px #ffe17e)}.legend canvas{filter:drop-shadow(0 0 15px #c19aff)}.decor{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:32px;pointer-events:none}.decor.face{top:32%}.decor.bodypart{top:65%}.decor.muscle{top:60%;width:120%;display:flex;justify-content:space-between;animation:flex .4s alternate infinite}@keyframes flex{to{transform:translateX(-50%) scale(1.15)}}#arena{height:184px;background:radial-gradient(ellipse at bottom,#51927e55,transparent 65%),#102a3b;border:1px solid #31596a;border-radius:16px;display:flex;align-items:center;justify-content:space-evenly;position:relative;overflow:hidden}#buddy,#eggbox{flex:1;min-width:0}#eggbox canvas{width:140px;height:140px;max-width:100%;display:block;margin:auto}#eggbox small{display:block;font-size:11px}#bubble{position:absolute;top:5px;left:5px;background:#edfff0;color:#1e5140;padding:5px 8px;border-radius:10px;font-size:13px;font-weight:bold}.peck{animation:peck .4s}.shake{animation:shake .5s}.burst{animation:burst .8s}@keyframes peck{40%{transform:translateX(24px) rotate(15deg)}}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}@keyframes burst{40%{transform:scale(1.14) rotate(-12deg);filter:brightness(1.5)}}#clock{height:19px;font-size:12px;text-align:right;color:#c6d8df}.question{background:#102638;border:1px solid #365d70;border-radius:14px;padding:8px;margin-top:6px}#word{font-size:34px;font-weight:900;overflow-wrap:anywhere}#wordno{font-size:12px;color:#b3d9e1}#pronounce{font-size:13px;padding:4px;min-height:32px;background:transparent}#answer{min-height:26px;font-size:20px;color:#fff1b0;font-weight:bold;margin:7px 0}#options button{width:97%;display:block;text-align:left;margin:5px auto;padding:9px 12px}#hint{background:#4b4432;border-radius:10px;color:#fff0b2;padding:8px;margin:5px 0;font-size:14px}#feedback{min-height:20px;color:#c6ffbe;font-size:14px;font-weight:bold}#pause{background:transparent;border:1px solid #526d80;font-size:13px}.studyrow{display:flex;justify-content:space-between;gap:10px;background:#254357;margin:5px 0;border-radius:10px;padding:10px;text-align:left}.studyrow span{color:#ffecad}#items{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}#items button{font-size:13px;border:1px solid #4b6b79}.level{color:#ffdf8a;font-size:12px}.high{background:linear-gradient(135deg,#65512e,#254052)}.itemicon{font-size:29px}.colcard{background:#233d50;padding:5px;font-size:11px;border-radius:12px}#resultbanner{background:radial-gradient(ellipse,#62643b,#163445);padding:15px;border-radius:16px}#resultbanner h2{color:#ffe389}.hatch{animation:birth 1.5s ease-out}@keyframes birth{0%{transform:scale(.1);filter:brightness(3)}65%{transform:scale(1.2)}}@media(max-height:700px){#arena{height:155px}.pet{height:116px;width:116px}#eggbox canvas{width:115px;height:115px}}
+
+.wallet{gap:4px}.wallet button{flex:1;margin:0;padding:10px 0;font-size:clamp(11px,3.3vw,15px);background:#214359}.wallet strong{font-size:20px;margin:4px auto}.wallet button[aria-expanded=true]{outline:2px solid #93fbc7}
+#info{line-height:1.7;color:#c5ffe6;font-size:14px}#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#stages .panel{margin:0;padding:9px 4px}#stages h2{font-size:16px;margin:3px}#stages p{font-size:13px;color:#c3dbe9}#stages button{font-size:14px;margin:3px 0;width:94%;padding:8px}#stages small{display:block}#stages .panel:last-child{grid-column:1/-1}
+#hintbtn{display:block;margin:4px auto 8px}#hintbtn[aria-pressed=true]{background:#9bf5c6;color:#13373a}#dailybar{width:100%;accent-color:#94fec2}
+.growth-tag{display:block;font-size:11px;font-weight:800;color:#d3ffab;margin-top:3px;line-height:1.3}.growth-target{font-size:11px;color:#ffe492!important;line-height:1.5;margin:4px 2px}.evo-preview{display:flex;justify-content:center;align-items:center;gap:4px}.evo-preview .pet{width:117px;height:117px}.evo-preview strong{color:#ffdf8a}.petbutton{overflow:hidden}.itemicon .pet{width:85px;height:85px}.equipped{outline:2px solid #b8ff99}#storagewarn:not(:empty){color:#ffb6a5;font-weight:bold}.result-trophy{color:#ffe18c;font-size:17px;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<p id="boot">読み込み中… この表示が消えない場合はファイル全体を確認してください。</p><section id="home">
+<h1>WORD SURVIVOR V11.4</h1>
+<div class="panel"><div class="wallet"><button id="pointsbtn" aria-expanded="false">ママポイント<strong id="money"></strong></button><button id="cardsbtn">カード / キラ<strong id="cards"></strong></button><button id="dailybtn" aria-expanded="false">今日のクリア<strong id="daily"></strong></button></div>
+<div id="info" hidden></div><p id="booknote"></p><button id="book" class="primary wide" hidden>本1冊と交換する</button></div>
+<h2>相棒を選ぼう！</h2><div id="pets" class="grid"></div><small id="petcount"></small><p><small>同じステージの復習・全問クリアで相棒が進化！</small></p>
+<div class="panel"><h2>熟語の出題設定</h2><button id="hintbtn">ヒント ON</button><small><span id="hintnote"></span></small></div><h2>ステージ選択｜全15ステージ</h2><p>英単語 10 ・ 熟語 3 ・ 総合 2</p><button id="jump">総合確認へ ↓</button><div id="stages"></div>
+<div id="summary" class="panel"><h2>14・15　銀河の総合確認</h2><p id="allcount"></p><label>次回の確認日 <input type="date" id="checkdate"></label><button id="startall" class="primary wide">14　英単語 1,000問 総合確認</button><button id="resumeall" hidden>英単語の続きから</button><button id="startidioms" class="primary wide">15　熟語 300問 総合確認</button><button id="resumeidioms" hidden>熟語の続きから</button></div>
+<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><div class="panel"><h2>音声テスト</h2><button id="testbeep">効果音テスト</button><button id="testen">英語の発音</button><button id="testja">日本語の読み上げ</button><p id="soundstatus" role="status" aria-live="polite">英語の発音は音声ファイルを使用します。音が出ない時は各テストボタンを押し、メディア音量を確認してください。</p></div><p id="storagewarn"></p><div class="panel" id="transfer"><h2>学習データのバックアップ・引き継ぎ</h2>
+<p id="transferstatus" role="status" aria-live="polite"></p>
+<button id="exportdata" class="primary wide">① 学習データをコピー</button>
+<button id="downloadbackup" class="wide">バックアップファイルを保存</button>
+<button id="importdata" class="wide">② 学習データを引き継ぐ</button>
+<button id="oldbackup" class="wide" hidden>更新前のデータをコピー</button>
+<button id="previousbackup" class="wide" hidden>引き継ぎ前のデータをコピー</button>
+<textarea id="transferbox" hidden style="width:98%;height:160px;font-size:16px" aria-label="学習データ"></textarea>
+<button id="applydata" class="good wide" hidden>内容を確認して引き継ぐ</button>
+<button id="canceltransfer" class="wide" hidden>閉じる（変更しない）</button>
+<small>ポイント・カード・相棒・装備・進化・苦手単語・途中の記録を保存。別の端末に移すときはコピーしたデータを貼り付けてください。自動同期ではありません。</small></div><button id="copycode">HTMLコードを全部コピー</button><textarea id="sourcebox" hidden readonly style="width:98%;height:180px"></textarea>
+</section>
+<section id="game" hidden>
+<div class="stats"><span id="stage"></span><span id="group"></span></div><div class="stats"><span id="clearcount"></span><span id="remaining"></span></div><div class="bar"><div id="fill"></div></div>
+<div id="arena"><div id="buddy"></div><div id="eggbox"></div><div id="bubble" hidden></div></div>
+<div id="clock"></div><div class="question"><div id="wordno"></div><div id="word"></div><button id="pronounce">🔊 発音</button><small id="pronstatus" role="status" aria-live="polite"></small></div>
+<div id="answer"></div><div id="options"></div><div id="hint" hidden><div id="hinttext"></div><div id="example"></div><button id="readhint">ヒント再生</button></div><div id="feedback"></div>
+<div class="actions"><button id="reveal" class="primary">答えを見る</button><button id="yes" class="good" hidden>○ 正解</button><button id="no" class="bad" hidden>× 不正解</button><button id="pass">パス</button></div><button id="pause">中断して保存</button>
+</section>
+<section id="result" hidden><h1>ミッション結果</h1><div id="resultbanner"></div><div id="studylist"></div><button id="continue" class="primary wide">再挑戦スタート</button><button id="resultback" class="wide">ホームへ</button></section>
+<section id="shop" hidden><h1>カードショップ</h1><div id="shopbuddy"></div><p id="shopcards"></p><p id="shopmsg"></p><div id="items"></div><button id="unequip">飾りを外す</button><button id="shopback">ホームへ</button></section>
+<section id="collection" hidden><h1>相棒図鑑</h1><div id="collectiongrid" class="grid"></div><button id="colback">ホームへ</button></section>
+</main>
+<script>window.WS_AUDIO={}</script>
+<script src="audio/words-1.js"></script>
+<script src="audio/words-2.js"></script>
+<script src="audio/words-3.js"></script>
+<script src="audio/words-4.js"></script>
+<script src="audio/words-5.js"></script>
+<script src="audio/words-6.js"></script>
+<script src="audio/words-7.js"></script>
+<script src="audio/words-8.js"></script>
+<script src="audio/words-9.js"></script>
+<script src="audio/words-10.js"></script>
+<script src="audio/words-17.js"></script>
+<script src="audio/words-18.js"></script>
+<script src="audio/words-19.js"></script>
+<script src="audio/test.js"></script>
+<script>
+(()=>{
+const originalSource="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const vocab=`last|続く
+affect|影響を与える
+claim|主張する
+ship|出荷する
+issue|発行する
+purchase|購入する
+occur|起こる・発生する
+deal|対処する
+consume|消費する
+present|提示する
+fire|解雇する
+regard|見なす
+fine|罰金を科す
+transfer|移す
+decline|減少する
+eliminate|取り除く
+indicate|示す
+ensure|確実にする
+expand|拡大する
+address|対処する
+identify|特定する
+construct|建設する
+invest|投資する
+obtain|手に入れる
+struggle|苦闘する
+counter|対抗する
+associate|関連づける
+register|登録する
+reveal|明らかにする
+species|種・種類
+diet|食事
+site|用地
+cell|細胞
+facility|施設
+practice|慣習
+resident|住民
+option|選択肢
+organ|臓器
+critic|批評家
+region|地域
+tax|税金
+access|利用する機会
+virus|ウイルス
+bill|請求書
+evidence|証拠
+attempt|試み
+account|口座
+theory|理論
+factor|要因
+stock|在庫
+chemical|化学物質
+media|メディア
+income|収入
+supply|供給
+shortage|不足
+poverty|貧困
+criminal|犯罪者
+budget|予算
+authority|権威
+genome|ゲノム
+atmosphere|雰囲気
+aid|援助
+measure|措置
+subject|被験者
+decade|10年間
+weapon|武器
+nutrient|栄養素
+expense|費用
+structure|構造
+adolescent|青少年
+procedure|手順
+minimum|最低限
+fuel|燃料
+resource|資源
+regulation|規則
+contract|契約
+insurance|保険
+employment|雇用
+ban|禁止
+vehicle|車両
+soil|土壌
+cargo|積み荷
+aircraft|航空機
+current|現在の
+political|政治の
+significant|重要な
+effective|効果的な
+military|軍事の
+due|期限が来た
+essential|不可欠な
+illegal|違法な
+immune|免疫のある
+numerous|多数の
+extreme|極端な
+general|一般的な
+agricultural|農業の
+overall|全体の
+additional|追加の
+entire|全体の
+severe|厳しい
+alter|変える
+adopt|採用する・養子にする
+vote|投票する
+determine|決定する
+enable|可能にする
+conduct|実施する
+direct|案内する・指揮する
+absorb|吸収する
+imply|暗示する
+operate|操作する・運営する
+demonstrate|実演する・証明する
+boost|増加させる・高める
+prove|証明する
+monitor|監視する
+defeat|打ち負かす
+protest|抗議する
+target|対象とする
+preserve|保護する
+oppose|反対する
+migrate|移住する
+analyze|分析する
+discourage|思いとどまらせる
+confirm|確認する
+intend|意図する
+predict|予測する
+extend|延長する
+figure|人物・数字・図表
+transportation|交通・輸送
+institution|機関・施設
+theft|盗み・窃盗
+candidate|候補者
+mammal|哺乳動物
+economist|経済学者
+protein|タンパク質
+immigrant|移民
+property|財産・不動産
+fund|資金
+habitat|生息地
+symptom|症状
+eruption|噴火・勃発
+quantity|量
+ad|広告
+saving|節約・貯蓄
+territory|領土
+threat|脅威
+sufferer|苦しむ人
+emission|排出・放出
+executive|幹部・経営者
+strategy|戦略
+riot|暴動
+district|地域
+election|選挙
+medication|薬・薬物治療
+breed|品種
+conflict|対立・衝突
+productivity|生産性
+organism|生物
+representative|代表者
+warehouse|倉庫
+refund|返金
+tuition|授業料
+range|範囲
+victim|被害者
+dose|服用量
+mainland|本土
+waterfall|滝
+satellite|衛星
+evolution|進化
+prey|獲物
+bystander|傍観者
+creature|生き物
+civilization|文明
+tribe|部族
+permission|許可
+barrier|障害物
+wage|賃金
+drone|無人機
+appearance|外観・出現
+embassy|大使館
+skeleton|骨格
+wildlife|野生生物
+potential|潜在的な
+limited|限定された
+rural|田舎の
+advanced|進歩した
+beneficial|有益な
+genetic|遺伝子の
+radical|根本的な・急進的な
+hostile|敵対的な
+fit|健康な・ふさわしい
+long-term|長期的な
+Arctic|北極の
+minor|小さい・重要でない
+risky|危険な
+complex|複雑な
+competitive|競争力のある
+immediate|即座の
+religious|宗教の
+related|関連した
+affordable|手ごろな
+donate|寄付する
+lessen|減らす
+manufacture|製造する
+commute|通勤・通学する
+exaggerate|誇張する
+suspect|疑う
+acquire|習得する
+reintroduce|再導入する
+reschedule|日時を変更する
+adapt|適応する
+generate|発生させる
+guarantee|保証する
+dump|投棄する
+update|更新する
+classify|分類する
+acknowledge|認める
+enforce|施行する・強制する
+renew|再開する・更新する
+overlook|見落とす・大目に見る
+evaluate|評価する
+commit|犯す・委託する
+argument|議論・口論
+archaeologist|考古学者
+reputation|評判・名声
+fossil|化石
+status|地位・身分
+contrast|対照・対比
+workplace|職場
+equality|平等
+colleague|同僚
+assistance|援助
+luxury|ぜいたく
+outbreak|突発・勃発
+council|議会・会議
+pottery|陶器
+assignment|任務・宿題
+particle|微粒子
+radiation|放射線・放射
+priority|優先
+content|内容・中身
+destination|目的地
+mine|鉱山・地雷
+injury|けが
+lottery|宝くじ・抽選
+feature|特徴
+labor|労働
+diabetes|糖尿病
+bulb|電球・球根
+résumé|履歴書・要約
+mud|泥
+psychology|心理学
+corporation|大企業・株式会社
+ecosystem|生態系
+promotion|昇進・促進
+administration|管理・政府
+complaint|苦情
+debt|借金
+requirement|必要条件
+workforce|労働力
+preference|好み
+refugee|難民
+inhabitant|居住者
+subscription|予約購読
+recipient|受取人
+shift|変化・交替
+vessel|船・容器
+ingredient|材料・成分
+qualified|有資格の
+widespread|広範囲にわたる
+alternative|代替の
+harsh|厳しい
+enormous|莫大な
+specific|明確な・特定の
+artificial|人工の
+toxic|有毒な
+flexible|柔軟な
+latest|最新の
+former|以前の・元の
+capable|有能な
+practical|実践的な
+mechanical|機械の
+federal|連邦政府の
+aggressive|攻撃的な
+adequate|十分な・適切な
+unexpected|思いがけない
+attractive|魅力的な
+sufficient|十分な
+costly|費用のかかる
+eventually|ついには
+otherwise|そうでなければ
+previously|以前に
+relatively|比較的に
+consequently|その結果
+constantly|絶えず
+typically|通常
+barely|かろうじて
+despite|にもかかわらず
+per|につき
+beneath|の下に
+whereas|〜であるのに
+post|投稿する
+reject|拒絶する
+consult|相談する
+obey|従う
+engage|従事させる・雇う
+restore|修復する
+colonize|植民地化する
+interact|交流する
+inspire|刺激を与える
+sue|訴える
+estimate|推定する
+strengthen|強くする
+carve|彫って作る
+convince|説得する
+propose|提案する
+blame|非難する・責任を負わせる
+collapse|崩れ落ちる
+import|輸入する
+load|積む
+pollute|汚染する
+spot|場所・斑点
+prescription|処方箋
+duty|義務・責任
+union|組合・統合
+concept|概念
+root|根本・根
+survival|生き残ること
+maintenance|保守・維持
+formation|形成
+educator|教育者
+kidney|腎臓
+nutrition|栄養
+brand|ブランド・銘柄
+storage|保管・貯蔵
+firm|会社・商社
+statistics|統計
+toll|損失・通行料金
+tip|秘訣・チップ
+CEO|最高経営責任者
+circumstance|状況・事情
+outsider|部外者
+reduction|減少・削減
+settlement|開拓地・解決
+divorce|離婚
+likelihood|可能性
+livestock|家畜
+possession|所有物・所有
+plot|小区画・陰謀・筋
+category|部類・区分
+welfare|福祉
+moisture|湿気・水分
+obesity|肥満
+grant|助成金・奨学金
+layer|層
+secretary|秘書
+anxiety|不安
+ownership|所有権
+foundation|基礎・基盤
+division|不和・分割
+establishment|設立・組織
+conservation|保護・保存
+murder|殺人
+presence|存在・出席
+paradox|逆説・矛盾
+prisoner|囚人
+surgeon|外科医
+frequency|頻度
+port|港
+reception|歓迎会・受付
+coworker|同僚
+rust|さび
+athletics|スポーツ・運動競技
+voyage|船旅・航海
+ecologist|生態学者
+soul|魂
+isolated|孤立した
+biased|偏った
+multiple|多数の
+critical|批判的な・重大な
+remote|遠い・人里離れた
+encouraging|勇気づける
+underground|地下の
+stable|安定した
+domestic|国内の・家庭の
+shallow|浅い・浅薄な
+willing|喜んで〜する
+superior|優れている
+profitable|利益になる
+solid|確実な・固体の
+tremendous|途方もない
+intellectual|知的な
+chief|主な・最高位の
+steady|着実な・一定の
+evil|邪悪な
+coastal|沿岸の
+dairy|酪農の・乳製品の
+digestive|消化の
+loyal|忠実な
+sensory|感覚の
+fancy|高級な・装飾的な
+spoil|台無しにする
+stimulate|刺激する
+distract|注意をそらす
+bargain|交渉する
+emerge|現れる・明らかになる
+browse|見て回る・拾い読みする
+define|定義する
+adjust|調節する
+deserve|値する
+undergo|経験する
+contradict|矛盾する・反駁する
+withdraw|引き出す・撤退する
+accompany|一緒に行く
+infect|感染させる
+rebel|反抗する
+convert|変える・改造する
+calculate|計算する
+utilize|利用する
+admit|認める
+punish|罰する
+approve|承認する
+owe|借りがある・おかげである
+proceed|先へ進む
+navigate|操縦する
+postpone|延期する
+swallow|飲み込む
+tailor|合わせて作る
+overhear|偶然耳にする
+consequence|結果・重要さ
+application|申請・適用
+workout|運動・練習
+obstacle|障害
+treaty|条約
+deforestation|森林破壊
+infrastructure|インフラ・基盤
+contribution|貢献・寄付
+congestion|混雑
+exposure|さらされること・暴露
+blow|打撃
+participation|参加
+crisis|危機
+ancestor|先祖
+architect|建築家
+existence|存在
+deposit|内金・預金
+finance|金融・財政
+awareness|認識・意識
+intake|摂取量
+witness|目撃者・証人
+coverage|報道・補償範囲
+lawsuit|訴訟
+session|会議・会期
+means|手段・方法
+pioneer|先駆者
+satisfaction|満足
+basis|根拠・基礎
+element|要素
+phenomenon|現象
+scale|規模・程度
+journal|専門雑誌
+grain|穀物
+continent|大陸
+headquarters|本社・本部
+globalization|グローバル化
+brochure|パンフレット
+inspection|検査
+attendance|出席・出席者数
+copper|銅
+dozen|12個・1ダース
+flu|インフルエンザ
+burial|埋葬
+mold|カビ
+patch|小区画・継ぎ
+diagram|図表
+placement|斡旋・配置
+shame|残念なこと・恥
+wheelchair|車椅子
+experienced|熟練した
+initial|初期の
+mainstream|主流の
+appropriate|適切な
+fake|偽の
+alert|油断のない
+fatal|致命的な
+nutritious|栄養になる
+sophisticated|洗練された
+automatic|自動の
+raw|生の・未加工の
+slight|わずかな
+man-made|人工の
+aging|高齢化が進む
+spiritual|精神的な
+endangered|絶滅の危機にある
+sticky|粘着性の
+fertile|肥沃な
+elsewhere|ほかのところで
+altogether|完全に
+strictly|厳格に
+beforehand|前もって
+likewise|同じように
+detect|感知する
+combat|撲滅しようとする
+pose|引き起こす・提起する
+emphasize|強調する
+highlight|強調する
+resist|抵抗する
+exceed|超える
+relocate|移転させる
+disprove|反証する
+crawl|はって進む
+foster|促進する・育てる
+harass|悩ます
+magnify|拡大する
+sneak|こっそり動く
+stray|迷い出る
+worsen|悪化する
+advocate|主張する・擁護する
+evacuate|避難させる
+verify|確認する・実証する
+abuse|虐待する・悪用する
+scatter|まき散らす
+endorse|推奨する・支持する
+modify|修正する
+penetrate|貫く・浸透する
+conform|従う・一致する
+leave|休暇
+tissue|組織・ティッシュ
+gut|腸・消化管
+lightning|稲妻
+camel|ラクダ
+antioxidant|抗酸化物質
+disorder|障害・無秩序
+cattle|牛
+oath|誓い
+monument|記念碑
+heating|暖房
+germ|細菌
+legend|伝説
+auditorium|講堂
+therapy|療法・治療
+heritage|遺産
+invasion|侵略
+instruction|指示・使用説明
+extinction|絶滅
+creativity|創造性
+plantation|大規模農園
+drought|干ばつ
+wealth|富・財産
+reminder|思い出させるもの
+inquiry|問い合わせ
+investigation|調査
+boundary|境界
+compartment|区画
+substitute|代用品
+hybrid|雑種・混合物
+characteristic|特徴
+routine|日課
+edge|端・優位
+incident|事件
+clue|手がかり
+removal|除去
+outcome|結果
+altitude|高度
+closure|閉鎖
+compound|化合物
+surplus|余剰
+vaccine|ワクチン
+reference|言及・参照
+obligation|義務
+ritual|儀式
+mean|意地の悪い
+coral|サンゴの
+novel|斬新な
+relevant|関連のある
+efficient|効率的な
+fragile|壊れやすい
+impressive|印象的な
+offensive|不快な
+distinct|明確な・異なる
+temporary|一時的な
+arrogant|傲慢な
+spacious|広々とした
+reasonable|合理的な
+substantial|かなりの・実質的な
+disabled|障害のある
+straightforward|率直な・単純な
+tame|飼い慣らされた
+mandatory|義務的な
+edible|食用の
+outstanding|傑出した
+deadly|致命的な
+petty|ささいな
+definitely|間違いなく
+roughly|おおよそ
+virtually|ほとんど
+apparently|どうやら
+unfairly|不公平に
+briefly|短時間・簡潔に
+aside|わきに
+legally|合法的に
+resort|訴える・頼る
+submit|提出する
+originate|由来する
+regret|後悔する
+cooperate|協力する
+revise|改訂する
+restrict|制限する
+occupy|占める
+fade|色あせる・消える
+relieve|和らげる
+suppress|抑制する
+starve|飢える
+scratch|引っかく
+unite|団結する
+grip|しっかり握る
+surrender|降伏する
+twist|ねじる
+remodel|改装する
+triple|3倍にする
+drown|溺れる
+lean|傾く
+soak|浸す
+hover|空中にとどまる
+interrupt|中断する
+socialize|交流する
+termite|シロアリ
+microbe|微生物
+beverage|飲料
+paperwork|書類事務
+descendant|子孫
+sculpture|彫刻
+handout|配布資料
+replacement|交換・代替
+minister|大臣
+stream|小川
+predator|捕食動物
+observer|観察者
+commission|手数料・委員会
+committee|委員会
+junk|がらくた
+departure|出発
+description|描写・説明
+supervisor|監督者
+guidance|指導
+landscape|風景
+crew|乗組員
+drain|排水管
+stereotype|固定観念
+edition|版
+graphic|図・挿絵
+pathway|小道
+reunion|再会
+cliff|崖
+coordinator|取りまとめ役
+depth|深さ
+liver|肝臓
+monopoly|独占
+usage|使用・使い方
+chart|図表・グラフ
+expectancy|期待・見込み
+nowhere|どこにも〜ない
+courthouse|裁判所
+cove|入り江
+dock|埠頭
+ministry|省
+inflammation|炎症
+cholesterol|コレステロール
+gender|性別
+depression|うつ病・不況
+stem|茎
+personnel|職員
+controversy|論争
+recognition|認識
+applicant|応募者
+anthropologist|人類学者
+sewage|汚水・下水
+acceptable|受け入れられる
+nuclear|原子力の
+moral|道徳の
+marine|海洋の
+conventional|従来の
+awful|ひどい
+consistent|一貫した
+primitive|原始的な
+mature|成熟した
+unfamiliar|不慣れな
+impractical|実用的でない
+unpredictable|予測できない
+misleading|誤解を招く
+plentiful|豊富な
+Mediterranean|地中海の
+unsafe|危険な
+bare|むき出しの
+feeble|弱々しい
+horrible|ひどい
+scenic|景色のよい
+supplementary|補足の
+nosy|詮索好きな
+intermediate|中間の
+universal|普遍的な
+capture|捕らえる
+arise|起こる
+implement|実行する
+reproduce|複製する
+seize|つかむ・押収する
+dominate|支配する
+complicate|複雑にする
+scan|ざっと見る
+negotiate|交渉する
+illustrate|説明する・例示する
+encounter|遭遇する
+confine|限定する
+transmit|送る・伝える
+administer|管理する・投与する
+ease|和らげる
+resume|再開する
+pursue|追求する
+decay|腐敗する
+shrink|縮む
+cherish|大切にする
+launch|売り出す・発射する
+accommodate|収容する
+withstand|耐える
+halt|停止する
+transform|大きく変える
+transplant|移植する
+retail|小売りする
+abandon|捨てる
+developer|開発者
+circulation|循環
+appliance|電化製品・器具
+bond|絆
+circuit|回路・巡回
+innovation|革新
+infant|幼児
+transaction|取引
+celebrity|有名人
+checkup|健康診断
+makeup|構成・化粧
+respondent|回答者
+well-being|健康・幸福
+flaw|欠点
+strain|重圧・負担
+rivalry|競争
+publicity|知名度・宣伝
+consent|同意
+addiction|依存
+profession|職業
+sacrifice|犠牲
+nerve|度胸・神経
+assumption|仮定・思い込み
+context|文脈・背景
+era|時代
+trait|特徴
+voucher|クーポン券
+draft|下書き
+blaze|炎
+currency|通貨
+stance|立場
+fluid|液体
+dispute|論争
+counterpart|対応する人・物
+perception|認識・知覚
+custody|親権・拘留
+venue|会場
+dread|恐れ
+incentive|動機・奨励
+disgust|嫌悪
+province|州
+proponent|支持者
+commercial|商業の
+excessive|過度の
+vulnerable|弱い・傷つきやすい
+protective|保護する
+secure|安全な
+obvious|明らかな
+reluctant|気が進まない
+confident|自信のある
+intelligent|知能の高い
+barren|不毛の
+epidemic|流行性の
+reliable|信頼できる
+curious|好奇心の強い
+hasty|急ぎの
+behavioral|行動の
+bulky|かさばった
+faulty|欠陥のある
+hectic|非常に忙しい
+knowledgeable|知識の豊富な
+tense|緊迫した
+intact|損なわれていない
+comprehensive|包括的な
+hesitant|ためらいがちな
+scarce|不足した
+defensive|防御的な
+permanently|永久に
+nonetheless|それにもかかわらず
+primarily|主として
+intentionally|故意に
+abruptly|突然に
+outsource|外注する
+applaud|拍手する
+bribe|買収する
+replicate|複製する
+stroll|ぶらぶら歩く
+swell|膨らむ
+uphold|支持する
+vomit|吐く
+expire|期限が切れる
+recruit|募集する
+enhance|高める
+accumulate|蓄積する
+designate|指定する
+conceal|隠す
+disregard|無視する
+accelerate|加速する
+revive|復活させる
+enact|制定する
+exert|行使する
+leak|漏らす・漏れる
+jail|投獄する
+reform|改革する
+declare|宣言する
+outline|要点を述べる
+annoy|いらだたせる
+interfere|妨げる
+nest|巣
+founder|創設者
+biologist|生物学者
+arrangement|準備・取り決め
+landfill|ごみ埋め立て地
+trunk|幹・トランク
+principle|原則
+series|連続
+independence|独立
+exploration|探検
+justice|正義
+humanity|人類・人間性
+involvement|関与
+accounting|会計
+discrimination|差別
+inequality|不平等
+master|修士
+millennium|千年紀
+refusal|拒否
+wound|傷
+absence|不在
+distribution|分配
+wilderness|荒野
+concentration|集中・濃度
+craft|工芸品
+crust|地殻・パンの耳
+basement|地下室
+janitor|管理人
+prejudice|偏見
+prosperity|繁栄
+robbery|強盗
+warranty|保証
+appetite|食欲
+bullet|弾丸
+preparation|準備
+citizenship|市民権
+stale|新鮮でない
+disadvantaged|恵まれない
+ongoing|継続中の
+sturdy|頑丈な
+unauthorized|権限のない
+verbal|口頭の
+weary|疲れ果てた
+equivalent|同等の
+intense|激しい
+consecutive|連続した
+noticeable|目立つ
+crucial|重大な
+electrical|電気の
+steep|急な
+civil|市民の
+supreme|最高の
+elite|えり抜きの
+broad|幅広い
+industrial|産業の
+allied|連合の
+external|外部の
+mere|単なる
+latter|後者の
+presidential|大統領の
+ethical|倫理的な
+realistic|現実的な
+harmless|無害の
+underlying|根本的な
+urgent|緊急の
+complimentary|無料の
+eager|熱望した
+loudly|大声で
+accordingly|それに応じて
+occasionally|時々
+smoothly|順調に
+frankly|率直に
+notably|とりわけ
+continuously|連続して
+compel|強制する
+distinguish|区別する
+heighten|高める
+ruin|台無しにする
+equip|装備する
+export|輸出する
+glance|ちらりと見る
+notify|知らせる
+overdo|やりすぎる
+pierce|穴を開ける
+overestimate|過大評価する
+raid|手入れする・急襲する
+recall|思い出す・回収する
+simplify|簡単にする
+wrinkle|しわを寄せる
+conspire|陰謀を企てる
+imitate|まねる
+inhale|吸い込む
+overrate|過大評価する
+sympathize|同情する
+glide|滑らかに動く
+kidnap|誘拐する
+pretend|ふりをする
+simmer|弱火で煮る
+thaw|解凍する
+unfold|明らかになる・広げる
+detain|拘留する・引き留める
+puncture|パンクさせる
+strangle|絞め殺す・抑制する
+hygiene|衛生
+oppression|抑圧
+collaboration|合作・協力
+harbor|港
+lawn|芝生
+pedestrian|歩行者
+racism|人種差別
+summit|首脳会議・頂上
+bug|虫
+dirt|汚れ・泥
+maternity|妊産婦のための・母性
+stroke|脳卒中・打撃
+tale|物語
+certainty|確実性
+imbalance|不均衡
+incidence|発生率
+pit|穴・くぼみ
+texture|手触り
+thumb|親指
+undergraduate|大学生
+wisdom|知恵
+bride|花嫁
+dictator|独裁者
+signature|署名
+testament|証し・遺言
+attachment|添付ファイル・愛着
+bachelor|独身男性・学士
+blister|水ぶくれ
+blockade|封鎖
+condo|分譲マンション
+invoice|請求書
+leisure|余暇
+meditation|瞑想
+procession|行列
+unrest|混乱・不安
+equator|赤道
+exhausted|疲れ果てた
+problematic|問題のある
+desirable|望ましい
+geological|地質学の
+rash|軽率な
+solitary|孤独な
+uneven|でこぼこした
+antique|骨董の
+dense|密集した
+economical|経済的な
+fictional|架空の
+gradual|徐々の
+intimate|親密な
+lengthy|長い
+ultimate|最終の・究極の
+victorious|勝利を得た
+witty|機知に富んだ
+blurry|ぼやけた
+exceptional|例外的に優れた
+finite|有限の
+on-the-job|実地の
+vacant|空いている
+cheery|陽気な
+cowardly|臆病な
+immeasurable|計り知れない
+impaired|損なわれた
+impassable|通行できない
+inactive|不活発な
+inconvenient|不便な
+superstitious|迷信深い
+unpleasant|不快な
+wicked|邪悪な
+ecological|生態学の
+imaginary|架空の
+ripe|熟した`;
+const idioms=`account for|説明する・割合を占める|accountは説明や計算のイメージ|This accounts for the delay.
+accuse A of B|AをBのことで非難する|相手のしたことを責めるイメージ|They accused him of lying.
+act on|に従って行動する|助言をもとに行動するイメージ|Act on my advice.
+act out|身振りで演じる|行動で外に表現するイメージ|Act out the story.
+add up to|合計で〜になる|数字を足して合計を出す|The costs add up to $50.
+adhere to|順守する|ルールにぴったりくっつくイメージ|Adhere to the rules.
+air out|換気する|新しい空気を入れるイメージ|Air out the room.
+all but|ほとんど|わずかな部分だけが残るイメージ|The work is all but finished.
+allow for|考慮に入れる|必要な分を見込んでおく|Allow for extra time.
+answer for|責任を負う|自分の行動について答える|You must answer for your actions.
+aspire to do|することを熱望する|高い目標を目指すイメージ|I aspire to be a doctor.
+attribute A to B|Aの原因をBだと考える|結果と原因を結びつける|She attributed her success to hard work.
+back down|引き下がる・撤回する|後ろへ下がるイメージ|He refused to back down.
+back off|手を引く|相手から離れるイメージ|Please back off.
+back up|裏付ける・支援する|後ろから支えるイメージ|The facts back up her claim.
+bank on|当てにする|銀行に預けるように信頼する|You can bank on me.
+be committed to|に専念している|目標にしっかり取り組む|He is committed to learning.
+be destined to do|する運命である|目的地が決まっているイメージ|She was destined to succeed.
+be free of|がない・から解放されている|何かに縛られず自由な状態|The food is free of sugar.
+be obsessed with|に取りつかれている|頭の中がそれでいっぱい|He is obsessed with games.
+be subject to|の影響を受けやすい|ある条件の下に置かれる|Prices are subject to change.
+blast off|打ち上げられる|ロケットが勢いよく飛び立つ|The rocket blasted off.
+blow up|爆発する・激怒する|風船が破裂するイメージ|The balloon blew up.
+bounce back|回復する・立ち直る|ボールが跳ね返るイメージ|She bounced back quickly.
+branch off|枝分かれする|木の枝が分かれていく|The road branches off here.
+break away from|から離脱する|つながりを壊して離れる|He broke away from the group.
+break down|故障する・決裂する|機械や仕組みが崩れる|My car broke down.
+break off|中断する|途中で折って切り離す|They broke off the talks.
+break out|勃発する|急に外へ飛び出すイメージ|A fire broke out.
+bring about|引き起こす|ある結果を持ってくる|The law brought about change.
+bring down|打ち倒す・低下させる|下へ落とすイメージ|They brought down the price.
+bring off|成し遂げる|難しいことを成功させる|They brought off a difficult task.
+bring on|もたらす|ある状態を引き寄せる|Stress can bring on headaches.
+bring out|引き出す|中にあるものを外に出す|She brings out the best in him.
+bump into|ばったり出会う|偶然ぶつかるイメージ|I bumped into my friend.
+burn out|疲れ果てる|燃料を全部燃やし切る|He burned out at work.
+by means of|を用いて|ある手段を使うイメージ|We traveled by means of a boat.
+call for|必要とする・要求する|必要なものを呼び求める|This job calls for patience.
+call off|中止する|予定を取り消すイメージ|They called off the game.
+call on|訪ねる・頼む|人のところへ行くイメージ|I called on my teacher.
+carry away|持ち去る・夢中にさせる|遠くへ運び去るイメージ|He was carried away by excitement.
+carry through|成し遂げる|最後まで運び通す|She carried through her plan.
+catch up on|遅れを取り戻す|遅れた分に追いつく|I caught up on my homework.
+check off|チェックをつける|リストに印をつける|Check off each item.
+chip in|出し合う|みんなが少しずつ出す|Let's chip in for a gift.
+clean out|中をきれいにする|中身を出して掃除する|Clean out the closet.
+clear out|空にする|中身を全部取り除く|Clear out your desk.
+clear up|解明する・誤解を解く|曇りが晴れるイメージ|Let's clear up the problem.
+close in on|包囲する・迫る|周囲から近づいてくる|The police closed in on him.
+come after|追跡する|後ろから追いかける|The dog came after me.
+come before|審議される|判断する人の前に出る|The case came before the judge.
+come down to|結局〜ということになる|話の核心に下りていく|It comes down to money.
+come down with|病気にかかる|病気で調子が落ちる|I came down with a cold.
+come into|状態になる・受け継ぐ|新しい状態に入る|She came into a fortune.
+come off|うまくいく・結果となる|計画が実現するイメージ|The plan came off well.
+come through|期待に応える|困難を通り抜ける|She came through for us.
+comply with|に従う|ルールに合わせて行動する|Comply with the law.
+contribute to|貢献する・一因となる|自分の力を足すイメージ|Exercise contributes to good health.
+cope with|対処する|困難にうまく対応する|He copes with stress.
+count for|価値がある|どれだけ重要か数えるイメージ|Experience counts for a lot.
+count on|当てにする|信頼できる数に入れる|You can count on me.
+cover for|代理を務める|人の代わりをカバーする|Can you cover for me?
+cover up|隠す|上から覆って見えなくする|They covered up the mistake.
+crack up|大笑いする・精神的に参る|気持ちの緊張が破れる|His joke cracked me up.
+cross out|線を引いて消す|バツ印で消すイメージ|Cross out the wrong answer.
+cut back on|削減する|余分な部分を切り戻す|Cut back on spending.
+cut down on|減らす|量を切って小さくする|Cut down on sugar.
+cut in|割り込む|途中に入り込む|Don't cut in.
+deal in|商う|商品を取引するイメージ|They deal in antiques.
+deprive A of B|AからBを奪う|人から必要なものを取り上げる|The noise deprived me of sleep.
+die down|静まる|勢いが弱くなる|The wind died down.
+die out|絶滅する|最後まで消えてしまう|Many species have died out.
+dispose of|処分する|不要なものを片付ける|Dispose of the waste safely.
+do away with|廃止する|不要な仕組みをなくす|They did away with the old rule.
+drag on|長引く|ずるずると続いていく|The meeting dragged on.
+drag out|長引かせる|無理に引き延ばす|Don't drag out the meeting.
+draw on|利用する|持っている力を引き出す|Draw on your experience.
+draw up|作成する|計画を形にする|They drew up a contract.
+dream up|考え出す|想像からアイデアを生み出す|She dreamed up a new game.
+drive off|追い払う|遠くへ追いやる|The guard drove off the dog.
+drive up|急上昇させる|上へ押し上げる|Demand drove up prices.
+drop back|後退する|後ろへ落ちるイメージ|The runner dropped back.
+drop out|中途退学する・脱落する|集団から外へ落ちる|He dropped out of school.
+ease into|徐々に慣れる|ゆっくり新しい状態へ入る|Ease into your new routine.
+eat up|使い果たす|全部食べてしまうイメージ|The repairs ate up our savings.
+embark on|着手する|船に乗って出発する|They embarked on a new project.
+endear A to B|AをBに慕わせる|dearは大切な人という意味|His kindness endeared him to us.
+even up|均等にする|evenは平らで等しい状態|Let's even up the teams.
+face off|対決する|向かい合って勝負する|The teams faced off.
+fall away|減少する・離れる|落ちて離れていく|Attendance fell away.
+fall back on|最後の頼みにする|困ったとき後ろの支えに戻る|I can fall back on my savings.
+fall for|だまされる|わなに落ちるイメージ|Don't fall for that trick.
+fall off|減少する|下へ落ちるイメージ|Sales fell off.
+fall on|降りかかる|責任などが上から落ちてくる|The duty fell on me.
+fall through|失敗する|計画が穴から落ちるイメージ|Our plan fell through.
+fall under|の範囲に入る|分類の下に入るイメージ|This falls under science.
+feel for|同情する|相手の気持ちを感じる|I feel for you.
+figure out|理解する・解決する|考えて答えを見つける|I figured out the answer.
+fill out|記入する|空欄を埋めて完成させる|Fill out this form.
+fire up|始動させる・奮い立たせる|火をつけて動き出す|Fire up the engine.
+fit into|溶け込む・収まる|使用場面：a new team|関連語句：a new team
+fix up|修理する・改装する|使用場面：an old bicycle|関連語句：an old bicycle
+for all|〜にもかかわらず|使用場面：his success|関連語句：his success
+for the time being|当分の間|使用場面：stay here|関連語句：stay here
+force down|感情を抑える|使用場面：anger|関連語句：anger
+free up|解放する・自由にする|使用場面：some time|関連語句：some time
+frown on|難色を示す|使用場面：bad behavior|関連語句：bad behavior
+gear up|準備をする|使用場面：for a race|関連語句：for a race
+get around|動き回る・回避する|使用場面：the city|関連語句：the city
+get around to doing|ようやく〜する時間ができる|使用場面：cleaning the room|関連語句：cleaning the room
+get away with|罰を受けずに済む|使用場面：cheating|関連語句：cheating
+get by|何とかやっていく|使用場面：on little money|関連語句：on little money
+get down to|本気で取りかかる|使用場面：work|関連語句：work
+get in on|参加する|使用場面：the project|関連語句：the project
+get into|夢中になる・ある状態になる|使用場面：music|関連語句：music
+get on with|続ける・仲良くやる|使用場面：the work|関連語句：the work
+give away|秘密を漏らす・無料で与える|使用場面：a secret|関連語句：a secret
+give in|降参する・屈する|使用場面：to pressure|関連語句：to pressure
+give off|光やにおいを発する|使用場面：heat|関連語句：heat
+give A over to B|AをBに引き渡す|使用場面：the keys to her|関連語句：the keys to her
+give rise to|引き起こす|使用場面：problems|関連語句：problems
+go back on|約束などを破る|使用場面：a promise|関連語句：a promise
+go for|選ぶ|使用場面：the blue one|関連語句：the blue one
+grow into|成長して着られるようになる|使用場面：a jacket|関連語句：a jacket
+grow on|だんだん気に入る|使用場面：the song|関連語句：the song
+grow out of|成長して習慣をやめる|使用場面：a habit|関連語句：a habit
+hand down|後世に伝える・判決を下す|使用場面：a tradition|関連語句：a tradition
+hand off|任せる・引き渡す|使用場面：a task|関連語句：a task
+hand out A (to B)|AをBに配る|使用場面：flyers|関連語句：flyers
+hang around|ぶらつく|使用場面：the station|関連語句：the station
+hang on|少し待つ|使用場面：a minute|関連語句：a minute
+hang up|電話を切る|使用場面：the phone|関連語句：the phone
+head off|阻止する・出かける|使用場面：a crisis|関連語句：a crisis
+head out|出かける|使用場面：for town|関連語句：for town
+hold back|抑えておく|使用場面：tears|関連語句：tears
+hold off|延期する|使用場面：the decision|関連語句：the decision
+hold out|持ちこたえる・差し出す|使用場面：against pressure|関連語句：against pressure
+hold over|上映を延長する・延期する|使用場面：a movie|関連語句：a movie
+in a row|連続で|使用場面：three days|関連語句：three days
+in favor of|賛成して|使用場面：the plan|関連語句：the plan
+in response to|〜に応じて|使用場面：a request|関連語句：a request
+in terms of|〜の観点から|使用場面：cost|関連語句：cost
+in the event of|〜の場合には|使用場面：an emergency|関連語句：an emergency
+in vain|無駄に|使用場面：try|関連語句：try
+jump at|すぐに飛びつく|使用場面：a chance|関連語句：a chance
+keep track of|把握する・跡をたどる|使用場面：expenses|関連語句：expenses
+keep up with|遅れずについていく|使用場面：the class|関連語句：the class
+kick around|案をあれこれ検討する|使用場面：ideas|関連語句：ideas
+kick in|効き始める|使用場面：medicine|関連語句：medicine
+kick off A (with B)|BでAを開始する|使用場面：the event|関連語句：the event
+kick A out (of B)|AをBから追い出す|使用場面：a member|関連語句：a member
+knock down|取り壊す・倒す|使用場面：a wall|関連語句：a wall
+lay into|厳しく非難する|使用場面：someone|関連語句：someone
+lay off|解雇する|使用場面：workers|関連語句：workers
+leave off|やめる|使用場面：working|関連語句：working
+let alone|まして〜はなおさら|使用場面：a car|関連語句：a car
+let down|失望させる|使用場面：a friend|関連語句：a friend
+let out|声などを出す・外に出す|使用場面：a sigh|関連語句：a sigh
+let up|弱まる・やむ|使用場面：rain|関連語句：rain
+level off|横ばいになる|使用場面：prices|関連語句：prices
+lift off|離陸する|使用場面：the rocket|関連語句：the rocket
+live up to|期待に応える|使用場面：expectations|関連語句：expectations
+lock in|固定する・閉じ込める|使用場面：a price|関連語句：a price
+look down on|見下す|使用場面：others|関連語句：others
+make ends meet|収入内でやりくりする|使用場面：a small salary|関連語句：a small salary
+make do with|あり合わせで済ます|使用場面：old tools|関連語句：old tools
+make it|間に合う・成功する|使用場面：on time|関連語句：on time
+make out|理解する・うまくやる|使用場面：the words|関連語句：the words
+make over|作り変える|使用場面：a room|関連語句：a room
+mark down|値下げする・書き留める|使用場面：prices|関連語句：prices
+mark out|区画する|使用場面：a field|関連語句：a field
+miss out on|機会を逃す|使用場面：an opportunity|関連語句：an opportunity
+narrow down|絞り込む|使用場面：the choices|関連語句：the choices
+on a ~ basis|〜を基準に|使用場面：daily|関連語句：daily
+on behalf of A|Aを代表して|使用場面：the team|関連語句：the team
+on the contrary|それどころか・反対に|使用場面：disagree|関連語句：disagree
+on the spot|その場で・即座に|使用場面：decide|関連語句：decide
+on the verge of|〜の寸前で|使用場面：collapse|関連語句：collapse
+over the hump|難局を脱して|使用場面：the hardest part|関連語句：the hardest part
+owing to|〜のために|使用場面：bad weather|関連語句：bad weather
+pack up|荷物をまとめる|使用場面：belongings|関連語句：belongings
+pass for|〜と見なされる|使用場面：a local|関連語句：a local
+pass off A (as B)|AをBと偽る|使用場面：a fake|関連語句：a fake
+pass A on (to B)|AをBに伝える・渡す|使用場面：a message|関連語句：a message
+pass out|気絶する|使用場面：from heat|関連語句：from heat
+pay off|完済する|使用場面：a loan|関連語句：a loan
+phase out|段階的に廃止する|使用場面：old equipment|関連語句：old equipment
+pick over|よく調べて選ぶ・吟味する|使用場面：the fruit|関連語句：the fruit
+pick through|くまなく探す|使用場面：the boxes|関連語句：the boxes
+pile up|積み重なる|使用場面：work|関連語句：work
+pin down|押さえつける・動けなくする|使用場面：an opponent|関連語句：an opponent
+play down|重要でないように見せる|使用場面：the risks|関連語句：the risks
+play out|展開する・最後まで演じる|使用場面：a drama|関連語句：a drama
+play up|誇張する・強調する|使用場面：the benefits|関連語句：the benefits
+point to|示す・指摘する|使用場面：the evidence|関連語句：the evidence
+pull back|後退する・思いとどまる|使用場面：from the edge|関連語句：from the edge
+pull in|引きつける・利益を得る|使用場面：customers|関連語句：customers
+pull off|難しいことをやってのける|使用場面：a victory|関連語句：a victory
+pull through|病気や苦境を切り抜ける|使用場面：an illness|関連語句：an illness
+push for|要求する・獲得を目指す|使用場面：better pay|関連語句：better pay
+push through|議案などを通す・突き進む|使用場面：a law|関連語句：a law
+put down|手付金を払う・書き留める|使用場面：a deposit|関連語句：a deposit
+put forth|力を発揮する・案を出す|使用場面：effort|関連語句：effort
+put forward|提案する|使用場面：a proposal|関連語句：a proposal
+put in|設置する・時間や労力を費やす|使用場面：a new door|関連語句：a new door
+put A through (to B)|Aの電話をBにつなぐ|使用場面：a caller|関連語句：a caller
+read off|読み上げる|使用場面：a list|関連語句：a list
+refrain from doing|〜するのを控える|使用場面：shouting|関連語句：shouting
+regardless of|〜にかかわらず|使用場面：age|関連語句：age
+roll in|大量に集まる・転がり込む|使用場面：orders|関連語句：orders
+roll up|巻く・まくり上げる|使用場面：a mat|関連語句：a mat
+round off|締めくくる|使用場面：the evening|関連語句：the evening
+round up|集める・逮捕する|使用場面：the group|関連語句：the group
+rule out|除外する|使用場面：a possibility|関連語句：a possibility
+run against|〜に不利になる|使用場面：public opinion|関連語句：public opinion
+run down|ひく・悪く言う・突き止める|使用場面：a pedestrian|関連語句：a pedestrian
+run through|ざっと目を通す|使用場面：the list|関連語句：the list
+scoop up|すくい上げる・抱き上げる|使用場面：snow|関連語句：snow
+scratch out|削除する・やっと生計を立てる|使用場面：a word|関連語句：a word
+see about|検討する・手配する|使用場面：a repair|関連語句：a repair
+see A off|Aを見送る|使用場面：a friend|関連語句：a friend
+see through|見抜く・見破る|使用場面：a lie|関連語句：a lie
+sell out|裏切る・売り切れる|使用場面：tickets|関連語句：tickets
+send for|呼びにやる|使用場面：a doctor|関連語句：a doctor
+send out for|出前を頼む|使用場面：pizza|関連語句：pizza
+set aside|取っておく・わきへどける|使用場面：some money|関連語句：some money
+set down|書き留める|使用場面：ideas|関連語句：ideas
+set in|始まる・起こる|使用場面：winter|関連語句：winter
+set off|出発する・引き起こす|使用場面：for home|関連語句：for home
+set out to do|〜することに着手する|使用場面：solve a problem|関連語句：solve a problem
+set up|設置する・準備する・設立する|使用場面：a business|関連語句：a business
+settle down|落ち着く・定住する|使用場面：in a village|関連語句：in a village
+settle up|清算する|使用場面：the bill|関連語句：the bill
+shake up|刷新する・動揺させる|使用場面：the company|関連語句：the company
+show off|見せびらかす|使用場面：a new watch|関連語句：a new watch
+show up|現れる|使用場面：late|関連語句：late
+sign up for|申し込む|使用場面：a course|関連語句：a course
+single out|特に選び出す|使用場面：one student|関連語句：one student
+sink in|十分に理解される|使用場面：the news|関連語句：the news
+sit back|何もしないでいる・くつろぐ|使用場面：and relax|関連語句：and relax
+sit by|黙って見ている|使用場面：and watch|関連語句：and watch
+sit in|参加する・見学する|使用場面：on a meeting|関連語句：on a meeting
+skim over|ざっと見る|使用場面：the article|関連語句：the article
+slip by|いつの間にか過ぎる|使用場面：time|関連語句：time
+smooth over|問題を処理しやすくする|使用場面：a disagreement|関連語句：a disagreement
+speak for|代表して意見を述べる|使用場面：the group|関連語句：the group
+split up|別れる・分裂する|使用場面：a couple|関連語句：a couple
+spring from|〜から生じる|使用場面：a mistake|関連語句：a mistake
+spring up|急に生じる・急成長する|使用場面：new shops|関連語句：new shops
+stand down|辞任する|使用場面：as leader|関連語句：as leader
+stand for|〜の略である・支持する|使用場面：an idea|関連語句：an idea
+stand up to|立ち向かう・抵抗する|使用場面：a bully|関連語句：a bully
+stay off|控える・近づかない|使用場面：sweets|関連語句：sweets
+step down|辞任する|使用場面：as manager|関連語句：as manager
+stick around|その場で待つ|使用場面：until noon|関連語句：until noon
+stick to|守り続ける・やり続ける|使用場面：a plan|関連語句：a plan
+stick up for|擁護する・支持する|使用場面：a friend|関連語句：a friend
+stick with|最後までやり抜く|使用場面：the project|関連語句：the project
+stir in|入れてかき混ぜる|使用場面：the flour|関連語句：the flour
+stir up|騒ぎを起こす・かき立てる|使用場面：trouble|関連語句：trouble
+sum up|要約する|使用場面：the main points|関連語句：the main points
+take in|摂取する・観察する・理解する・だます|使用場面：the scenery|関連語句：the scenery
+take on|仕事や責任を引き受ける|使用場面：a challenge|関連語句：a challenge
+take over|引き継ぐ・買収する|使用場面：a business|関連語句：a business
+take up|始める・取り上げる|使用場面：a hobby|関連語句：a hobby
+talk down to A|Aを見下した調子で話す|使用場面：a child|関連語句：a child
+talk A into doing|Aを説得して〜させる|使用場面：joining|関連語句：joining
+talk up|実際以上によく話す|使用場面：a product|関連語句：a product
+tear down|取り壊す|使用場面：a building|関連語句：a building
+tell on|告げ口する|使用場面：a classmate|関連語句：a classmate
+the other way around|逆に|使用場面：the reverse|関連語句：the reverse
+throw off|脱ぎ捨てる・払いのける|使用場面：a coat|関連語句：a coat
+throw up|嘔吐する|使用場面：after a meal|関連語句：after a meal
+tidy up|片付ける・整理する|使用場面：the room|関連語句：the room
+tie up|忙しくて身動きできない・縛る|使用場面：with work|関連語句：with work
+tip over|ひっくり返る・倒す|使用場面：a chair|関連語句：a chair
+touch up|手直しする|使用場面：a painting|関連語句：a painting
+track down|追跡して見つける|使用場面：a missing book|関連語句：a missing book
+trip up|つまずかせる・しくじる|使用場面：on a step|関連語句：on a step
+try out|試す|使用場面：a new app|関連語句：a new app
+tune in|チャンネルを合わせる|使用場面：to a program|関連語句：to a program
+tune up|調律する・整備する|使用場面：a guitar|関連語句：a guitar
+turn around|好転させる・向きを変える|使用場面：a business|関連語句：a business
+turn away|追い払う・入場を断る|使用場面：visitors|関連語句：visitors
+turn in|提出する・寝る|使用場面：homework|関連語句：homework
+turn out|〜だと分かる・集まる|使用場面：to be true|関連語句：to be true
+turn to|頼る・取りかかる|使用場面：a friend|関連語句：a friend
+walk off with|盗む・簡単に手に入れる|使用場面：a prize|関連語句：a prize
+wander off|はぐれる・それる|使用場面：from the group|関連語句：from the group
+want for|欠いている|使用場面：nothing|関連語句：nothing
+wash away|洗い流す|使用場面：dirt|関連語句：dirt
+wash down|飲み物で流し込む・洗い流す|使用場面：a meal|関連語句：a meal
+watch over|見守る・世話をする|使用場面：a child|関連語句：a child
+wear off|しだいに弱まる・消える|使用場面：the effect|関連語句：the effect
+wear out|疲れ果てさせる|使用場面：a worker|関連語句：a worker
+weigh on|重くのしかかる・苦しめる|使用場面：the mind|関連語句：the mind
+win over|説得する|使用場面：the audience|関連語句：the audience
+wipe out|全滅させる・消滅させる|使用場面：a disease|関連語句：a disease
+work out|解決する・計算する・練る|使用場面：a solution|関連語句：a solution
+wrap up|終える・締めくくる|使用場面：a meeting|関連語句：a meeting`;
+const banks={};for(let n=1;n<=10;n++)banks[n]=vocab.split("\n").slice((n-1)*100,n*100).map((x,i)=>[(n-1)*100+i+1,...x.split("|")]);for(let n=17;n<=19;n++)banks[n]=idioms.split("\n").slice((n-17)*100,(n-16)*100).map((x,i)=>[(n-17)*100+i+1601,...x.split("|")]);
+const stages=Object.keys(banks);const vocabStages=stages.filter(n=>+n<=10),idiomStages=stages.filter(n=>+n>=17);banks.all=vocabStages.flatMap(n=>banks[n]);banks.allIdioms=idiomStages.flatMap(n=>banks[n]);const isSummary=()=>selected==="all"||selected==="allIdioms";
+const pets=[
+["ピヨ・プレゼント","present","提示する","#ffe075","#db952d", "🐥"],
+["バウンスゲコ","bounce back","立ち直る","#9cef87","#348858","🐸"],
+["ミャオ・リヴィール","reveal","明らかにする","#ffbd81","#ae6943","🐱"],
+["パピー・アフェクト","affect","影響を与える","#ebcca1","#98663d","🐶"],
+["ファイヤードラコ","fire up","始動させる","#72e0ce","#298393","🐉"],
+["アイス・カレント","current","現在の","#9ac8f5","#365d88","🐧"],
+["セオリー・ホウ","theory","理論","#dab57e","#876040","🦉"],
+["タートル・エンシュア","ensure","確実にする","#a4e68e","#4d8351","🐢"],
+["ミセス・パーチェス","purchase","購入する","#ffb364","#c9673d","🦊"],
+["スパーク・コンストラクト","construct","建設する","#d3f3ff","#647d98","🤖"],
+["星の騎士ルミナ","courage","勇気","#b3c7ff","#7a56b5","🧝"],
+["虹のユニコーン","unicorn","一角獣","#fff3ff","#b390dc","🦄"],
+["ケンタウロス・アトラス","legend","伝説","#ffd899","#9d694a","🏹"]
+];
+const accessories=[
+["黄金の王冠","👑","head",8],["星の王冠","🌟","head",6],["目玉飛び出しメガネ","👀","face",2],["タラコくちびる","👄","face",1],["ぐるぐるメガネ","🥸","face",2],["アフロヘア","🟠","head",3],["温泉たまご帽","🥚","head",1],["バネ帽子","🌀","head",3],["鼻ちょうちん","🫧","face",2],["筋肉パワー","💪","muscle",5],["チャンピオンベルト","🏆","bodypart",6],["雷のマント","⚡","bodypart",7],["ロケットブーツ","🚀","bodypart",8],["炎の王冠","🔥","head",9],["氷のティアラ","❄️","head",9],["虹のオーラ","🌈","bodypart",10],["金のコイン","🪙","bodypart",4],["探検ぼうし","🧢","head",1],["怪盗マスク","🦹","face",4],["銀河ヘッドホン","🎧","head",10]
+];
+const eggColors={rainbow:["虹色","#ff95c5","#8ee0ff","#ffe18b"],fire:["炎","#fff0a2","#ff9a3f","#bd3946"],ice:["氷","#e5ffff","#73cdff","#4775c1"],star:["星空","#ead6ff","#936cdb","#3b2b72"],forest:["森","#d7ffbc","#79d6a0","#2a7857"],gold:["黄金","#fff9bb","#e8ba43","#aa6b28"],galaxy:["銀河伝説","#ffe8ad","#b696ff","#5cb7df"]};
+const eggNames=["無傷の卵","最初のひび！","目が見えた！","口が見えた！","手が出た！","足が出た！","しっぽが出た！","頭が見えた！","殻が大きく割れた！","もうすぐ誕生！","誕生！"];
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).hidden=!v;
+function el(tag,t,c){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(c)e.className=c;return e}
+const unique=a=>[...new Set(a)];
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const KEY="word-survivor-v8-inline";
+let P={money:0,total:0,daily:0,date:"",tickets:0,sound:true,hints:true,pet:0,cards:0,shiny:0,owned:[],outfits:{},hatches:[],weak:{},due:{},completed:{},lastEgg:{},checkDate:"2026-12-24"};
+let storageBlocked=false,lastStored=null,transferMode="";
+let sessions={},selected="1",s=null,timer,delay,voicecap,token=0,busy=false,ac=null;
+const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return dateKey(d)}
+function day(){if(P.date!==dateKey()){P.date=dateKey();P.daily=0}}
+function save(){try{
+ if(storageBlocked)throw Error("保存保護中");
+ if(localStorage.getItem(KEY)!==lastStored){storageBlocked=true;throw Error("別の画面から保存内容が変更されました")}
+ const raw=JSON.stringify({profile:P,sessions});localStorage.setItem(KEY,raw);lastStored=raw;$("storagewarn").textContent="";
+ }catch(e){$("storagewarn").textContent="記録の保存を停止しました。学習を続けずバックアップを確認してください。"}} 
+function load(){try{lastStored=localStorage.getItem(KEY);const old=lastStored===null?null:JSON.parse(lastStored);if(lastStored!==null){validateRecord(old);if(localStorage.getItem(PREUPDATE)===null){localStorage.setItem(PREUPDATE,lastStored);if(localStorage.getItem(PREUPDATE)!==lastStored)throw Error("バックアップ失敗")}}if(old){P={...P,...old.profile};sessions=old.sessions||{}}else{const v7=JSON.parse(localStorage.getItem("word-survivor-v7"));if(v7&&v7.profile){P.money=Number(v7.profile.money)||0;P.total=Number(v7.profile.total)||P.money;P.tickets=Number(v7.profile.tickets)||0;P.sound=v7.profile.sound!==false;if(v7.profile.date===new Date().toLocaleDateString("ja-JP")){P.date=dateKey();P.daily=v7.profile.daily||0}}}}catch(e){storageBlocked=true;}
+if(storageBlocked)return;
+if(sessions.all&&sessions.all.target===200){P.archivedV9Summary=sessions.all;delete sessions.all;}Object.values(sessions).forEach(q=>{if(!q.rewardV9){q.cardSteps=Math.floor(q.cleared.length/20);q.rewardV9=true}})}
+const unlocked=()=>unique([0,...P.hatches.map(h=>h.pet)]).filter(i=>pets[i]);
+function ensureEvolution(){
+ if(!P.evolution)P.evolution={levels:{},stages:{}};
+ const e=P.evolution; e.levels=e.levels||{};e.stages=e.stages||{};
+ for(const n of [...stages,"all","allIdioms"]){
+  const q=sessions[n];const prior=!!P.completed[n]||q?.phase==="done";
+  if(prior&&!e.stages[n]){
+   // Old saves have no stage-to-reward association. Recover only from a completed session when available.
+   const pet=q?.phase==="done"&&unlocked().includes(q.hatch)?q.hatch:null;
+   e.stages[n]={rounds:1,pet};
+  }
+  if(q&&q.phase!=="done"&&prior&&q.evolvePet===undefined){
+   const p=e.stages[n].pet;
+   q.evolvePet=unlocked().includes(p)?p:unlocked().includes(q.hatch)?q.hatch:q.pet;
+   e.stages[n].pet=q.evolvePet;
+  }
+ }
+}
+const petLevel=i=>Math.max(1,P.evolution?.levels?.[i]||1);
+const rounds=n=>P.evolution?.stages?.[n]?.rounds||0;
+const stageBuddy=n=>P.evolution?.stages?.[n]?.pet;
+function stageInfo(n){
+ const r=rounds(n),i=stageBuddy(n);
+ if(!r)return "初クリアで仲間が誕生！";
+ return r+"周クリア｜次は "+(pets[i]?pets[i][0]:"選んだ相棒")+" が進化！";
+}
+function growthLabel(i){const l=petLevel(i);return "Lv."+l+(l>=4?" ★ 覚醒":l===3?" 超進化":l===2?" 進化":"")}
+
+let voiceGeneration=0;const liveUtterances=new Set();let speechWatch;
+function stopVoice(){stopMedia();voiceGeneration++;clearTimeout(speechWatch);try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending||liveUtterances.size))ss.cancel()}catch(e){}liveUtterances.clear()}
+function stop(){token++;clearInterval(timer);clearTimeout(delay);clearTimeout(voicecap);stopVoice()}
+function speak(text,lang="ja-JP",rate=1,done,status){
+ const report=m=>{if(status)status.textContent=m};
+ const ss=window.speechSynthesis;
+ if(!P.sound){report("音声がOFFです");if(done)done();return}
+ if(!ss||!window.SpeechSynthesisUtterance){report("このブラウザは読み上げに対応していません");if(done)done();return}
+ const generation=voiceGeneration;
+ let finished=false;
+ function finish(message){if(generation!==voiceGeneration||finished)return;finished=true;clearTimeout(speechWatch);report(message);if(done)done()}
+ function attempt(useVoice){
+  if(generation!==voiceGeneration||finished)return;
+  try{
+   const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;u.volume=1;
+   if(useVoice){const voices=ss.getVoices();const target=lang.toLowerCase();const matching=voices.filter(v=>v.lang.toLowerCase()===target);const near=voices.filter(v=>v.lang.toLowerCase().split("-")[0]===target.split("-")[0]);const chosen=matching.find(v=>v.localService)||matching[0]||near.find(v=>v.localService)||near[0];if(chosen)u.voice=chosen}
+   liveUtterances.add(u);
+   u.onstart=()=>{if(generation===voiceGeneration){clearTimeout(speechWatch);report("読み上げ中…")}};
+   u.onend=()=>{liveUtterances.delete(u);finish("読み上げ完了")};
+   u.onerror=e=>{liveUtterances.delete(u);if(generation!==voiceGeneration||finished)return;if(useVoice&&u.voice&&["voice-unavailable","language-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)){attempt(false);return}finish("音声エラー："+(e.error||"不明"))};
+   if(status){clearTimeout(speechWatch);speechWatch=setTimeout(()=>{if(generation===voiceGeneration&&!finished)report("読み上げ開始を確認できません。再度お試しください。")},3500)}
+   ss.resume();ss.speak(u);if(ss.paused)ss.resume();
+  }catch(e){finish("音声エラー："+(e.name||"不明"))}
+ }
+ report("読み上げ準備中…");attempt(true)
+}
+try{window.speechSynthesis?.getVoices()}catch(e){}
+function audio(){try{if(!P.sound)return Promise.resolve(false);const A=window.AudioContext||window.webkitAudioContext;if(A&&(!ac||ac.state==="closed"))ac=new A();if(!ac)return Promise.resolve(false);if(ac.state!=="running")return ac.resume().then(()=>ac.state==="running").catch(()=>false);return Promise.resolve(true)}catch(e){return Promise.resolve(false)}}
+function testBeep(){stopVoice();if(!P.sound){$("soundstatus").textContent="音声をONにしてください";return}audio();mediaEffect($("soundstatus"))}
+function testSpeech(text,lang){stopVoice();audio();if(lang==="en-US")playClip("test",text,$("soundstatus"));else speak(text,lang,.94,null,$("soundstatus"))}
+// The pronunciation packs contain original generated MP3s for all 1,300 entries.
+// A single reusable media element avoids depending on the browser's TTS voice availability.
+const englishPlayer=new Audio(),effectPlayer=new Audio();
+englishPlayer.preload="auto";effectPlayer.preload="auto";
+try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+let mediaGeneration=0,mediaWatch;
+function stopMedia(){mediaGeneration++;clearTimeout(mediaWatch);try{englishPlayer.pause();englishPlayer.onended=englishPlayer.onerror=null}catch(e){}}
+function playClip(key,text,status){
+ if(!P.sound){if(status)status.textContent="音声がOFFです";return}
+ const clip=window.WS_AUDIO?.[key];
+ if(!clip){speak(text,"en-US",.94,null,status);return}
+ stopMedia();const gen=mediaGeneration;let tried=false;
+ const report=m=>{if(status&&gen===mediaGeneration)status.textContent=m};
+ const fallback=()=>{if(gen!==mediaGeneration||tried)return;tried=true;clearTimeout(mediaWatch);englishPlayer.pause();report("録音音声を再生できません。端末音声を試します。");speak(text,"en-US",.94,null,status)};
+ englishPlayer.onended=()=>{if(gen===mediaGeneration){clearTimeout(mediaWatch);report("発音完了")}};
+ englishPlayer.onerror=fallback;
+ try{
+  englishPlayer.src="data:audio/mpeg;base64,"+clip;englishPlayer.volume=1;
+  report("発音を準備中…");mediaWatch=setTimeout(fallback,3000);
+  const promise=englishPlayer.play();
+  if(promise)promise.then(()=>{if(gen!==mediaGeneration||tried)return;clearTimeout(mediaWatch);report("発音再生中…")}).catch(fallback);
+ }catch(e){fallback()}
+}
+function wordVoice(w,status){playClip(String(w[0]),w[1],status)}
+function beepSource(){
+ const rate=16000,n=4000,buf=new ArrayBuffer(44+n*2),d=new DataView(buf);
+ const s=(p,x)=>{for(let i=0;i<x.length;i++)d.setUint8(p+i,x.charCodeAt(i))};
+ s(0,"RIFF");d.setUint32(4,36+n*2,true);s(8,"WAVE");s(12,"fmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,rate,true);d.setUint32(28,rate*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);s(36,"data");d.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const t=i/rate,v=Math.sin(2*Math.PI*(t<.12?660:880)*t)*Math.min(1,t*120)*(1-i/n);d.setInt16(44+i*2,Math.round(v*13000),true)}
+ return "data:audio/wav;base64,"+btoa(String.fromCharCode(...new Uint8Array(buf)))
+}
+effectPlayer.src=beepSource();
+function mediaEffect(status){if(!P.sound)return;try{effectPlayer.currentTime=0;const r=effectPlayer.play();if(r)r.then(()=>{if(status)status.textContent="効果音を再生しました。聞こえましたか？"}).catch(()=>{if(status)status.textContent="効果音の再生ができません。音量を確認し、もう一度タップしてください。"})}catch(e){if(status)status.textContent="効果音を再生できません"}}
+
+document.addEventListener("pointerdown",audio,{passive:true});document.addEventListener("touchend",audio,{passive:true});document.addEventListener("click",audio,{passive:true});
+function chirp(i){if(!P.sound)return;audio();if(!ac||ac.state!=="running"){mediaEffect();return}const f=i===0?1800+Math.random()*850:([0,480,980,700,550,1450,600,420,1100,1250,800,1500,650][i]);for(let k=0;k<2+Math.floor(Math.random()*2);k++){const t=ac.currentTime+k*.09,o=ac.createOscillator(),v=ac.createGain();o.type=i===9?"triangle":"sine";o.frequency.setValueAtTime(f*(1+k*.1),t);o.frequency.exponentialRampToValueAtTime(f*1.4,t+.04);o.frequency.exponentialRampToValueAtTime(f*.72,t+.08);v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.07,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+.085);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.09)}}
+function page(p){["home","game","result","shop","collection"].forEach(id=>show(id,id===p));window.scrollTo(0,0)}
+function cv(){const c=el("canvas");c.width=c.height=200;return c}
+function oval(g,x,y,rx,ry,a,b,rot=0){g.save();g.translate(x,y);g.rotate(rot);const d=g.createRadialGradient(-rx*.3,-ry*.3,1,0,0,Math.max(rx,ry));d.addColorStop(0,a);d.addColorStop(1,b);g.fillStyle=d;g.beginPath();g.ellipse(0,0,rx,ry,0,0,Math.PI*2);g.fill();g.restore()}
+function poly(g,pts,color){g.fillStyle=color;g.beginPath();g.moveTo(...pts[0]);pts.slice(1).forEach(p=>g.lineTo(...p));g.closePath();g.fill()}
+function line(g,pts,color,w=3){g.strokeStyle=color;g.lineWidth=w;g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(...pts[0]);pts.slice(1).forEach(p=>g.lineTo(...p));g.stroke()}
+function eye(g,x,y,r,col="#8d7647"){oval(g,x,y,r+3,r+5,"#fffaf0","#e0d6c8");oval(g,x,y,r,r+2,col,"#101923");oval(g,x-r*.15,y-r*.3,r*.65,r*.8,"#223541","#060918");oval(g,x-r*.35,y-r*.48,r*.24,r*.24,"#fff","#fff")}
+function petArt(g,i,lv=1,muscle=false){
+const [a,b]=growthColors(i,lv);
+const remap=c=>lv>1&&({7:["#a9d77a","#416c47"],5:["#6385aa","#263852"],9:["#e7f6ff","#6d879a"],11:["#fff0d7","#bd8aac"],12:["#fff0d7","#bd8aac"]}[i]||[]).includes(c)?(({7:["#a9d77a","#416c47"],5:["#6385aa","#263852"],9:["#e7f6ff","#6d879a"],11:["#fff0d7","#bd8aac"],12:["#fff0d7","#bd8aac"]}[i][0]===c)?a:b):c;
+const O=(x,y,rx,ry,c=a,d=b,r=0)=>{const [w,h]=muscle?muscleDimensions(i,x,y,rx,ry):[rx,ry];oval(g,x,y,w,h,remap(c),remap(d),r)};
+const T=(p,c=a)=>poly(g,p,c);const E=(x,y,r,c)=>eye(g,x,y,r,c);
+O(100,181,62,8,"#61857d77","#0a182500");growthBack(g,i,lv,a,b);if(muscle)muscleBack(g,i,a,b);
+if(i===0){O(100,136,52,42);O(52,130,23,33,a,b,-.5);O(148,130,23,33,a,b,.5);O(78,174,19,9,"#ffbd60","#b66b25");O(122,174,19,9,"#ffbd60","#b66b25");O(100,78,54,51);O(96,26,10,19,a,b,-.4);O(108,28,8,15);E(77,78,13);E(123,78,13);O(66,101,11,6,"#ffbcac","#f9a078");O(134,101,11,6,"#ffbcac","#f9a078");T([[84,94],[116,94],[100,112]],"#f5a146")}
+else if(i===1){O(43,160,33,19);O(157,160,33,19);O(100,130,62,48);O(100,137,42,32,"#ecffb7","#aed379");O(100,80,65,38);O(60,48,27,30);O(140,48,27,30);E(60,48,17);E(140,48,17);line(g,[[68,91],[100,106],[132,91]],"#3c6943")}
+else if(i===2){O(146,137,14,42,a,b,.65);O(100,139,40,46);O(76,175,22,10);O(124,175,22,10);T([[44,74],[40,15],[88,45]]);T([[112,45],[160,15],[156,74]]);T([[49,55],[47,28],[75,48]],"#ecb2ad");T([[125,48],[153,28],[151,55]],"#ecb2ad");O(100,79,58,44);E(76,76,14,"#5ba991");E(124,76,14,"#5ba991");O(100,101,29,17,"#fff1d8","#ddb69b");T([[94,94],[106,94],[100,102]],"#8b5759");for(let k=0;k<3;k++){line(g,[[58,97+k*5],[30,94+k*8]],b,2);line(g,[[142,97+k*5],[170,94+k*8]],b,2)}}
+else if(i===3){O(144,145,14,37,a,b,.7);O(100,137,45,46);O(74,174,24,11);O(126,174,24,11);O(48,80,22,51,"#ba906a","#6b462e",.25);O(152,80,22,51,"#ba906a","#6b462e",-.25);O(100,78,53,46);E(78,75,14);E(122,75,14);O(100,106,34,25,"#fff3db","#dbc4a5");O(100,96,16,10,"#544441","#261d1b");O(100,123,10,13,"#ffb7bf","#d27184")}
+else if(i===4){T([[73,142],[18,62],[28,130],[45,109]],"#489da8");T([[127,142],[182,62],[172,130],[155,109]],"#489da8");O(153,150,14,35,a,b,.8);O(100,138,38,45);O(100,143,24,34,"#fff0b8","#cdb175");O(76,175,20,10);O(124,175,20,10);T([[59,54],[52,13],[86,43]],"#ffe6a8");T([[114,43],[148,13],[141,54]],"#ffe6a8");O(100,75,48,44);E(76,74,14,"#e9b849");E(124,74,14,"#e9b849");O(100,104,31,19,"#a9e7cb","#489c84");O(89,99,3,4,"#285c59","#285c59");O(111,99,3,4,"#285c59","#285c59")}
+else if(i===5){O(100,105,57,75,"#6385aa","#263852");O(100,125,42,51,"#fffef5","#cbd9e5");O(47,126,15,36,"#7798b7","#31516d",.5);O(153,126,15,36,"#7798b7","#31516d",-.5);O(79,178,20,9,"#ffbb60","#da7f2d");O(121,178,20,9,"#ffbb60","#da7f2d");O(76,68,23,27,"#fff9ea","#dce7ed");O(124,68,23,27,"#fff9ea","#dce7ed");E(77,69,11,"#82add7");E(123,69,11,"#82add7");T([[87,86],[113,86],[100,100]],"#f4a745")}
+else if(i===6){T([[44,64],[36,18],[78,44]]);T([[122,44],[164,18],[156,64]]);O(100,122,52,62);O(54,129,18,38,a,b,.3);O(146,129,18,38,a,b,-.3);O(100,134,36,38,"#ffe8bd","#be9969");O(76,178,18,8,"#edb65d","#a77937");O(124,178,18,8,"#edb65d","#a77937");O(100,70,59,47);O(72,68,30,34,"#ffe1b4","#ba9566");O(128,68,30,34,"#ffe1b4","#ba9566");E(72,68,19,"#d9ad45");E(128,68,19,"#d9ad45");T([[91,89],[109,89],[100,108]],"#db9b3c");for(let k=0;k<6;k++)line(g,[[82+k%3*18,120+Math.floor(k/3)*18],[89+k%3*18,126+Math.floor(k/3)*18]],b,3)}
+else if(i===7){O(43,157,22,13);O(67,170,23,12);O(137,161,22,13);O(82,124,58,49,"#a9d77a","#416c47");for(let k=0;k<5;k++){let x=55+k%3*24,y=100+Math.floor(k/3)*28;T([[x,y-11],[x+12,y-4],[x+12,y+9],[x,y+16],[x-12,y+9],[x-12,y-4]],"#80ac65")}O(140,107,29,35);O(154,81,34,33);E(143,76,10,"#8fa96e");E(167,76,10,"#8fa96e");O(137,94,7,4,"#ffb6aa","#ef9690");O(172,94,7,4,"#ffb6aa","#ef9690");line(g,[[145,98],[155,104],[166,98]],b,3)}
+else if(i===8){O(145,143,25,47,a,b,.65);O(160,117,17,20,"#fff0cf","#d8bb93",.65);O(100,138,42,46);T([[75,116],[125,116],[114,155],[100,173],[86,155]],"#fff1d9");O(75,175,22,9);O(125,175,22,9);T([[40,73],[35,12],[86,45]]);T([[114,45],[165,12],[160,73]]);T([[46,49],[43,28],[70,46]],"#ffc8bd");T([[130,46],[157,28],[154,49]],"#ffc8bd");O(100,78,57,45);O(78,96,32,19,"#fff0d8","#e8bb91",.2);O(122,96,32,19,"#fff0d8","#e8bb91",-.2);E(75,73,12,"#68ab95");E(125,73,12,"#68ab95");O(100,102,12,7,"#564940","#241f1d")}
+else if(i===10){O(100,132,38,44,"#c5e3ff","#6a6ec4");O(62,132,13,32);O(138,132,13,32);O(78,174,17,14);O(122,174,17,14);O(100,67,50,48,"#fff0ce","#d69c80");O(100,40,54,25,"#d2c2ff","#7752aa");T([[48,48],[35,75],[58,67]],"#f4ccb0");T([[152,48],[165,75],[142,67]],"#f4ccb0");E(80,66,12,"#7463cb");E(120,66,12,"#7463cb");O(100,90,12,6,"#e8a58d","#a95c72");T([[85,117],[100,106],[115,117],[100,135]],"#ffe48b")}
+else if(i===11||i===12){O(95,137,55,33,"#fff0d7","#bd8aac");for(let x of [57,79,112,135])O(x,167,10,23,"#ffe8e8","#ae819e");O(148,134,15,39,"#e9bcff","#8d78d9",.7);O(65,95,25,49,"#ffeaf7","#c1a2dd",.35);O(60,62,36,34,"#fff0f8","#d2b1d3");E(53,60,11,"#9a72d2");O(39,79,21,13,"#ffdbed","#cdaac8");T([[59,34],[66,4],[75,36]],"#ffe39b");O(89,57,14,35,"#d8b8ff","#967ada",-.4);if(i===12){O(100,89,29,34,"#ffd9ae","#ac7650");O(100,48,31,30,"#ffe6c4","#ce9476");O(100,25,33,14,"#bd8854","#754929");E(88,48,8);E(112,48,8);O(100,59,9,4,"#c67e6a","#ac665b");O(69,99,10,30,"#ffd4ae","#ba805e",.5);O(131,99,10,30,"#ffd4ae","#ba805e",-.5)}}
+else {O(100,140,40,44,"#d1e8f2","#698397");O(52,137,16,29,a,b,.25);O(148,137,16,29,a,b,-.25);O(76,177,24,11);O(124,177,24,11);line(g,[[100,30],[100,13]],"#a0bdce",5);O(100,11,9,9,"#d0ffff","#45bfc6");O(47,71,15,21);O(153,71,15,21);O(100,72,60,49,"#e7f6ff","#6d879a");O(100,73,49,35,"#30566a","#101d2d");O(78,69,10,14,"#eaffff","#2ac9da");O(122,69,10,14,"#eaffff","#2ac9da");O(100,140,18,18,"#daffff","#30b5c2");line(g,[[88,92],[100,96],[112,92]],"#b9ffff",3)}
+if(muscle)muscleFront(g,i,a,b);growthFront(g,i,lv,a,b,muscle);
+}
+// Positions are the same coordinate system as petArt; each character has its own anatomy.
+const anatomy=[
+ {eyes:[[77,78,15],[123,78,15]],mouth:[100,103,15],nose:[100,94],head:[100,19,42],body:[100,139,48],feet:[[78,174],[122,174]]},
+ {eyes:[[60,48,19],[140,48,19]],mouth:[100,101,25],nose:[100,83],head:[100,37,40],body:[100,139,57],feet:[[43,160],[157,160]]},
+ {eyes:[[76,76,16],[124,76,16]],mouth:[100,104,16],nose:[100,95],head:[100,36,42],body:[100,144,37],feet:[[76,175],[124,175]]},
+ {eyes:[[78,75,16],[122,75,16]],mouth:[100,119,17],nose:[100,96],head:[100,30,42],body:[100,141,43],feet:[[74,174],[126,174]]},
+ {eyes:[[76,74,16],[124,74,16]],mouth:[100,114,17],nose:[100,100],head:[100,34,36],body:[100,141,34],feet:[[76,175],[124,175]]},
+ {eyes:[[77,69,13],[123,69,13]],mouth:[100,94,15],nose:[100,86],head:[100,32,43],body:[100,138,46],feet:[[79,178],[121,178]]},
+ {eyes:[[72,68,21],[128,68,21]],mouth:[100,98,12],nose:[100,88],head:[100,30,41],body:[100,141,48],feet:[[76,178],[124,178]]},
+ {eyes:[[143,76,11],[167,76,11]],mouth:[155,102,13],nose:[155,91],head:[154,48,24],body:[82,131,50],feet:[[43,157],[67,170],[137,161]]},
+ {eyes:[[75,73,14],[125,73,14]],mouth:[100,111,17],nose:[100,102],head:[100,35,42],body:[100,141,37],feet:[[75,175],[125,175]]},
+ {eyes:[[78,69,13],[122,69,13]],mouth:[100,94,15],nose:[100,83],head:[100,27,43],body:[100,142,38],feet:[[76,177],[124,177]]},
+ {eyes:[[80,66,14],[120,66,14]],mouth:[100,90,12],nose:[100,79],head:[100,20,40],body:[100,139,35],feet:[[78,174],[122,174]]},
+ {eyes:[[53,60,13]],mouth:[30,82,12],nose:[34,72],head:[61,30,26],body:[95,137,50],feet:[[57,167],[79,167],[112,167],[135,167]]},
+ {eyes:[[88,48,10],[112,48,10]],mouth:[100,59,10],nose:[100,53],head:[100,17,29],body:[100,95,25],feet:[[57,167],[79,167],[112,167],[135,167]]}
+];
+const evolveColors=[
+ ["#ffe66b","#ed751f","#ffb34d","#bf431d","#fff1a0","#c84710"],["#91fcb0","#268b66","#59e2b4","#166969","#d2ff9c","#21864a"],
+ ["#ffc77e","#b95667","#ff9bb4","#7c3f92","#ffe2b6","#aa4e6b"],["#f5d29b","#a64d30","#f2b96d","#6e432c","#ffdf9e","#91592b"],
+ ["#82eefa","#247fbd","#9bc4ff","#4056b3","#c5fffd","#226fb4"],["#a9f0ff","#326caa","#a3caff","#2c3990","#defcff","#327bbb"],
+ ["#f5d19a","#a97038","#bd9bea","#60458d","#ffe5af","#996033"],["#b2e277","#438355","#65d7a9","#246b78","#e0fabe","#27846d"],
+ ["#ffc276","#d15339","#fa9272","#9c3c69","#ffe0b3","#bd6231"],["#84e8ff","#426ab5","#b2b6ff","#4e429b","#c8fcff","#25548f"],
+ ["#d1d3ff","#7555ac","#b2e1ff","#494e9e","#ffe7ae","#7a61b8"],["#ffe3f8","#af80c3","#e0bcff","#728bd0","#fff3cb","#b57ed2"],["#ffd6a1","#a9614c","#e9b9ff","#845f9f","#ffeab4","#bb7844"]
+];
+function ellipseStroke(g,x,y,rx,ry,col,w=3){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.stroke()}
+function crystal(g,x,y,r,color){poly(g,[[x,y-r],[x+r*.65,y],[x,y+r],[x-r*.65,y]],color);poly(g,[[x,y-r],[x,y+r],[x-r*.65,y]],"#ffffff66")}
+function growthColors(i,l){if(l===1)return pets[i].slice(3,5);const f=Math.min(3,l-1),c=evolveColors[i];return c.slice((f-1)*2,f*2)}
+function growthBack(g,i,l,a,b){
+ if(l<2)return;const power=Math.min(3,l-1),o=(x,y,rx,ry,r=0)=>oval(g,x,y,rx,ry,a,b,r);
+ // Each line changes the original silhouette, not just its frame.
+ if(i===0){for(const s of [-1,1])for(let k=0;k<power+1;k++)o(100+s*(57+k*7),132-k*7,12+k*2,32+k*7,s*.75);for(let k=0;k<power;k++)poly(g,[[87+k*10,39],[86+k*10,7-k*2],[108+k*7,35]],b)}
+ if(i===1){for(const s of [-1,1])for(let k=0;k<power;k++)poly(g,[[100+s*51,109+k*15],[100+s*(91-k*3),70+k*14],[100+s*70,137+k*15]],k%2?a:b)}
+ if(i===2||i===3){for(const s of [-1,1])for(let k=0;k<power;k++)o(100+s*(48+k*8),129-k*9,13+k*3,36,s*.55);poly(g,[[80,38],[86,5],[102,29],[116,7],[120,45]],a)}
+ if(i===4||i===5||i===6){for(const s of [-1,1])for(let k=0;k<power;k++){const y=108+k*15;poly(g,[[100+s*31,y+35],[100+s*(92-k*5),21+k*23],[100+s*(85-k*5),y+25],[100+s*55,y+12]],k%2?a:b)}}
+ if(i===7){for(let k=0;k<3+power;k++){const x=27+k*19,y=99-Math.sin(k/(2+power)*Math.PI)*21;poly(g,[[x-10,y+20],[x,y-8-power*5],[x+13,y+20]],k%2?a:b)}}
+ if(i===8){for(let k=0;k<power;k++){o(150+k*6,144-k*14,23,44,.65+k*.15);oval(g,169+k*4,116-k*16,14,17,"#fff8e0","#e9ad80",.5)}}
+ if(i===9){for(const s of [-1,1])for(let k=0;k<power;k++){poly(g,[[100+s*37,135],[100+s*(80+k*3),97-k*7],[100+s*(86+k*2),145],[100+s*56,158]],k%2?a:b)}poly(g,[[62,46],[54,15],[89,35],[112,35],[146,15],[138,46]],a)}
+ if(i>=10){for(const s of [-1,1])for(let k=0;k<power;k++)o(100+s*(54+k*10),107-k*10,12+k*4,43+k*8,s*.62)}
+}
+function growthFront(g,i,l,a,b,muscle){
+ if(l<2)return;const p=anatomy[i],power=Math.min(3,l-1),[x,y,r]=p.body;
+ // Armor / shell markings grow each time, while eyes and mouth stay in place.
+ if(i===7){for(let k=0;k<power+1;k++){const xx=44+k*21;crystal(g,xx,118+(k%2)*23,10+power*2,"#e4ffc5")}}
+ else {const yy=i===12?103:y+1;poly(g,[[x-r*.62,yy-11],[x,yy-21],[x+r*.62,yy-11],[x+r*.46,yy+15],[x,yy+23],[x-r*.46,yy+15]],b);poly(g,[[x-r*.5,yy-10],[x,yy-17],[x+r*.5,yy-10],[x,yy+15]],a);crystal(g,x,yy,10+power*3,power===3?"#fff6a2":"#e8ffff")}
+ if(power>=2){for(const [fx,fy] of p.feet){ellipseStroke(g,fx,fy-3,12,5,"#d4faff",3)}}
+ if(power===3){for(const [fx,fy] of p.eyes){line(g,[[fx-9,fy-15],[fx,fy-21],[fx+9,fy-15]],"#fff3b4",3)}}
+ if(l>4){const colors=["#ffb9db","#b5f5ff","#ffe4a5","#b6ffb9"];crystal(g,x,y,8,colors[(l-5)%4])}
+}
+function muscleDimensions(i,x,y,rx,ry){
+ const bodies=[[100,136],[100,130],[100,139],[100,137],[100,138],[100,105],[100,122],[82,124],[100,138],[100,140],[100,132],[95,137],[95,137]];
+ const arms={0:[[52,130],[148,130]],5:[[47,126],[153,126]],6:[[54,129],[146,129]],9:[[52,137],[148,137]],10:[[62,132],[138,132]],12:[[69,99],[131,99]]};
+ if(x===bodies[i][0]&&y===bodies[i][1])return [Math.min(rx*1.20,70),ry*1.05];
+ if((arms[i]||[]).some(p=>p[0]===x&&p[1]===y))return [rx*1.46,ry*1.04];
+ if((i===1||i===7||i>=11)&&anatomy[i].feet.some(f=>f[0]===x&&f[1]===y))return [rx*1.22,ry*1.18];
+ return [rx,ry]
+}
+function muscleBack(g,i,a,b){
+ if(![2,3,4,8].includes(i))return; // These original bodies have no separate forearms.
+ for(const s of [-1,1]){oval(g,100+s*45,137,23,34,a,b,s*.22);oval(g,100+s*55,119,19,21,a,b,s*.27)}
+}
+function muscleFront(g,i,a,b){
+ const [x,y,r]=anatomy[i].body;
+ if(i===7){for(const h of [-1,1]){oval(g,x+h*19,y-13,19,16,a,b,h*.13);for(let k=0;k<2;k++)oval(g,x+h*15,y+8+k*13,14,8,a,b)}line(g,[[x,y-26],[x,y+26]],b,3);return}
+ if(i>=11){line(g,[[x-35,y],[x-12,y+9],[x+20,y+3],[x+35,y-4]],b,4);return}
+ const yy=i===5?139:y;
+ for(const s of [-1,1]){oval(g,x+s*r*.38,yy-10,r*.38,15,a,b,s*.18);for(let k=0;k<2;k++)oval(g,x+s*12,yy+13+k*9,11,6,a,b)}
+ line(g,[[x,yy-18],[x,yy+29]],b,2)
+}
+function drawEquipment(g,i,id,behind=false){
+ const p=anatomy[i],e=p.eyes,[mx,my,mr]=p.mouth,[nx,ny]=p.nose,[hx,hy,hw]=p.head,[bx,by,br]=p.body;
+ const o=(x,y,rx,ry,a,b,r=0)=>oval(g,x,y,rx,ry,a,b,r),t=(pts,c)=>poly(g,pts,c);
+ if(behind){if(id===11){t([[bx-br*.7,by-31],[bx+br*.7,by-31],[Math.min(190,bx+br+32),184],[Math.max(10,bx-br-32),184]],"#6339a9");t([[bx,by-30],[bx+br*.7,by-31],[bx+br+22,180],[bx,166]],"#a459d0");t([[bx+9,by+8],[bx-7,by+35],[bx+9,by+35],[bx-5,by+60],[bx+28,by+27],[bx+11,by+27]],"#ffe752")}
+ if(id===15){for(let k=0;k<6;k++)ellipseStroke(g,bx,99,Math.min(95,83-k*3),91-k*5,["#ff7b8e","#ffaf58","#ffe87c","#80e6a5","#6ad8ff","#c292ff"][k],3)}return}
+ if(id===18){
+  // Mask with true eye cut-outs: the character's own eyes remain visible.
+  const left=e[0],right=e.at(-1), x1=left[0]-left[2]-6,x2=right[0]+right[2]+6,y=(left[1]+right[1])/2,r=Math.max(...e.map(v=>v[2]));g.save();
+  g.beginPath();g.moveTo(x1,y-r*.65);g.lineTo(x1+4,y-r-5);g.quadraticCurveTo((x1+x2)/2,y-r*.53,x2-4,y-r-5);g.lineTo(x2,y-r*.65);g.lineTo(x2-3,y+r*.55);g.quadraticCurveTo(right[0],y+r+8,(x1+x2)/2,y+r*.5);g.quadraticCurveTo(left[0],y+r+8,x1+3,y+r*.55);g.closePath();
+  for(const [x,y,r] of e){g.moveTo(x+r*.83,y);g.ellipse(x,y,r*.83,r*.91,0,0,Math.PI*2)}
+  g.fillStyle="#171a32";g.fill("evenodd");g.restore();
+  for(const [x,y,r] of e)ellipseStroke(g,x,y,r*.89,r*.97,"#694b9a",2);
+  return;
+ }
+ if(id===2||id===4){
+  if(e.length===2){let [a,b]=e;line(g,[[a[0]+a[2]*.8,a[1]],[b[0]-b[2]*.8,b[1]]],id===18?"#23203a":"#ffc63e",5)}
+  for(const [x,y,r] of e){
+   const z=r+2;if(id===2){ellipseStroke(g,x,y,z,z+1,"#bd812d",4);line(g,[[x-4,y+3],[x-7,y-2],[x+3,y-6],[x-4,y-10]],"#e9b44b",3);o(x,y-5,z+1,z+3,"#f9ffff","#a8bed7");ellipseStroke(g,x,y-5,z+1,z+3,"#efb83f",2);o(x+3,y-6,r*.64,r*.76,"#6071be","#152940");o(x+1,y-10,r*.21,r*.24,"#fff","#fff")}
+   else if(id===4){o(x,y,z,z,"#def6ff","#79b8dd");ellipseStroke(g,x,y,z,z,"#39469c",3);const pts=[];for(let a=0;a<Math.PI*4;a+=.18){const q=(a/(Math.PI*4))*r*.86;pts.push([x+q*Math.cos(a),y+q*Math.sin(a)])}line(g,pts,"#3c4dba",2.7)}
+   else {t([[x-z-5,y-6],[x-z,y-11],[x+z,y-11],[x+z+5,y-7],[x+z,y+11],[x,y+z],[x-z,y+11]],"#281b42");o(x,y,r*.78,r*.82,"#c9c0e5","#51466c");o(x,y,r*.58,r*.65,"#6576a6","#101929");o(x-r*.16,y-r*.26,r*.16,r*.15,"#fff","#fff");ellipseStroke(g,x,y,z,z*.84,"#895fc3",3)}
+  }return
+ }
+ if(id===3){o(mx-mr*.29,my-3,mr*.72,mr*.4,"#ff93ae","#c64978",.16);o(mx+mr*.29,my-3,mr*.72,mr*.4,"#ff93ae","#c64978",-.16);o(mx,my+3,mr,mr*.38,"#fa89ac","#b93d68");line(g,[[mx-mr*.74,my],[mx,my+1],[mx+mr*.74,my]],"#82284a",2);return}
+ if(id===8){o(nx+8,ny+8,10,12,"#c6fdffdd","#6bd3e09c");o(nx+4,ny+3,3,4,"#ffffffcc","#ffffff55");return}
+ if(id===9||id===11||id===15)return;
+ if(id===10){line(g,[[bx-br*.83,by+6],[bx,by+13],[bx+br*.83,by+6]],"#432b45",12);o(bx,by+11,16,13,"#fff1a2","#b1762c");crystal(g,bx,by+11,10,"#ffe687");return}
+ if(id===12){for(const [x,y] of p.feet){o(x,y,Math.min(16,br*.4),9,"#c4eaff","#45628b");t([[x-7,y+6],[x,y+19],[x+7,y+6]],"#ff9c41");t([[x-3,y+7],[x,y+15],[x+3,y+7]],"#fff79e")}return}
+ if(id===16){o(bx,by+5,18,18,"#ffec9c","#a66c16");ellipseStroke(g,bx,by+5,13,13,"#b37a24",3);crystal(g,bx,by+5,9,"#fff4ba");return}
+ if(id===19){const xs=e.length===2?[e[0][0]-e[0][2]-6,e[1][0]+e[1][2]+6]:[hx-hw,hx+hw];const w=Math.min(44,(xs[1]-xs[0])/2),cx=(xs[0]+xs[1])/2,yy=Math.min(...e.map(v=>v[1]))-7;g.beginPath();g.strokeStyle="#302d69";g.lineWidth=7;g.ellipse(cx,yy,w,Math.max(20,yy-hy+8),0,Math.PI,2*Math.PI);g.stroke();for(const x of xs)o(Math.max(8,Math.min(192,x)),yy+12,8,14,"#b2c3ff","#544c92");return}
+ const w=Math.min(hw,Math.min(hx-8,192-hx)),y=Math.max(13,hy+7);
+ if(id===0||id===1||id===13||id===14){const color=id===14?"#96e6ff":id===13?"#ff9c45":"#ffe078";t([[hx-w*.7,y+12],[hx-w*.8,y-10],[hx-w*.34,y],[hx,y-17],[hx+w*.34,y],[hx+w*.8,y-10],[hx+w*.7,y+12]],color);line(g,[[hx-w*.7,y+12],[hx+w*.7,y+12]],"#b88337",4);for(const s of [-1,0,1])crystal(g,hx+s*w*.39,y+4-(s===0?6:0),5,id===14?"#e4fcff":id===13?"#fff6b5":"#d77cf1");return}
+ if(id===5){for(let k=0;k<7;k++){const a=Math.PI+k*Math.PI/6;o(hx+w*.57*Math.cos(a),y+Math.sin(a)*w*.31,15,15,"#ffb96c","#a86131")}return}
+ if(id===6){o(hx,y,w*.54,18,"#fff8d7","#d0b999");o(hx,y-4,9,9,"#ffb947","#d88123");return}
+ if(id===7){const pts=[];for(let k=0;k<40;k++)pts.push([hx+Math.sin(k*.58)*12,y+9-k*.76]);line(g,pts,"#97d8ef",4);o(hx,y-20,9,9,"#ffc47c","#db703b");return}
+ if(id===17){o(hx,y,w*.76,16,"#b8dc93","#527d4a");o(hx+w*.35,y+10,w*.64,6,"#c3e8a0","#527d4a")}
+}
+function creature(i,rare=false,equip=true,level=petLevel(i),item=undefined){const d=el("div",undefined,"pet"+(rare?" rare":"")),c=cv(),g=c.getContext("2d");const id=item!==undefined?item:equip?P.outfits[i]:undefined;
+ // Reserve room for horns, hats and feet; all layers use the identical transform.
+ if(level>1||id!==undefined){g.translate(10,10);g.scale(.90,.90)}
+ if(id!==undefined)drawEquipment(g,i,id,true);petArt(g,i,level,id===9);if(id!==undefined)drawEquipment(g,i,id);
+ d.append(c);return d}
+
+function progress(){return isSummary()?s.pos/s.target:s.cleared.length/s.target}
+function eggStep(){return Math.min(10,Math.floor(progress()*10+.000001))}
+function drawEgg(){const step=eggStep(),box=$("eggbox"),c=cv(),g=c.getContext("2d"),theme=eggColors[s.egg]||eggColors.rainbow,p=pets[s.hatch];box.replaceChildren();
+if(s.evolvePet!==null&&s.evolvePet!==undefined&&pets[s.evolvePet]){
+ const i=s.evolvePet,lv=petLevel(i)+(step===10?1:0),ctx=c.getContext("2d");ctx.save();ctx.translate(12,12);ctx.scale(.88,.88);petArt(ctx,i,lv,false);ctx.restore();
+ ctx.beginPath();ctx.strokeStyle="#35536c";ctx.lineWidth=5;ctx.arc(100,100,95,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.strokeStyle="#f9e58b";ctx.lineWidth=5;ctx.arc(100,100,95,-Math.PI/2,Math.PI*2*progress()-Math.PI/2);ctx.stroke();
+ box.append(c,el("small",pets[i][0]+" 進化チャージ"),el("small",Math.round(progress()*100)+"% → Lv."+(petLevel(i)+1)));return;
+}const O=(x,y,rx,ry,a=p[3],b=p[4],r=0)=>oval(g,x,y,rx,ry,a,b,r);
+if(step===10)petArt(g,s.hatch);else{
+if(step>=6)O(164,135,15,31,p[3],p[4],.8);
+if(step>=4)O(42,115,15,26,p[3],p[4],.5);
+if(step>=5){O(76,176,21,13);O(124,176,21,13)}
+const grad=g.createLinearGradient(45,20,157,179);theme.slice(1).forEach((v,i)=>grad.addColorStop(i/2,v));g.fillStyle=grad;g.beginPath();g.ellipse(100,101,61,82,0,0,Math.PI*2);g.fill();O(78,51,14,23,"#ffffffbb","#ffffff00",-.5);
+if(step>=1)line(g,[[95,19],[106,47],[89,64],[109,80],[94,102],[116,123],[102,145],[126,164]],"#694457",2+step*.45);
+if(step>=2){O(100,77,30,18,"#49394c","#202433");eye(g,88,76,7);eye(g,112,76,7)}
+if(step>=3){O(100,111,22,13);O(100,109,9,5,"#ffa56a","#b96e45")}
+if(step>=7&&step<=8){g.save();g.beginPath();g.rect(38,5,124,step===7?90:129);g.clip();petArt(g,s.hatch);g.restore();line(g,[[43,step===7?94:134],[70,step===7?82:121],[100,step===7?103:144],[130,step===7?83:121],[157,step===7?95:134]],theme[3],4)}
+if(step===9){g.clearRect(0,0,200,200);petArt(g,s.hatch);poly(g,[[38,156],[60,140],[77,157],[98,143],[117,159],[137,142],[160,155],[142,187],[61,187]],theme[2])}
+}
+box.append(c,el("small",theme[0]+"の卵"),el("small",eggNames[step]));}
+function wallet(){day();$("hintbtn").setAttribute("aria-pressed",String(P.hints));$("hintnote").textContent=P.hints?"新しい熟語の挑戦では、3秒後にヒントが出ます。":"新しい熟語の挑戦では、ヒントなしで8秒間考えます。";$("money").textContent=P.money;$("cards").textContent=P.cards+" / "+P.shiny;$("daily").textContent=P.daily+"/300";$("booknote").textContent=P.money>=300?"本1冊交換できます！":"本まであと "+(300-P.money)+" ママ";show("book",P.money>=300);$("checkdate").value=P.checkDate;$("soundbtn").textContent=P.sound?"音声 ON":"音声 OFF";$("hintbtn").textContent=P.hints?"ヒント ON":"ヒント OFF"}
+function home(){stop();ensureEvolution();panel("");busy=false;if(!unlocked().includes(P.pet))P.pet=0;page("home");wallet();$("pets").replaceChildren();unlocked().forEach(i=>{const b=el("button",undefined,"petbutton"+(P.pet===i?" chosen":""));b.append(creature(i),el("div",pets[i][0]),el("small",growthLabel(i),"growth-tag"));b.onclick=()=>{P.pet=i;save();home()};$("pets").append(b)});$("petcount").textContent="仲間 "+unlocked().length+" / "+pets.length+"体";$("stages").replaceChildren();stages.forEach((n,idx)=>{const bank=banks[n],d=el("div",undefined,"panel"),q=sessions[n];d.append(el("h2",(idx+1)+"　"+(+n<=10?"英単語":"熟語 "+["⑰","⑱","⑲"][idx-10])),el("p",bank[0][0]+"〜"+bank.at(-1)[0]+"番"));if(q&&q.phase!=="done"){const b=el("button","続きから "+q.cleared.length+"/"+q.target,"primary");b.onclick=()=>resume(n);d.append(b)}const done=P.completed[n],weak=(P.weak[n]||[]).length,b=el("button",done?"苦手だけ復習 "+weak+"問":"初回 "+bank.length+"問","primary");b.disabled=!!done&&!weak;b.onclick=()=>start(n,done?"weak":"full");d.append(b);if(done){const c=el("button","全"+bank.length+"問チェック");c.onclick=()=>start(n,"full");d.append(c,el("small","復習目安："+(P.due[n]||"")),el("small",stageInfo(n),"growth-target"))}$("stages").append(d)});$("allcount").textContent="収録済み 1,300語（英単語1,000・熟語300）";show("resumeall",!!sessions.all&&sessions.all.phase!=="done");show("resumeidioms",!!sessions.allIdioms&&sessions.allIdioms.phase!=="done");save()}
+function start(n,kind){n=String(n);if(sessions[n]&&sessions[n].phase!=="done"&&!confirm("途中の学習をやり直しますか？"))return;let q=kind==="weak"?unique(P.weak[n]||[]):banks[n].map((_,i)=>i);q=q.filter(i=>banks[n][i]);if(!q.length)return alert("苦手単語はありません");const legendary=n==="all"||n==="allIdioms";const eligible=pets.map((_,i)=>i).filter(i=>legendary?i>=10:i<10&&i!==0);const pool=eligible.filter(i=>!unlocked().includes(i));const prior=rounds(n)>0,linked=stageBuddy(n),evolvePet=prior?(unlocked().includes(linked)?linked:P.pet):null;const hatch=prior?evolvePet:pick(pool.length?pool:eligible);const egg=(n==="all"||n==="allIdioms")?"galaxy":pick(Object.keys(eggColors).filter(x=>x!=="galaxy"&&x!==P.lastEgg[n]));P.lastEgg[n]=egg;selected=n;s={queue:shuffle(q),pos:0,wrong:[],remaining:[],cleared:[],missed:[],target:q.length,mode:"first",phase:"question",kind,pet:P.pet,egg,hatch,pending:0,earned:0,lastGain:0,attempts:0,mistakes:0,cardSteps:0,rewardV9:true,hints:P.hints,summary:false,hatched:false,evolvePet};sessions[n]=s;save();question()}
+function resume(n){selected=String(n);s=sessions[selected];if(!s)return;if(!unlocked().includes(s.pet))s.pet=0;if(["study","done"].includes(s.phase))result();else question()}
+const current=()=>banks[selected][s.queue[s.pos]],idiom=w=>w[0]>=1601;
+function update(){const count=isSummary()?s.pos:s.cleared.length;$("stage").textContent=isSummary()?(selected==="all"?"14 英単語総合":"15 熟語総合"):"STAGE "+(stages.indexOf(selected)+1);$("group").textContent=(s.mode==="review"?"苦手バトル ":"初回 ")+Math.min(s.pos+1,s.queue.length)+"/"+s.queue.length;$("clearcount").textContent=(isSummary()?"確認済み ":"クリア ")+count+"/"+s.target+"問";$("remaining").textContent="残り "+(s.target-count)+"問";$("fill").style.width=progress()*100+"%"}
+function clock(sec,end){clearInterval(timer);const t=token,deadline=Date.now()+sec*1000;function tick(){if(t!==token)return;const left=Math.max(0,deadline-Date.now());$("clock").textContent="残り "+Math.ceil(left/1000)+"秒";if(!left){clearInterval(timer);end()}}timer=setInterval(tick,100);tick()}
+function question(){stop();busy=false;page("game");s.phase="question";update();$("buddy").replaceChildren(creature(s.pet,isSummary()||+selected>=17));drawEgg();["bubble","hint","yes","no","reveal"].forEach(id=>show(id,false));show("pass",true);$("pass").disabled=$("pause").disabled=false;$("answer").textContent=$("feedback").textContent=$("clock").textContent="";$("options").replaceChildren();const w=current();$("wordno").textContent="No. "+w[0];$("word").textContent=w[1];$("pronstatus").textContent="";wordVoice(w,$("pronstatus"));if(idiom(w)){options(w);if(s.hints!==false)clock(3,hint);else clock(8,()=>answer(false))}else{show("reveal",true);clock(5,reveal)}save()}
+function reveal(){if(busy||s.phase!=="question"||idiom(current()))return;clearInterval(timer);$("clock").textContent="";$("answer").textContent=current()[2];show("reveal",false);show("yes",true);show("no",true);s.phase="answer";save()}
+function different(a,b){return a!==b&&!a.split(/[・、／]/).some(x=>b.split(/[・、／]/).some(y=>x===y||(x.length>=3&&y.includes(x))||(y.length>=3&&x.includes(y))))}
+function options(w){const c=[w[2]];for(const v of shuffle(banks.allIdioms.map(x=>x[2]))){if(c.every(x=>different(x,v)))c.push(v);if(c.length===4)break}shuffle(c).forEach(v=>{const b=el("button",v);b.onclick=()=>answer(v===w[2]);$("options").append(b)})}
+function hint(){if(busy||s.phase!=="question"||!idiom(current())||s.hints===false)return;const w=current();$("hinttext").textContent="ヒント："+w[3];$("example").textContent=w[4];show("hint",true);readHint()}
+function readHint(){if(busy||s.phase!=="question"||s.hints===false)return;clearInterval(timer);clearTimeout(voicecap);token++;stopVoice();const t=token,w=current();let done=false;function finish(){if(done||t!==token)return;done=true;clearTimeout(voicecap);clock(5,()=>answer(false))}$("clock").textContent="ヒント読み上げ中";if(!P.sound){finish();return}voicecap=setTimeout(finish,8000);speak(w[3],"ja-JP",1.12,()=>{if(t===token&&!done)speak(w[4],"en-US",1.02,finish)})}
+function award(){const k=Math.floor(s.cleared.length/20);if(k<=s.cardSteps)return 0;const n=(k-s.cardSteps)*(!isSummary()&&+selected<=10?1:2);s.cardSteps=k;if(!isSummary()&&+selected<=10)P.cards+=n;else P.shiny+=n;return n}
+const cheers=["みつ、すごい！","その調子！","やったね！","いいぞ、みつ！"];
+const support=["みつ、がんばれ！","大丈夫、次はいけるよ！","一緒に覚えよう！"];
+function answer(ok){if(busy||!["question","answer"].includes(s.phase))return;const w=current();if(ok&&!idiom(w)&&s.phase!=="answer")return;const before=eggStep();busy=true;stop();$("pause").disabled=$("pass").disabled=true;["reveal","yes","no","hint"].forEach(id=>show(id,false));$("options").replaceChildren();$("answer").textContent=w[2];$("clock").textContent="";const i=s.queue[s.pos];let msg="正解！",voice="";s.attempts++;
+if(ok){s.mistakes=0;if(!s.cleared.includes(i)){s.cleared.push(i);s.pending++}const k=award();if(k){msg=(!isSummary()&&+selected<=10?"カード":"キラカード")+" "+k+"枚ゲット！";voice="カードゲット！"}else if(s.cleared.length%5===0){msg="あと "+(20-s.cleared.length%20)+"問でカード！";voice=pick(cheers)}}else{s.wrong=unique([...s.wrong,i]);s.missed=unique([...s.missed,i]);s.mistakes++;s.totalMistakes=(s.totalMistakes||0)+1;msg="答えを覚えよう！";if(s.totalMistakes%5===0)msg=voice=pick(support)}
+s.pos++;s.phase="question";const milestone=eggStep()>before;if(ok&&milestone&&!voice){msg=s.evolvePet!==null&&s.evolvePet!==undefined?"進化エネルギー "+eggStep()*10+"%！":eggNames[eggStep()];voice=pick(cheers)}update();drawEgg();$("feedback").textContent=msg;$("bubble").textContent=msg;show("bubble",true);if(ok){$("buddy").firstElementChild.classList.add("peck");$("eggbox").firstElementChild.classList.add(milestone?"burst":"shake");chirp(s.pet)}if(voice)speak(voice,"ja-JP",1.25);const ended=s.pos>=s.queue.length;if(ended)finishRound();save();delay=setTimeout(()=>{busy=false;if(ended)result();else question()},ok?(voice?1900:milestone?1000:550):voice?1900:1000)}
+function credit(){day();s.lastGain=s.pending||0;P.money+=s.lastGain;P.total+=s.lastGain;P.daily+=s.lastGain;s.earned+=s.lastGain;s.pending=0}
+function batch(){s.queue=s.remaining.splice(0,10);s.pos=0;s.wrong=[];s.mode="review";s.phase="study"}
+function finishRound(){if(s.mode==="first"){credit();s.summary=true;if(isSummary()){(selected==="all"?vocabStages:idiomStages).forEach(n=>{P.weak[n]=s.missed.map(i=>banks[selected][i][0]).map(id=>banks[n].findIndex(w=>w[0]===id)).filter(i=>i>=0);P.completed[n]=true;P.due[n]=addDays(3)});P.checkDate=addDays(7);finish();return}if(!s.wrong.length){finish();return}s.remaining=s.wrong.slice();batch();return}if(s.wrong.length){s.queue=shuffle(s.wrong);s.pos=0;s.wrong=[];s.phase="study";s.summary=false;s.lastGain=0;return}credit();s.summary=true;if(s.remaining.length)batch();else finish()}
+function finish(){
+ s.phase="done";
+ if(!s.hatched){
+  const old=P.evolution.stages[selected]||{rounds:0,pet:null};
+  const pre=unlocked(),already=pre.includes(s.hatch),repeat=old.rounds>0;
+  // A migrated in-progress session can still hatch its originally promised new pet.
+  if(!already||!repeat)P.hatches.push({pet:s.hatch,rare:isSummary()?"legend":+selected<=10?"normal":"shiny",egg:s.egg,date:dateKey()});
+  const target=repeat?(unlocked().includes(s.evolvePet)?s.evolvePet:unlocked().includes(old.pet)?old.pet:s.hatch):s.hatch;
+  const evolves=repeat||already;
+  const before=petLevel(target);
+  if(evolves)P.evolution.levels[target]=before+1;
+  P.evolution.stages[selected]={rounds:old.rounds+1,pet:target};
+  s.reward={pet:target,before,after:petLevel(target),rounds:old.rounds+1,newPet:!already?s.hatch:null,evolved:evolves};
+  s.hatched=true;
+ }
+ if(!isSummary()){P.weak[selected]=unique(s.missed);P.completed[selected]=true;P.due[selected]=addDays(3)}
+ save()
+}
+function result(){stop();busy=false;page("result");const b=$("resultbanner"),l=$("studylist");b.replaceChildren();l.replaceChildren();if(s.phase==="done"){
+ const all=isSummary(),r=s.reward,p=i=>pets[i],i=r?.pet??s.hatch,name=p(i)[0];
+ if(r?.evolved){
+  const row=el("div",undefined,"evo-preview"),before=creature(i,all,false,r.before),after=creature(i,all,true,r.after);after.classList.add("hatch");
+  row.append(before,el("strong","→"),after);
+  b.append(el("h2",r.after>=4?"覚醒進化！":"相棒が進化した！"),row,el("h2",name+" Lv."+r.before+" → Lv."+r.after),el("p",r.rounds+"周目クリア！","result-trophy"));
+  if(r.newPet!==null&&r.newPet!==i)b.append(creature(r.newPet,all,false),el("p",p(r.newPet)[0]+" も仲間に！"));
+ }else{
+  const c=creature(i,all||+selected>=17,false);c.classList.add("hatch");if(all)c.classList.add("legend");
+  b.append(el("h2",all?"銀河の伝説級！":"卵が生まれたよ！"),c,el("h2",name+" 誕生！"));
+ }
+ b.append(el("p",p(i)[1]+"＝"+p(i)[2]),el("p",all?"総合確認 "+s.target+"問完了！":"苦手ゼロ！ "+s.target+"問完全クリア！"),el("h2","＋"+s.lastGain+" ママ GET！"),el("p","今回の合計 "+s.earned+" ママ"),el("p",all?"次回総合確認 "+P.checkDate:"次回の苦手復習 "+(P.weak[selected]||[]).length+"問"));
+ show("continue",false);speak(r?.evolved?"みつ、やったー！ 相棒が進化したよ！":"みつ、やったー！ 新しい仲間が生まれたよ！");return
+}b.append(el("h2",s.summary?"＋"+s.lastGain+" ママ GET！":"もう一度覚えよう！"),el("p","残り "+(s.target-s.cleared.length)+"語"),el("h2","次の "+s.queue.length+"問を覚えよう"));s.queue.forEach(i=>{const w=banks[selected][i],r=el("div",undefined,"studyrow");r.append(el("strong",w[1]),el("span",w[2]));l.append(r)});show("continue",true);save()}
+function shop(){stop();page("shop");$("shopbuddy").replaceChildren(creature(P.pet));$("shopcards").textContent="カード "+P.cards+"枚 / キラ "+P.shiny+"枚";$("shopmsg").textContent="レベル1〜10・好きな装備と交換";$("items").replaceChildren();accessories.map((a,i)=>({a,i})).sort((x,y)=>x.a[3]-y.a[3]).forEach(({a,i})=>{const lv=a[3],owned=P.owned.includes(i),b=el("button",undefined,lv>=8?"high":"");const preview=el("div",undefined,"itemicon");preview.append(creature(P.pet,false,true,petLevel(P.pet),i));if(P.outfits[P.pet]===i)b.classList.add("equipped");b.append(el("div","LEVEL "+lv,"level"),preview,el("div",a[0]),el("small",P.outfits[P.pet]===i?"装備中":owned?"装備する":"カード "+lv+"枚"));b.onclick=()=>{if(!owned){if(P.cards+P.shiny<lv){$("shopmsg").textContent="あと "+(lv-P.cards-P.shiny)+"枚で交換！";return}const n=Math.min(lv,P.cards);P.cards-=n;P.shiny-=lv-n;P.owned.push(i)}P.outfits[P.pet]=i;save();shop();$("shopmsg").textContent=a[0]+" 装備完了！";if(a[2]==="muscle")speak("ムキムキマッスル！")};$("items").append(b)})}
+function collection(){stop();page("collection");const g=$("collectiongrid");g.replaceChildren();unlocked().forEach(i=>{const h=P.hatches.find(x=>x.pet===i),d=el("div",undefined,"colcard");d.append(creature(i,!!h&&h.rare!=="normal",false),el("p",pets[i][0]),el("small",pets[i][1]+"＝"+pets[i][2]),el("small",growthLabel(i),"growth-tag"));g.append(d)})}
+$("reveal").onclick=reveal;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("pass").onclick=()=>answer(false);$("pause").onclick=()=>{if(!busy)home()};$("pronounce").onclick=()=>{if(s&&!busy){stopVoice();audio();wordVoice(current(),$("pronstatus"))}};$("readhint").onclick=readHint;$("continue").onclick=()=>{s.summary=false;s.phase="question";question()};$("resultback").onclick=home;$("shopbtn").onclick=shop;$("collectionbtn").onclick=collection;$("shopback").onclick=home;$("colback").onclick=home;$("unequip").onclick=()=>{delete P.outfits[P.pet];save();shop()};$("soundbtn").onclick=()=>{P.sound=!P.sound;stopVoice();if(P.sound)audio();wallet();save();$("soundstatus").textContent=P.sound?"音声ON。テストボタンで確認できます。":"音声OFF"};$("testbeep").onclick=testBeep;$("testen").onclick=()=>testSpeech("Hello. Word Survivor. Manufacture.","en-US");$("testja").onclick=()=>testSpeech("音声テストです。聞こえますか？","ja-JP");$("startall").onclick=()=>start("all","all");$("resumeall").onclick=()=>resume("all");$("checkdate").onchange=()=>{P.checkDate=$("checkdate").value;save()};$("book").onclick=()=>{if(P.money>=300&&confirm("300ママを本1冊と交換しますか？")){P.money-=300;P.tickets++;save();wallet();alert("本1冊交換完了！ ママに見せよう！")}};
+$("hintbtn").onclick=()=>{P.hints=!P.hints;wallet();save()};$("startidioms").onclick=()=>start("allIdioms","all");$("resumeidioms").onclick=()=>resume("allIdioms");$("copycode").onclick=async()=>{try{await navigator.clipboard.writeText(originalSource);$("copycode").textContent="コピーしました！"}catch(e){show("sourcebox",true);$("sourcebox").value=originalSource;$("sourcebox").focus();$("sourcebox").select();}};
+function panel(mode){
+ const box=$("info");
+ if(box.dataset.mode===mode)mode="";
+ box.dataset.mode=mode;box.hidden=!mode;box.replaceChildren();
+ $("pointsbtn").setAttribute("aria-expanded",String(mode==="points"));
+ $("dailybtn").setAttribute("aria-expanded",String(mode==="daily"));
+ if(mode==="points")box.append(el("p","300ママで本1冊と交換！"),el("div","累計 "+P.total+" ママ ・ 交換済み "+P.tickets+"冊"));
+ if(mode==="daily"){const bar=el("progress");bar.id="dailybar";bar.max=300;bar.value=P.daily;box.append(el("p",P.daily>=300?"今日の目標を達成！":"目標まであと "+(300-P.daily)+" 問"),bar,el("small","初回や復習のセットが終わると反映されます。"))}
+}
+$("pointsbtn").onclick=()=>panel("points");
+$("dailybtn").onclick=()=>{wallet();panel("daily")};
+$("cardsbtn").onclick=shop;
+$("jump").onclick=()=>$("summary").scrollIntoView();
+
+
+const PREUPDATE=KEY+"-before-v11.4",PREIMPORT=KEY+"-before-import-v11.4";
+const isObj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+const integer=x=>Number.isSafeInteger(x)&&x>=0;
+function validateRecord(r){
+ if(!isObj(r)||!isObj(r.profile)||!isObj(r.sessions))throw Error("学習データの形式が違います");
+ const p=r.profile;
+ for(const k of ["money","total","daily","tickets","cards","shiny","pet"])if(!integer(p[k]))throw Error("数値が不正です："+k);
+ if(typeof p.date!=="string"||typeof p.checkDate!=="string"||typeof p.sound!=="boolean"||typeof p.hints!=="boolean")throw Error("設定データが不正です");
+ if(!pets[p.pet]||!Array.isArray(p.owned)||p.owned.some(i=>!integer(i)||!accessories[i])||!Array.isArray(p.hatches)||p.hatches.some(h=>!isObj(h)||!integer(h.pet)||!pets[h.pet]))throw Error("相棒・装備のデータが不正です");
+ for(const k of ["outfits","weak","due","completed","lastEgg"])if(!isObj(p[k]))throw Error("学習情報が不正です："+k);
+ for(const [k,v] of Object.entries(p.outfits))if(!pets[k]||!integer(v)||!accessories[v])throw Error("装備データが不正です");
+ if(p.evolution!==undefined){
+  const e=p.evolution;if(!isObj(e)||!isObj(e.levels)||!isObj(e.stages))throw Error("進化データが不正です");
+  for(const [i,lv] of Object.entries(e.levels))if(!pets[i]||!integer(lv)||lv<1)throw Error("進化レベルが不正です");
+  for(const [n,r] of Object.entries(e.stages))if(!Object.prototype.hasOwnProperty.call(banks,n)||!isObj(r)||!integer(r.rounds)||r.rounds<1||!(r.pet===null||integer(r.pet)&&pets[r.pet]))throw Error("周回記録が不正です");
+ }
+ for(const [k,v] of Object.entries(p.weak))if(!banks[k]||!Array.isArray(v)||v.some(i=>!integer(i)||!banks[k][i]))throw Error("苦手単語データが不正です");
+ for(const [k,q] of Object.entries(r.sessions)){
+  if(!Object.prototype.hasOwnProperty.call(banks,k)||!isObj(q)||!integer(q.target)||!integer(q.pos)||!["question","answer","study","done"].includes(q.phase)||!pets[q.pet]||!pets[q.hatch])throw Error("途中の記録が不正です："+k);
+  for(const a of ["queue","wrong","remaining","cleared","missed"])if(!Array.isArray(q[a])||q[a].some(i=>!integer(i)||!banks[k][i]))throw Error("途中の単語記録が不正です："+k);
+  if(q.evolvePet!==undefined&&q.evolvePet!==null&&(!integer(q.evolvePet)||!pets[q.evolvePet]))throw Error("進化中の記録が不正です");
+   if(q.pos>q.queue.length||q.target>banks[k].length||q.target===0||(q.phase==="question"||q.phase==="answer")&&q.pos>=q.queue.length)throw Error("途中の記録の位置が不正です："+k);
+ }
+ return r;
+}
+function transferStatus(msg){$("transferstatus").textContent=msg}
+function backupButtons(){try{show("oldbackup",localStorage.getItem(PREUPDATE)!==null);show("previousbackup",localStorage.getItem(PREIMPORT)!==null)}catch(e){}}
+function backupText(raw){
+ if(raw===null)throw Error("この画面には保存済みデータがありません");
+ return JSON.stringify({format:"WORD-SURVIVOR-BACKUP",version:1,key:KEY,exportedAt:new Date().toISOString(),record:JSON.parse(raw)});
+}
+function openTransfer(mode,value=""){
+ transferMode=mode;show("transferbox",true);$("transferbox").readOnly=mode!=="import";$("transferbox").value=value;show("applydata",mode==="import");show("canceltransfer",true);
+}
+function closeTransfer(){transferMode="";show("transferbox",false);show("applydata",false);show("canceltransfer",false);$("transferbox").value=""}
+function summaryText(r){let p=r.profile;return "ママポイント "+p.money+" ・ カード "+p.cards+" / キラ "+p.shiny+" ・ 仲間 "+unique([0,...p.hatches.map(h=>h.pet)]).length+"体 ・ 装備 "+p.owned.length+"個";}
+async function copyBackup(key){
+ try{
+  const raw=localStorage.getItem(key);let txt;try{txt=backupText(raw)}catch(e){if(raw===null)throw e;openTransfer("export",raw);transferStatus("元の保存データを表示しています。形式が読めないため復元は未確認です。枠内をコピーして保管してください。");return}
+  openTransfer("export",txt);
+  let copied=false;
+  try{await navigator.clipboard.writeText(txt);copied=true}catch(e){}
+  if(!copied){$("transferbox").focus();$("transferbox").select();try{copied=document.execCommand("copy")}catch(e){}}
+  transferStatus((copied?"学習データをコピーしました。LINEやメモに貼り付けて保管してください。":"枠内を長押し → すべて選択 → コピーしてください。")+" "+summaryText(validateRecord(JSON.parse(raw))));
+ }catch(e){transferStatus("コピーできません："+e.message)}
+}
+function downloadBackup(){
+ try{
+  const raw=localStorage.getItem(KEY),txt=backupText(raw);openTransfer("export",txt);
+  const url=URL.createObjectURL(new Blob([txt],{type:"application/json"})),a=el("a");a.href=url;a.download="WORD_SURVIVOR_backup_"+dateKey()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);transferStatus("ファイルの保存先を確認してください。コピーでも保管できます。 "+summaryText(validateRecord(JSON.parse(raw))));
+ }catch(e){transferStatus("保存できません："+e.message)}
+}
+function applyBackup(){
+ if(transferMode!=="import")return;
+ try{
+  const envelope=JSON.parse($("transferbox").value.trim());
+  if(!isObj(envelope)||envelope.format!=="WORD-SURVIVOR-BACKUP"||envelope.version!==1||envelope.key!==KEY)throw Error("引き継ぎ用データを貼り付けてください（HTMLコードではありません）");
+  const r=validateRecord(envelope.record),raw=JSON.stringify(r),before=localStorage.getItem(KEY);
+  let currentText="現在の記録はありません";
+  if(before!==null){try{currentText=summaryText(validateRecord(JSON.parse(before)))}catch(e){currentText="現在の記録は読み取れませんが、別に保管します"}}
+  if(!confirm("現在： "+currentText+"\n引き継ぎ後： "+summaryText(r)+"\n現在の記録を別に保存し、置き換えますか？（合算はしません）"))return;
+  if(localStorage.getItem(KEY)!==before)throw Error("別の画面で記録が変更されました。中止しました");
+  if(before!==null){localStorage.setItem(PREIMPORT,before);if(localStorage.getItem(PREIMPORT)!==before)throw Error("引き継ぎ前の保存に失敗しました。中止しました")}
+  localStorage.setItem(KEY,raw);
+  if(localStorage.getItem(KEY)!==raw)throw Error("引き継ぎ結果を確認できません");
+  lastStored=raw;storageBlocked=false;P=r.profile;sessions=r.sessions;
+  closeTransfer();home();backupButtons();transferStatus("引き継ぎ完了！ "+summaryText(r)+"。今日のクリア数は日付に応じて表示されます。");
+ }catch(e){transferStatus("引き継ぎを中止しました："+e.message)}
+}
+$("exportdata").onclick=()=>copyBackup(KEY);
+$("downloadbackup").onclick=downloadBackup;
+$("oldbackup").onclick=()=>copyBackup(PREUPDATE);
+$("previousbackup").onclick=()=>copyBackup(PREIMPORT);
+$("importdata").onclick=()=>{openTransfer("import");transferStatus("コピーした学習データを貼り付けてください。確認するまでは現在の記録は変わりません。");$("transferbox").focus()};
+$("applydata").onclick=applyBackup;
+$("canceltransfer").onclick=()=>{closeTransfer();transferStatus("閉じました。学習データは変更していません。")};
+
+load();home();backupButtons();if(storageBlocked)transferStatus("保存保護中です。元データを消さず、コピーを試してください。");$("boot").hidden=true;
+})();
+</script>
+</body>
+</html>
+<!-- V11.4 END 1300 -->
