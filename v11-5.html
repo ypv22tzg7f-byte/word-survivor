@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORD SURVIVOR V11.6</title>
+<title>WORD SURVIVOR V11.7</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29495b,#091725 75%);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:12px;min-height:100vh}main{max-width:540px;margin:auto}h1{font-size:25px;color:#baffc9}h2{font-size:20px}p{margin:8px 0}small{color:#c4dce5}button{font:inherit;font-weight:bold;background:#28485c;color:white;border:0;border-radius:13px;padding:12px;min-height:44px;margin:4px;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.4}.primary{background:linear-gradient(125deg,#c8ff98,#65e5b6);color:#17362a}.good{background:#18945d}.bad{background:#a44655}.wide{width:96%}.panel{background:#163345;border:1px solid #3b5d6d;border-radius:16px;padding:12px;margin:10px 0}[hidden]{display:none!important}.wallet,.stats,.actions{display:flex;gap:7px;justify-content:space-between}.wallet strong{display:block;font-size:24px;color:#ffda7e}.actions button{flex:1}.stats{font-weight:bold;font-size:14px}.bar{background:#2a4356;height:8px;border-radius:10px;overflow:hidden;margin:8px 0}#fill{height:100%;background:#a4ffba;transition:width .2s}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.petbutton{font-size:12px;padding:5px;border:2px solid transparent;margin:0}.chosen{border-color:#adff99}.pet{position:relative;width:138px;height:138px;margin:auto}.pet canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px #0005)}.petbutton .pet,.colcard .pet{width:86px;height:86px;max-width:100%}.rare canvas{filter:drop-shadow(0 0 9px #ffe17e)}.legend canvas{filter:drop-shadow(0 0 15px #c19aff)}.decor{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:32px;pointer-events:none}.decor.face{top:32%}.decor.bodypart{top:65%}.decor.muscle{top:60%;width:120%;display:flex;justify-content:space-between;animation:flex .4s alternate infinite}@keyframes flex{to{transform:translateX(-50%) scale(1.15)}}#arena{height:184px;background:radial-gradient(ellipse at bottom,#51927e55,transparent 65%),#102a3b;border:1px solid #31596a;border-radius:16px;display:flex;align-items:center;justify-content:space-evenly;position:relative;overflow:hidden}#buddy,#eggbox{flex:1;min-width:0}#eggbox canvas{width:140px;height:140px;max-width:100%;display:block;margin:auto}#eggbox small{display:block;font-size:11px}#bubble{position:absolute;top:5px;left:5px;background:#edfff0;color:#1e5140;padding:5px 8px;border-radius:10px;font-size:13px;font-weight:bold}.peck{animation:peck .4s}.shake{animation:shake .5s}.burst{animation:burst .8s}@keyframes peck{40%{transform:translateX(24px) rotate(15deg)}}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}@keyframes burst{40%{transform:scale(1.14) rotate(-12deg);filter:brightness(1.5)}}#clock{height:19px;font-size:12px;text-align:right;color:#c6d8df}.question{background:#102638;border:1px solid #365d70;border-radius:14px;padding:8px;margin-top:6px}#word{font-size:34px;font-weight:900;overflow-wrap:anywhere}#wordno{font-size:12px;color:#b3d9e1}#pronounce{font-size:13px;padding:4px;min-height:32px;background:transparent}#answer{min-height:26px;font-size:20px;color:#fff1b0;font-weight:bold;margin:7px 0}#options button{width:97%;display:block;text-align:left;margin:5px auto;padding:9px 12px}#hint{background:#4b4432;border-radius:10px;color:#fff0b2;padding:8px;margin:5px 0;font-size:14px}#feedback{min-height:20px;color:#c6ffbe;font-size:14px;font-weight:bold}#pause{background:transparent;border:1px solid #526d80;font-size:13px}.studyrow{display:flex;justify-content:space-between;gap:10px;background:#254357;margin:5px 0;border-radius:10px;padding:10px;text-align:left}.studyrow span{color:#ffecad}#items{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}#items button{font-size:13px;border:1px solid #4b6b79}.level{color:#ffdf8a;font-size:12px}.high{background:linear-gradient(135deg,#65512e,#254052)}.itemicon{font-size:29px}.colcard{background:#233d50;padding:5px;font-size:11px;border-radius:12px}#resultbanner{background:radial-gradient(ellipse,#62643b,#163445);padding:15px;border-radius:16px}#resultbanner h2{color:#ffe389}.hatch{animation:birth 1.5s ease-out}@keyframes birth{0%{transform:scale(.1);filter:brightness(3)}65%{transform:scale(1.2)}}@media(max-height:700px){#arena{height:155px}.pet{height:116px;width:116px}#eggbox canvas{width:115px;height:115px}}
 
@@ -25,19 +25,19 @@
 @keyframes secret-shell-top{0%,15%{transform:rotate(0);opacity:1}23%{transform:rotate(-5deg)}31%{transform:rotate(5deg)}41%{transform:translate(-2px,-4px) rotate(-4deg);opacity:1}63%{transform:translate(-40px,-58px) rotate(-30deg);opacity:.95}100%{transform:translate(-65px,-85px) rotate(-52deg);opacity:0}}
 @keyframes secret-shell-bottom{0%,15%{transform:rotate(0);opacity:1}23%{transform:rotate(-5deg)}31%{transform:rotate(5deg)}41%{transform:translate(2px,4px) rotate(4deg);opacity:1}63%{transform:translate(41px,45px) rotate(28deg);opacity:.95}100%{transform:translate(56px,83px) rotate(47deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.birth-scene .pet,.birth-name{animation:none}.birth-shell{display:none}}
-#audioquick{padding:6px 10px}#audioquickstatus{font-size:12px;min-height:0;margin:3px 0}#voicefiles[aria-pressed=true],#voicenative[aria-pressed=true]{background:#9ef4c8;color:#17362a}#directaudio{width:100%;max-width:340px;display:block;margin:6px auto}#audioquickmode{font-size:12px}
+#audioquick{padding:6px 10px}#audioquickstatus{font-size:12px;min-height:0;margin:3px 0}#voicefiles[aria-pressed=true],#voicenative[aria-pressed=true]{background:#9ef4c8;color:#17362a}#directaudio{width:100%;max-width:340px;display:block;margin:6px auto}#audioquickmode{font-size:12px}#nativepanel{margin-top:10px;padding:10px;border:1px solid #426575;border-radius:14px}#nativevoice{display:block;width:100%;max-width:420px;margin:8px auto;padding:10px;border:1px solid #557c8f;border-radius:10px;background:#234457;color:#fff;font:inherit}#nativeconfirm{background:#a5f4cb;color:#123628}#nativeanswer button{min-height:46px}#nativepanel small{display:block;line-height:1.5}
 </style>
 </head>
 <body>
 <main>
 <p id="boot">読み込み中… この表示が消えない場合はファイル全体を確認してください。</p><section id="home">
-<h1>WORD SURVIVOR V11.6</h1>
+<h1>WORD SURVIVOR V11.7</h1>
 <div class="panel"><div class="wallet"><button id="pointsbtn" aria-expanded="false">ママポイント<strong id="money"></strong></button><button id="cardsbtn">カード / キラ<strong id="cards"></strong></button><button id="dailybtn" aria-expanded="false">今日のクリア<strong id="daily"></strong></button></div>
 <div id="info" hidden></div><p id="booknote"></p><button id="book" class="primary wide" hidden>本1冊と交換する</button></div>
 <div class="panel" id="audioquick"><button id="audioactivate" class="primary wide">🔊 音声を有効にする・発音テスト</button><small id="audioquickmode"></small><p id="audioquickstatus" role="status" aria-live="polite"></p></div><h2>相棒を選ぼう！</h2><div id="pets" class="grid"></div><small id="petcount"></small><p><small>同じステージの復習・全問クリアで相棒が進化！</small></p>
 <div class="panel"><h2>熟語の出題設定</h2><button id="hintbtn">ヒント ON</button><small><span id="hintnote"></span></small></div><h2>ステージ選択｜全24ステージ</h2><p>英単語10 ・ 熟語3 ・ C6 ・ 過去問3 ・ 総合2</p><button id="jump">総合確認へ ↓</button><div id="stages"></div>
 <div id="summary" class="panel"><h2>23・24　銀河の総合確認</h2><p id="allcount"></p><label>次回の確認日 <input type="date" id="checkdate"></label><button id="startall" class="primary wide">23　英単語 ランダム100問</button><button id="resumeall" hidden>英単語の続きから</button><button id="startidioms" class="primary wide">24　熟語 ランダム100問</button><button id="resumeidioms" hidden>熟語の続きから</button></div>
-<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><div class="panel"><h2>音声テスト</h2><button id="testbeep">効果音テスト</button><button id="testen">英語の発音</button><button id="testja">日本語の読み上げ</button><p id="soundstatus" role="status" aria-live="polite">発音テストで音を確認してください。</p><div><button id="voicefiles" aria-pressed="true">安定音声（全2297問）</button><button id="voicenative" aria-pressed="false">端末の自然な英語音声</button></div><small>安定音声は再生用の英語ファイルを使用します。自然な音声は端末の英語音声を使用し、失敗時は安定音声を試します。</small><div><label for="directaudio">再生確認用プレーヤー</label><audio id="directaudio" controls preload="none" playsinline src="audio_v116/test.mp3"></audio></div></div><p id="storagewarn"></p><div class="panel" id="transfer"><h2>学習データのバックアップ・引き継ぎ</h2>
+<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><div class="panel"><h2>音声テスト</h2><button id="testbeep">効果音テスト</button><button id="testen">英語の発音</button><button id="testja">日本語の読み上げ</button><p id="soundstatus" role="status" aria-live="polite">発音テストで音を確認してください。</p><div><button id="voicefiles" aria-pressed="true">安定音声（全2297問）</button><button id="voicenative" aria-pressed="false">自然な英語音声を試す</button></div><small>安定音声は全問題の音声ファイルを使用します。自然な英語音声は実際に聞こえた声だけを設定できます。</small><div id="nativepanel" hidden><label for="nativevoice">iPhoneの英語の声を選ぶ</label><select id="nativevoice"><option value="">端末の標準英語音声</option></select><button id="nativeplay">選んだ声で発音テスト</button><p id="nativestatus" role="status" aria-live="polite">声を選んでテストしてください。</p><div id="nativeanswer" hidden><button id="nativeconfirm">聞こえた！ この声を使う</button><button id="nativeno">聞こえなかった</button></div><small>聞こえないときは別の英語の声を選んで再テストできます。学習データは変更されません。</small></div><div><label for="directaudio">再生確認用プレーヤー</label><audio id="directaudio" controls preload="none" playsinline src="audio_v116/test.mp3"></audio></div></div><p id="storagewarn"></p><div class="panel" id="transfer"><h2>学習データのバックアップ・引き継ぎ</h2>
 <p id="transferstatus" role="status" aria-live="polite"></p>
 <button id="exportdata" class="primary wide">① 学習データをコピー</button>
 <button id="downloadbackup" class="wide">バックアップファイルを保存</button>
@@ -1497,15 +1497,59 @@ function stageCharacter(n){
 function growthLabel(i){const l=petLevel(i);return "Lv."+l+(l>=4?" ★ 覚醒":l===3?" 超進化":l===2?" 進化":"")}
 
 let voiceGeneration=0;const liveUtterances=new Set();let speechWatch;
-function stopVoice(){stopMedia();voiceGeneration++;clearTimeout(speechWatch);try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending||liveUtterances.size))ss.cancel()}catch(e){}liveUtterances.clear()}
+const NATIVE_KEY=KEY+"-native-verified-v117";
+let confirmedVoice=null,nativeTested=null,nativeTesting=false;
+try{confirmedVoice=localStorage.getItem(NATIVE_KEY)}catch(e){}
+const voiceId=v=>v?.voiceURI||[v?.lang,v?.name].join("|");
+function englishVoices(){try{return (window.speechSynthesis?.getVoices()||[]).filter(v=>/^en(?:-|$)/i.test(v.lang))}catch(e){return []}}
+function setAudioSession(type){try{if(navigator.audioSession)navigator.audioSession.type=type}catch(e){}}
+function populateNativeVoices(){
+ const select=$("nativevoice"),voices=englishVoices(),previous=select.value||confirmedVoice||"";
+ select.replaceChildren();
+ const standard=el("option","端末の標準英語音声");standard.value="";select.append(standard);
+ const ordered=voices.slice().sort((a,b)=>Number(!/^en-US$/i.test(a.lang))-Number(!/^en-US$/i.test(b.lang))||a.name.localeCompare(b.name));
+ for(const v of ordered){const o=el("option",v.name+"（"+v.lang+"）");o.value=voiceId(v);select.append(o)}
+ const preferred=ordered.find(v=>/aaron/i.test(v.name)&&/enhanced|拡張|premium/i.test(v.name))||ordered.find(v=>/aaron/i.test(v.name));
+ select.value=ordered.some(v=>voiceId(v)===previous)?previous:preferred?voiceId(preferred):"";
+}
+function openNativePanel(){
+ $("nativepanel").hidden=false;populateNativeVoices();$("nativeanswer").hidden=true;
+ $("nativestatus").textContent="Aaronなど好きな声を選び、発音テストを押してください。";
+}
+function clearNativeConfirmation(){
+ confirmedVoice=null;try{localStorage.removeItem(NATIVE_KEY)}catch(e){}
+ P.voiceMode="files";
+}
+function testNativeChoice(){
+ stopVoice();try{effectPlayer.pause()}catch(e){}
+ // The test deliberately avoids starting WebAudio or an MP3 so it can use the device's voice alone.
+ setAudioSession("auto");try{if(ac?.state==="running")ac.suspend().catch(()=>{})}catch(e){}
+ nativeTesting=true;nativeTested=null;$("nativeanswer").hidden=true;
+ const id=$("nativevoice").value||"",voice=englishVoices().find(v=>voiceId(v)===id);
+ const status=$("nativestatus");P.sound=true;wallet();save();
+ const onDone=()=>{nativeTesting=false;nativeTested=id;status.textContent="読み上げ終了。実際に聞こえましたか？";$("nativeanswer").hidden=false};
+ const onFail=()=>{nativeTesting=false;nativeTested=null;status.textContent="この声は再生を確認できません。別の声を選んでください。";$("nativeanswer").hidden=false};
+ speak("Hello. Word Survivor. Manufacture. Beautiful. Knowledge.","en-US",.91,onDone,status,onFail,voice||null,true);
+}
+function acceptNativeChoice(){
+ if(nativeTested===null||nativeTesting||nativeTested!==($("nativevoice").value||""))return;
+ confirmedVoice=nativeTested;try{localStorage.setItem(NATIVE_KEY,confirmedVoice)}catch(e){}
+ P.voiceMode="native";P.sound=true;wallet();save();$("nativestatus").textContent="この声を選びました。ゲームで使います。";$("nativeanswer").hidden=true;
+}
+function rejectNativeChoice(){
+ stopVoice();nativeTesting=false;nativeTested=null;clearNativeConfirmation();P.sound=true;wallet();save();
+ $("nativeanswer").hidden=true;$("nativestatus").textContent="安定音声に戻しました。別の声で試すこともできます。";
+}
+function stopVoice(){if(nativeTesting){nativeTesting=false;nativeTested=null;$("nativeanswer").hidden=true;$("nativestatus").textContent="テストを停止しました。もう一度試せます。"}stopMedia();voiceGeneration++;clearTimeout(speechWatch);try{const ss=window.speechSynthesis;if(ss&&(ss.speaking||ss.pending||liveUtterances.size))ss.cancel()}catch(e){}liveUtterances.clear()}
 function stop(){token++;clearInterval(timer);clearTimeout(delay);clearTimeout(voicecap);stopVoice()}
 function preferredVoice(lang){
  const voices=window.speechSynthesis?.getVoices()||[],target=lang.toLowerCase(),english=target.startsWith("en");
+ if(english&&confirmedVoice!==null){if(confirmedVoice==="")return undefined;const selected=voices.find(v=>voiceId(v)===confirmedVoice);if(selected)return selected;}
  const matching=voices.filter(v=>english?/^en(?:-|$)/i.test(v.lang):v.lang.toLowerCase().split("-")[0]===target.split("-")[0]);
  const score=v=>(v.lang.toLowerCase()===target?20:0)+(/premium|enhanced|natural|neural/i.test(v.name)?120:0)+(/samantha|ava|allison|daniel|serena|karen|moira|google us english|microsoft.*natural/i.test(v.name)?50:0)+(v.localService?5:0)-(/compact|novelty|robot/i.test(v.name)?80:0);
  return matching.sort((a,b)=>score(b)-score(a))[0];
 }
-function speak(text,lang="ja-JP",rate=1,done,status,onFailure){
+function speak(text,lang="ja-JP",rate=1,done,status,onFailure,voiceOverride,strictVoice=false){
  const report=m=>{if(status)status.textContent=m};
  const ss=window.speechSynthesis;
  if(!P.sound){report("音声がOFFです");if(done)done();return}
@@ -1517,19 +1561,19 @@ function speak(text,lang="ja-JP",rate=1,done,status,onFailure){
   if(generation!==voiceGeneration||finished)return;
   try{
    const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate;u.volume=1;
-   if(useVoice){const chosen=preferredVoice(lang);if(chosen){u.voice=chosen;u.lang=chosen.lang}}
+   if(useVoice){const chosen=strictVoice?voiceOverride:preferredVoice(lang);if(chosen){u.voice=chosen;u.lang=chosen.lang}}
 
    liveUtterances.add(u);
    u.onstart=()=>{if(generation===voiceGeneration){clearTimeout(speechWatch);report("読み上げ中…"+(u.voice?" "+u.voice.name:""))}};
    u.onend=()=>{liveUtterances.delete(u);finish("読み上げ完了")};
-   u.onerror=e=>{liveUtterances.delete(u);if(generation!==voiceGeneration||finished)return;if(useVoice&&u.voice&&["voice-unavailable","language-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)){attempt(false);return}finish("音声エラー："+(e.error||"不明"),true)};
+   u.onerror=e=>{liveUtterances.delete(u);if(generation!==voiceGeneration||finished)return;if(!strictVoice&&useVoice&&u.voice&&["voice-unavailable","language-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)){attempt(false);return}finish("音声エラー："+(e.error||"不明"),true)};
    clearTimeout(speechWatch);speechWatch=setTimeout(()=>{if(generation===voiceGeneration&&!finished){finished=true;liveUtterances.delete(u);try{ss.cancel()}catch(e){}report("読み上げ開始を確認できません。");if(onFailure)onFailure();else if(done)done()}},1800)
-   ss.resume();ss.speak(u);if(ss.paused)ss.resume();
+   if(ss.paused)ss.resume();ss.speak(u);
   }catch(e){finish("音声エラー："+(e.name||"不明"),true)}
  }
  report("読み上げ準備中…");attempt(true)
 }
-try{window.speechSynthesis?.getVoices()}catch(e){}
+try{window.speechSynthesis?.getVoices();window.speechSynthesis?.addEventListener?.("voiceschanged",()=>{if(!$("nativepanel").hidden&&!nativeTesting)populateNativeVoices()})}catch(e){}
 // The audio context is unlocked synchronously when a person taps a game control.
 // A reusable Media element is the first path for a direct tap; automatic questions
 // can instead use decoded MP3s on the already unlocked context.
@@ -1548,7 +1592,7 @@ function audio(){
   return resumeAudioPending
  }catch(e){return Promise.resolve(false)}
 }
-function soundMode(){return P.voiceMode==="native"?"native":"files"}
+function soundMode(){return P.voiceMode==="native"&&confirmedVoice!==null?"native":"files"}
 function audioSettings(){
  const mode=soundMode();
  $("audioquickmode").textContent=P.sound?(mode==="files"?"音声ON｜安定音声":"音声ON｜端末の自然な英語音声"):"音声OFF";
@@ -1556,7 +1600,7 @@ function audioSettings(){
  $("voicenative").setAttribute("aria-pressed",String(mode==="native"));
 }
 function testBeep(){stopVoice();P.sound=true;audio();audioSettings();wallet();save();mediaEffect($("soundstatus"))}
-function testSpeech(text,lang){stopVoice();P.sound=true;audio();audioSettings();wallet();save();if(lang==="en-US")nativeWordVoice("test",text,$("soundstatus"),true);else speak(text,lang,.94,null,$("soundstatus"))}
+function testSpeech(text,lang){stopVoice();P.sound=true;audioSettings();wallet();save();if(lang==="en-US")nativeWordVoice("test",text,$("soundstatus"),true);else speak(text,lang,.94,null,$("soundstatus"))}
 const englishPlayer=new Audio(),effectPlayer=new Audio(),decodedClips=new Map();
 englishPlayer.preload="auto";effectPlayer.preload="auto";
 try{englishPlayer.setAttribute("playsinline","");effectPlayer.setAttribute("playsinline","");if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
@@ -1580,6 +1624,7 @@ function decodeClip(key,clip){
 }
 function playClip(key,text,status,manual=false,allowNative=true){
  if(!P.sound){if(status)status.textContent="音声OFFです。ホームで音声をONにしてください。";return}
+ setAudioSession("playback");
  const clip=window.WS_AUDIO?.[key];
  if(!clip){
   if(allowNative)speak(text,"en-US",.94,null,status);
@@ -1631,8 +1676,11 @@ function playClip(key,text,status,manual=false,allowNative=true){
 function nativeWordVoice(key,text,status,manual=false){
  if(soundMode()==="files"){playClip(key,text,status,manual,true);return}
  // A natural device voice is opt-in; failure falls back to a saved file.
- const fail=()=>playClip(key,text,status,manual,false);
- speak(text,"en-US",.91,null,status,fail)
+ const fail=()=>{clearNativeConfirmation();wallet();save();playClip(key,text,status,manual,false)};
+ setAudioSession("auto");
+ // If a chosen installed voice disappears, retain audible playback rather than choosing an unverified voice.
+ if(confirmedVoice&& !englishVoices().some(v=>voiceId(v)===confirmedVoice)){fail();return}
+ speak(text,"en-US",.91,null,status,fail,englishVoices().find(v=>voiceId(v)===confirmedVoice)||null,true)
 }
 function wordVoice(w,status,manual=false){nativeWordVoice(String(w[0]),w[1],status,manual)}
 function activateAudio(){
@@ -1658,13 +1706,18 @@ function effectTone(ok=true){
  }return true}catch(e){return false}
 }
 function mediaEffect(status){
- if(!P.sound)return;
+ if(!P.sound)return;setAudioSession("playback");
  const report=m=>{if(status)status.textContent=m};
  const fallback=()=>audio().then(ok=>{if(ok&&effectTone())report("効果音を再生しました。聞こえましたか？");else report("効果音が再生できません。iPhoneの音量と消音モードを確認してください。")});
  try{effectPlayer.currentTime=0;effectPlayer.muted=false;effectPlayer.volume=1;const r=effectPlayer.play();if(r)r.then(()=>report("効果音を再生しました。聞こえましたか？")).catch(fallback);else report("効果音の再生を開始しました。")}catch(e){fallback()}
 }
 
-document.addEventListener("pointerdown",audio,{passive:true,capture:true});document.addEventListener("touchend",audio,{passive:true,capture:true});document.addEventListener("click",audio,{passive:true,capture:true});
+function unlockOnTap(e){
+ const id=e?.target?.id;
+ if(nativeTesting||["voicenative","nativevoice","nativeplay","nativeconfirm","nativeno"].includes(id)||(soundMode()==="native"&&["pronounce","testen"].includes(id)))return;
+ audio()
+}
+document.addEventListener("pointerdown",unlockOnTap,{passive:true,capture:true});document.addEventListener("touchend",unlockOnTap,{passive:true,capture:true});document.addEventListener("click",unlockOnTap,{passive:true,capture:true});
 function chirp(i){if(!P.sound)return;if(i>=13){mediaEffect();return}audio();if(!ac||ac.state!=="running"){mediaEffect();return}const f=i===0?1800+Math.random()*850:([0,480,980,700,550,1450,600,420,1100,1250,800,1500,650][i]);for(let k=0;k<2+Math.floor(Math.random()*2);k++){const t=ac.currentTime+k*.09,o=ac.createOscillator(),v=ac.createGain();o.type=i===9?"triangle":"sine";o.frequency.setValueAtTime(f*(1+k*.1),t);o.frequency.exponentialRampToValueAtTime(f*1.4,t+.04);o.frequency.exponentialRampToValueAtTime(f*.72,t+.08);v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.16,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+.085);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.09)}}
 function page(p){["home","game","result","shop","collection"].forEach(id=>show(id,id===p));window.scrollTo(0,0)}
 function cv(){const c=el("canvas");c.width=c.height=200;return c}
@@ -1954,7 +2007,7 @@ function result(){stop();busy=false;page("result");const b=$("resultbanner"),l=$
 }b.append(el("h2",s.summary?"＋"+s.lastGain+" ママ GET！":"もう一度覚えよう！"),el("p","残り "+(s.target-s.cleared.length)+"語"),el("h2","次の "+s.queue.length+"問を覚えよう"));s.queue.forEach(i=>{const w=banks[selected][i],r=el("div",undefined,"studyrow");r.append(el("strong",w[1]),el("span",w[2]));l.append(r)});show("continue",true);save()}
 function shop(){stop();page("shop");$("shopbuddy").replaceChildren(creature(P.pet));$("shopcards").textContent="カード "+P.cards+"枚 / キラ "+P.shiny+"枚";$("shopmsg").textContent="レベル1〜10・好きな装備と交換";$("items").replaceChildren();accessories.map((a,i)=>({a,i})).sort((x,y)=>x.a[3]-y.a[3]).forEach(({a,i})=>{const lv=a[3],owned=P.owned.includes(i),b=el("button",undefined,lv>=8?"high":"");const preview=el("div",undefined,"itemicon");preview.append(creature(P.pet,false,true,petLevel(P.pet),i));if(P.outfits[P.pet]===i)b.classList.add("equipped");b.append(el("div","LEVEL "+lv,"level"),preview,el("div",a[0]),el("small",P.outfits[P.pet]===i?"装備中":owned?"装備する":"カード "+lv+"枚"));b.onclick=()=>{if(!owned){if(P.cards+P.shiny<lv){$("shopmsg").textContent="あと "+(lv-P.cards-P.shiny)+"枚で交換！";return}const n=Math.min(lv,P.cards);P.cards-=n;P.shiny-=lv-n;P.owned.push(i)}P.outfits[P.pet]=i;save();shop();$("shopmsg").textContent=a[0]+" 装備完了！";if(a[2]==="muscle")speak("ムキムキマッスル！")};$("items").append(b)})}
 function collection(){stop();page("collection");const g=$("collectiongrid");g.replaceChildren();unlocked().forEach(i=>{const h=P.hatches.find(x=>x.pet===i),d=el("div",undefined,"colcard");d.append(creature(i,!!h&&h.rare!=="normal",false),el("p",pets[i][0]),el("small",pets[i][1]+"＝"+pets[i][2]),el("small",growthLabel(i),"growth-tag"));g.append(d)})}
-$("reveal").onclick=reveal;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("pass").onclick=()=>answer(false);$("pause").onclick=()=>{if(!busy)home()};$("pronounce").onclick=()=>{if(s&&!busy){stopVoice();audio();wordVoice(current(),$("pronstatus"),true)}};$("readhint").onclick=readHint;$("continue").onclick=()=>{s.summary=false;s.phase="question";question()};$("resultback").onclick=home;$("shopbtn").onclick=shop;$("collectionbtn").onclick=collection;$("shopback").onclick=home;$("colback").onclick=home;$("unequip").onclick=()=>{delete P.outfits[P.pet];save();shop()};$("soundbtn").onclick=()=>{P.sound=!P.sound;stopVoice();if(P.sound)audio();wallet();save();$("soundstatus").textContent=P.sound?"音声ON。テストボタンで確認できます。":"音声OFF"};$("audioactivate").onclick=activateAudio;$("voicefiles").onclick=()=>{P.voiceMode="files";P.sound=true;wallet();save();testSpeech("Hello. Word Survivor. Manufacture.","en-US")};$("voicenative").onclick=()=>{P.voiceMode="native";P.sound=true;wallet();save();testSpeech("Hello. Word Survivor. Manufacture.","en-US")};$("testbeep").onclick=testBeep;$("testen").onclick=()=>testSpeech("Hello. Word Survivor. Manufacture.","en-US");$("testja").onclick=()=>testSpeech("音声テストです。聞こえますか？","ja-JP");$("startall").onclick=()=>start("all","all");$("resumeall").onclick=()=>resume("all");$("checkdate").onchange=()=>{P.checkDate=$("checkdate").value;save()};$("book").onclick=()=>{if(P.money>=300&&confirm("300ママを本1冊と交換しますか？")){P.money-=300;P.tickets++;save();wallet();alert("本1冊交換完了！ ママに見せよう！")}};
+$("reveal").onclick=reveal;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("pass").onclick=()=>answer(false);$("pause").onclick=()=>{if(!busy)home()};$("pronounce").onclick=()=>{if(s&&!busy){stopVoice();if(soundMode()==="files")audio();wordVoice(current(),$("pronstatus"),true)}};$("readhint").onclick=readHint;$("continue").onclick=()=>{s.summary=false;s.phase="question";question()};$("resultback").onclick=home;$("shopbtn").onclick=shop;$("collectionbtn").onclick=collection;$("shopback").onclick=home;$("colback").onclick=home;$("unequip").onclick=()=>{delete P.outfits[P.pet];save();shop()};$("soundbtn").onclick=()=>{P.sound=!P.sound;stopVoice();if(P.sound)audio();wallet();save();$("soundstatus").textContent=P.sound?"音声ON。テストボタンで確認できます。":"音声OFF"};$("audioactivate").onclick=activateAudio;$("voicefiles").onclick=()=>{P.voiceMode="files";P.sound=true;wallet();save();$("nativepanel").hidden=true;testSpeech("Hello. Word Survivor. Manufacture.","en-US")};$("voicenative").onclick=openNativePanel;$("nativevoice").onchange=()=>{stopVoice();nativeTesting=false;nativeTested=null;$("nativeanswer").hidden=true;$("nativestatus").textContent="選んだ声で発音テストを押してください。"};$("nativeplay").onclick=testNativeChoice;$("nativeconfirm").onclick=acceptNativeChoice;$("nativeno").onclick=rejectNativeChoice;$("testbeep").onclick=testBeep;$("testen").onclick=()=>testSpeech("Hello. Word Survivor. Manufacture.","en-US");$("testja").onclick=()=>testSpeech("音声テストです。聞こえますか？","ja-JP");$("startall").onclick=()=>start("all","all");$("resumeall").onclick=()=>resume("all");$("checkdate").onchange=()=>{P.checkDate=$("checkdate").value;save()};$("book").onclick=()=>{if(P.money>=300&&confirm("300ママを本1冊と交換しますか？")){P.money-=300;P.tickets++;save();wallet();alert("本1冊交換完了！ ママに見せよう！")}};
 $("hintbtn").onclick=()=>{P.hints=!P.hints;wallet();save()};$("startidioms").onclick=()=>start("allIdioms","all");$("resumeidioms").onclick=()=>resume("allIdioms");$("copycode").onclick=async()=>{try{await navigator.clipboard.writeText(originalSource);$("copycode").textContent="コピーしました！"}catch(e){show("sourcebox",true);$("sourcebox").value=originalSource;$("sourcebox").focus();$("sourcebox").select();}};
 function panel(mode){
  const box=$("info");
@@ -2057,4 +2110,4 @@ load();home();backupButtons();if(storageBlocked)transferStatus("保存保護中�
 </script>
 </body>
 </html>
-<!-- V11.6 END | reliable audio 2026-12-25 -->
+<!-- V11.7 END | confirmed native voice 2026-12-25 -->
