@@ -11,6 +11,20 @@
 #info{line-height:1.7;color:#c5ffe6;font-size:14px}#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#stages .panel{margin:0;padding:9px 4px}#stages h2{font-size:16px;margin:3px}#stages p{font-size:13px;color:#c3dbe9}#stages button{font-size:14px;margin:3px 0;width:94%;padding:8px}#stages small{display:block}#stages .panel:last-child{grid-column:1/-1}
 #hintbtn{display:block;margin:4px auto 8px}#hintbtn[aria-pressed=true]{background:#9bf5c6;color:#13373a}#dailybar{width:100%;accent-color:#94fec2}
 .growth-tag{display:block;font-size:11px;font-weight:800;color:#d3ffab;margin-top:3px;line-height:1.3}.growth-target{font-size:11px;color:#ffe492!important;line-height:1.5;margin:4px 2px}.evo-preview{display:flex;justify-content:center;align-items:center;gap:4px}.evo-preview .pet{width:117px;height:117px}.evo-preview strong{color:#ffdf8a}.petbutton{overflow:hidden}.itemicon .pet{width:85px;height:85px}.equipped{outline:2px solid #b8ff99}#storagewarn:not(:empty){color:#ffb6a5;font-weight:bold}.result-trophy{color:#ffe18c;font-size:17px;font-weight:bold}
+
+.mystery-egg{width:86px;height:86px;max-width:100%;margin:auto;display:block}
+.stage-character.mystery{background:#244454;border:1px dashed #7795a3}
+.birth-scene{width:min(200px,100%);aspect-ratio:1;position:relative;margin:8px auto 0}
+.birth-scene .pet{position:absolute;inset:0;width:100%;height:100%;animation:secret-pet-reveal 1.9s both}
+.birth-shell{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.birth-shell-top{animation:secret-shell-top 1.9s both}
+.birth-shell-bottom{animation:secret-shell-bottom 1.9s both}
+.birth-name{animation:secret-name-reveal 1.9s both}
+@keyframes secret-pet-reveal{0%,43%{opacity:0;transform:scale(.65)}55%{opacity:1;transform:scale(.82);filter:brightness(1.6)}78%{transform:scale(1.1)}100%{opacity:1;transform:scale(1)}}
+@keyframes secret-name-reveal{0%,70%{opacity:0}100%{opacity:1}}
+@keyframes secret-shell-top{0%,15%{transform:rotate(0);opacity:1}23%{transform:rotate(-5deg)}31%{transform:rotate(5deg)}41%{transform:translate(-2px,-4px) rotate(-4deg);opacity:1}63%{transform:translate(-40px,-58px) rotate(-30deg);opacity:.95}100%{transform:translate(-65px,-85px) rotate(-52deg);opacity:0}}
+@keyframes secret-shell-bottom{0%,15%{transform:rotate(0);opacity:1}23%{transform:rotate(-5deg)}31%{transform:rotate(5deg)}41%{transform:translate(2px,4px) rotate(4deg);opacity:1}63%{transform:translate(41px,45px) rotate(28deg);opacity:.95}100%{transform:translate(56px,83px) rotate(47deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.birth-scene .pet,.birth-name{animation:none}.birth-shell{display:none}}
 </style>
 </head>
 <body>
@@ -1405,7 +1419,7 @@ const accessories=[
 ["黄金の王冠","👑","head",8],["星の王冠","🌟","head",6],["目玉飛び出しメガネ","👀","face",2],["タラコくちびる","👄","face",1],["ぐるぐるメガネ","🥸","face",2],["アフロヘア","🟠","head",3],["温泉たまご帽","🥚","head",1],["バネ帽子","🌀","head",3],["鼻ちょうちん","🫧","face",2],["筋肉パワー","💪","muscle",5],["チャンピオンベルト","🏆","bodypart",6],["雷のマント","⚡","bodypart",7],["ロケットブーツ","🚀","bodypart",8],["炎の王冠","🔥","head",9],["氷のティアラ","❄️","head",9],["虹のオーラ","🌈","bodypart",10],["金のコイン","🪙","bodypart",4],["探検ぼうし","🧢","head",1],["怪盗マスク","🦹","face",4],["銀河ヘッドホン","🎧","head",10]
 ];
 const eggColors={rainbow:["虹色","#ff95c5","#8ee0ff","#ffe18b"],fire:["炎","#fff0a2","#ff9a3f","#bd3946"],ice:["氷","#e5ffff","#73cdff","#4775c1"],star:["星空","#ead6ff","#936cdb","#3b2b72"],forest:["森","#d7ffbc","#79d6a0","#2a7857"],gold:["黄金","#fff9bb","#e8ba43","#aa6b28"],galaxy:["銀河伝説","#ffe8ad","#b696ff","#5cb7df"]};
-const eggNames=["無傷の卵","最初のひび！","目が見えた！","口が見えた！","手が出た！","足が出た！","しっぽが出た！","頭が見えた！","殻が大きく割れた！","もうすぐ誕生！","誕生！"];
+const eggNames=["無傷の卵","最初のひび！","小さなひびが増えた！","卵が揺れた！","卵が光り始めた！","半分まで来た！","ひびが大きくなった！","卵が大きく揺れる！","あと少し！","もうすぐ誕生！","クリア！ 卵が割れるよ！"];
 const $=id=>document.getElementById(id),show=(id,v)=>$(id).hidden=!v;
 function el(tag,t,c){const e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(c)e.className=c;return e}
 const unique=a=>[...new Set(a)];
@@ -1456,13 +1470,17 @@ const rounds=n=>P.evolution?.stages?.[n]?.rounds||0;
 const stageBuddy=n=>P.evolution?.stages?.[n]?.pet;
 function stageInfo(n){
  const r=rounds(n),i=fixedPet(n);
- return (r?r+"周クリア｜":"")+(unlocked().includes(i)?"次は "+pets[i][0]+" が進化！":pets[i][0]+" が初クリアで仲間に！");
+ return (r?r+"周クリア｜":"")+(unlocked().includes(i)?"次は "+pets[i][0]+" が進化！":"クリアすると卵から新しい相棒が誕生！");
 }
 function stageCharacter(n){
- const i=fixedPet(n),b=el("button",undefined,"petbutton stage-character"+(P.pet===i?" chosen":""));
- b.append(creature(i,n==="all"||n==="allIdioms",false),el("div",pets[i][0]),el("small",unlocked().includes(i)?growthLabel(i):"クリアで仲間に"));
+ const i=fixedPet(n),owned=unlocked().includes(i),b=el("button",undefined,"petbutton stage-character"+(owned&&P.pet===i?" chosen":"")+(!owned?" mystery":""));
+ if(!owned){
+  b.append(secretEgg((n==="all"||n==="allIdioms")?eggColors.galaxy:eggColors.ice,0,"mystery-egg"),el("div","？？？"),el("small","未獲得・クリアで誕生"));
+  b.onclick=()=>alert("クリアするまでのお楽しみ！ 卵からどんな相棒が生まれるかな？");return b;
+ }
+ b.append(creature(i,n==="all"||n==="allIdioms",false),el("div",pets[i][0]),el("small",growthLabel(i)));
  if(n==="all"||n==="allIdioms")b.append(el("small",n==="all"?"ドラコ × カレント":"ピヨ × ゲコ","growth-tag"));
- b.onclick=()=>{if(unlocked().includes(i)){P.pet=i;save();home()}else alert(pets[i][0]+" はステージクリアで仲間になります！")};
+ b.onclick=()=>{P.pet=i;save();home()};
  return b;
 }
 
@@ -1722,24 +1740,40 @@ function creature(i,rare=false,equip=true,level=petLevel(i),item=undefined){cons
 
 function progress(){return isSummary()?s.pos/s.target:s.cleared.length/s.target}
 function eggStep(){return Math.min(10,Math.floor(progress()*10+.000001))}
-function drawEgg(){const step=eggStep(),box=$("eggbox"),c=cv(),g=c.getContext("2d"),theme=eggColors[s.egg]||eggColors.rainbow,p=pets[s.hatch];box.replaceChildren();
-if(s.evolvePet!==null&&s.evolvePet!==undefined&&pets[s.evolvePet]){
- const i=s.evolvePet,lv=petLevel(i)+(step===10?1:0),ctx=c.getContext("2d");ctx.save();ctx.translate(12,12);ctx.scale(.88,.88);petArt(ctx,i,lv,false);ctx.restore();
- ctx.beginPath();ctx.strokeStyle="#35536c";ctx.lineWidth=5;ctx.arc(100,100,95,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.strokeStyle="#f9e58b";ctx.lineWidth=5;ctx.arc(100,100,95,-Math.PI/2,Math.PI*2*progress()-Math.PI/2);ctx.stroke();
- box.append(c,el("small",pets[i][0]+" 進化チャージ"),el("small",Math.round(progress()*100)+"% → Lv."+(petLevel(i)+1)));return;
-}const O=(x,y,rx,ry,a=p[3],b=p[4],r=0)=>oval(g,x,y,rx,ry,a,b,r);
-if(step===10)petArt(g,s.hatch);else{
-if(step>=6)O(164,135,15,31,p[3],p[4],.8);
-if(step>=4)O(42,115,15,26,p[3],p[4],.5);
-if(step>=5){O(76,176,21,13);O(124,176,21,13)}
-const grad=g.createLinearGradient(45,20,157,179);theme.slice(1).forEach((v,i)=>grad.addColorStop(i/2,v));g.fillStyle=grad;g.beginPath();g.ellipse(100,101,61,82,0,0,Math.PI*2);g.fill();O(78,51,14,23,"#ffffffbb","#ffffff00",-.5);
-if(step>=1)line(g,[[95,19],[106,47],[89,64],[109,80],[94,102],[116,123],[102,145],[126,164]],"#694457",2+step*.45);
-if(step>=2){O(100,77,30,18,"#49394c","#202433");eye(g,88,76,7);eye(g,112,76,7)}
-if(step>=3){O(100,111,22,13);O(100,109,9,5,"#ffa56a","#b96e45")}
-if(step>=7&&step<=8){g.save();g.beginPath();g.rect(38,5,124,step===7?90:129);g.clip();petArt(g,s.hatch);g.restore();line(g,[[43,step===7?94:134],[70,step===7?82:121],[100,step===7?103:144],[130,step===7?83:121],[157,step===7?95:134]],theme[3],4)}
-if(step===9){g.clearRect(0,0,200,200);petArt(g,s.hatch);poly(g,[[38,156],[60,140],[77,157],[98,143],[117,159],[137,142],[160,155],[142,187],[61,187]],theme[2])}
+// The shell uses only the egg theme, never the hidden character's colours or shape.
+function paintSecretEgg(g,theme,step){
+ const grad=g.createLinearGradient(45,20,157,179);theme.slice(1).forEach((v,i)=>grad.addColorStop(i/2,v));
+ g.fillStyle=grad;g.beginPath();g.ellipse(100,101,61,82,0,0,Math.PI*2);g.fill();
+ oval(g,78,51,14,23,"#ffffffbb","#ffffff00",-.5);
+ if(step>=1)line(g,[[95,20],[106,47],[89,64],[109,80],[94,102],[116,123],[102,145],[126,164]].slice(0,Math.min(8,step+2)),"#694457",2+step*.36);
+ if(step>=4)line(g,[[40,99],[62,89],[77,104],[94,102]],"#694457",2+step*.25);
+ if(step>=7)line(g,[[94,102],[130,93],[143,113],[160,100]],"#694457",2+step*.25);
 }
-box.append(c,el("small",theme[0]+"の卵"),el("small",eggNames[step]));}
+function secretEgg(theme,step=0,cls=""){
+ const c=cv();if(cls)c.className=cls;paintSecretEgg(c.getContext("2d"),theme,step);return c;
+}
+function hatchScene(i,all,theme){
+ const scene=el("div",undefined,"birth-scene"),pet=creature(i,all||+selected>=17,false);if(all)pet.classList.add("legend");
+ scene.append(pet);
+ const seam=[[0,106],[39,106],[60,93],[79,109],[100,92],[119,108],[140,94],[161,106],[200,106]];
+ for(const top of [true,false]){
+  const c=cv(),g=c.getContext("2d"),pts=top?[[0,0],[200,0],...seam.slice().reverse()]:[...seam,[200,200],[0,200]];
+  g.save();g.beginPath();g.moveTo(...pts[0]);pts.slice(1).forEach(p=>g.lineTo(...p));g.closePath();g.clip();paintSecretEgg(g,theme,10);g.restore();
+  c.className="birth-shell "+(top?"birth-shell-top":"birth-shell-bottom");scene.append(c);
+ }
+ return scene;
+}
+function drawEgg(){const step=eggStep(),box=$("eggbox"),c=cv(),g=c.getContext("2d"),theme=eggColors[s.egg]||eggColors.rainbow;box.replaceChildren();
+ if(s.evolvePet!==null&&s.evolvePet!==undefined&&unlocked().includes(s.evolvePet)){
+  const i=s.evolvePet,lv=petLevel(i)+(step===10?1:0),ctx=c.getContext("2d");ctx.save();ctx.translate(12,12);ctx.scale(.88,.88);petArt(ctx,i,lv,false);ctx.restore();
+  ctx.beginPath();ctx.strokeStyle="#35536c";ctx.lineWidth=5;ctx.arc(100,100,95,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.strokeStyle="#f9e58b";ctx.lineWidth=5;ctx.arc(100,100,95,-Math.PI/2,Math.PI*2*progress()-Math.PI/2);ctx.stroke();
+  box.append(c,el("small",pets[i][0]+" 進化チャージ"),el("small",Math.round(progress()*100)+"% → Lv."+(petLevel(i)+1)));return;
+ }
+ // Even at 100%, keep the character completely concealed until the result screen.
+ paintSecretEgg(g,theme,step);
+ box.append(c,el("small",theme[0]+"の卵"),el("small",eggNames[step]));
+}
+
 function wallet(){day();$("hintbtn").setAttribute("aria-pressed",String(P.hints));$("hintnote").textContent=P.hints?"新しい熟語の挑戦では、3秒後にヒントが出ます。":"新しい熟語の挑戦では、ヒントなしで8秒間考えます。";$("money").textContent=P.money;$("cards").textContent=P.cards+" / "+P.shiny;$("daily").textContent=P.daily+"/300";$("booknote").textContent=P.money>=300?"本1冊交換できます！":"本まであと "+(300-P.money)+" ママ";show("book",P.money>=300);$("checkdate").value=P.checkDate;$("soundbtn").textContent=P.sound?"音声 ON":"音声 OFF";$("hintbtn").textContent=P.hints?"ヒント ON":"ヒント OFF"}
 function home(){
  stop();ensureEvolution();panel("");busy=false;if(!unlocked().includes(P.pet))P.pet=0;page("home");wallet();
@@ -1803,16 +1837,16 @@ function finish(){
 }
 function result(){stop();busy=false;page("result");const b=$("resultbanner"),l=$("studylist");b.replaceChildren();l.replaceChildren();if(s.phase==="done"){
  const all=isSummary(),r=s.reward,p=i=>pets[i],i=r?.pet??s.hatch,name=p(i)[0];
- if(r?.evolved){
+ if(r?.evolved&&r.newPet!==i){
   const row=el("div",undefined,"evo-preview"),before=creature(i,all,false,r.before),after=creature(i,all,true,r.after);after.classList.add("hatch");
   row.append(before,el("strong","→"),after);
   b.append(el("h2",r.after>=4?"覚醒進化！":"相棒が進化した！"),row,el("h2",name+" Lv."+r.before+" → Lv."+r.after),el("p",r.rounds+"周目クリア！","result-trophy"));
-  if(r.newPet!==null&&r.newPet!==i)b.append(creature(r.newPet,all,false),el("p",p(r.newPet)[0]+" も仲間に！"));
+  if(r.newPet!==null&&r.newPet!==i)b.append(hatchScene(r.newPet,all,eggColors[s.egg]||eggColors.rainbow),el("p",p(r.newPet)[0]+" も仲間に！","birth-name"));
  }else{
-  const c=creature(i,all||+selected>=17,false);c.classList.add("hatch");if(all)c.classList.add("legend");
-  b.append(el("h2",all?"銀河の伝説級！":"卵が生まれたよ！"),c,el("h2",name+" 誕生！"));
+  const c=hatchScene(i,all,eggColors[s.egg]||eggColors.rainbow);
+  b.append(el("h2",all?"銀河の伝説級！":"卵が割れるよ！"),c,el("h2",name+" 誕生！","birth-name"));
  }
- b.append(el("p",p(i)[1]+"＝"+p(i)[2]),el("p",all?"総合確認 "+s.target+"問完了！":"苦手ゼロ！ "+s.target+"問完全クリア！"),el("h2","＋"+s.lastGain+" ママ GET！"),el("p","今回の合計 "+s.earned+" ママ"),el("p",all?"次回総合確認 "+P.checkDate:"次回の苦手復習 "+(P.weak[selected]||[]).length+"問"));
+ b.append(el("p",p(i)[1]+"＝"+p(i)[2],!r?.evolved||r.newPet===i?"birth-name":undefined),el("p",all?"総合確認 "+s.target+"問完了！":"苦手ゼロ！ "+s.target+"問完全クリア！"),el("h2","＋"+s.lastGain+" ママ GET！"),el("p","今回の合計 "+s.earned+" ママ"),el("p",all?"次回総合確認 "+P.checkDate:"次回の苦手復習 "+(P.weak[selected]||[]).length+"問"));
  show("continue",false);speak(r?.evolved?"みつ、やったー！ 相棒が進化したよ！":"みつ、やったー！ 新しい仲間が生まれたよ！");return
 }b.append(el("h2",s.summary?"＋"+s.lastGain+" ママ GET！":"もう一度覚えよう！"),el("p","残り "+(s.target-s.cleared.length)+"語"),el("h2","次の "+s.queue.length+"問を覚えよう"));s.queue.forEach(i=>{const w=banks[selected][i],r=el("div",undefined,"studyrow");r.append(el("strong",w[1]),el("span",w[2]));l.append(r)});show("continue",true);save()}
 function shop(){stop();page("shop");$("shopbuddy").replaceChildren(creature(P.pet));$("shopcards").textContent="カード "+P.cards+"枚 / キラ "+P.shiny+"枚";$("shopmsg").textContent="レベル1〜10・好きな装備と交換";$("items").replaceChildren();accessories.map((a,i)=>({a,i})).sort((x,y)=>x.a[3]-y.a[3]).forEach(({a,i})=>{const lv=a[3],owned=P.owned.includes(i),b=el("button",undefined,lv>=8?"high":"");const preview=el("div",undefined,"itemicon");preview.append(creature(P.pet,false,true,petLevel(P.pet),i));if(P.outfits[P.pet]===i)b.classList.add("equipped");b.append(el("div","LEVEL "+lv,"level"),preview,el("div",a[0]),el("small",P.outfits[P.pet]===i?"装備中":owned?"装備する":"カード "+lv+"枚"));b.onclick=()=>{if(!owned){if(P.cards+P.shiny<lv){$("shopmsg").textContent="あと "+(lv-P.cards-P.shiny)+"枚で交換！";return}const n=Math.min(lv,P.cards);P.cards-=n;P.shiny-=lv-n;P.owned.push(i)}P.outfits[P.pet]=i;save();shop();$("shopmsg").textContent=a[0]+" 装備完了！";if(a[2]==="muscle")speak("ムキムキマッスル！")};$("items").append(b)})}
@@ -1920,4 +1954,4 @@ load();home();backupButtons();if(storageBlocked)transferStatus("保存保護中�
 </script>
 </body>
 </html>
-<!-- V11.5 END -->
+<!-- V11.5 END | mystery eggs 2026-12-25 -->
