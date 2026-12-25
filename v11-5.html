@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WORD SURVIVOR V11.5</title>
+<title>WORD SURVIVOR V11.6</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#29495b,#091725 75%);color:#fff;font:16px system-ui,sans-serif;text-align:center;padding:12px;min-height:100vh}main{max-width:540px;margin:auto}h1{font-size:25px;color:#baffc9}h2{font-size:20px}p{margin:8px 0}small{color:#c4dce5}button{font:inherit;font-weight:bold;background:#28485c;color:white;border:0;border-radius:13px;padding:12px;min-height:44px;margin:4px;touch-action:manipulation;cursor:pointer}button:disabled{opacity:.4}.primary{background:linear-gradient(125deg,#c8ff98,#65e5b6);color:#17362a}.good{background:#18945d}.bad{background:#a44655}.wide{width:96%}.panel{background:#163345;border:1px solid #3b5d6d;border-radius:16px;padding:12px;margin:10px 0}[hidden]{display:none!important}.wallet,.stats,.actions{display:flex;gap:7px;justify-content:space-between}.wallet strong{display:block;font-size:24px;color:#ffda7e}.actions button{flex:1}.stats{font-weight:bold;font-size:14px}.bar{background:#2a4356;height:8px;border-radius:10px;overflow:hidden;margin:8px 0}#fill{height:100%;background:#a4ffba;transition:width .2s}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.petbutton{font-size:12px;padding:5px;border:2px solid transparent;margin:0}.chosen{border-color:#adff99}.pet{position:relative;width:138px;height:138px;margin:auto}.pet canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px #0005)}.petbutton .pet,.colcard .pet{width:86px;height:86px;max-width:100%}.rare canvas{filter:drop-shadow(0 0 9px #ffe17e)}.legend canvas{filter:drop-shadow(0 0 15px #c19aff)}.decor{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:32px;pointer-events:none}.decor.face{top:32%}.decor.bodypart{top:65%}.decor.muscle{top:60%;width:120%;display:flex;justify-content:space-between;animation:flex .4s alternate infinite}@keyframes flex{to{transform:translateX(-50%) scale(1.15)}}#arena{height:184px;background:radial-gradient(ellipse at bottom,#51927e55,transparent 65%),#102a3b;border:1px solid #31596a;border-radius:16px;display:flex;align-items:center;justify-content:space-evenly;position:relative;overflow:hidden}#buddy,#eggbox{flex:1;min-width:0}#eggbox canvas{width:140px;height:140px;max-width:100%;display:block;margin:auto}#eggbox small{display:block;font-size:11px}#bubble{position:absolute;top:5px;left:5px;background:#edfff0;color:#1e5140;padding:5px 8px;border-radius:10px;font-size:13px;font-weight:bold}.peck{animation:peck .4s}.shake{animation:shake .5s}.burst{animation:burst .8s}@keyframes peck{40%{transform:translateX(24px) rotate(15deg)}}@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}@keyframes burst{40%{transform:scale(1.14) rotate(-12deg);filter:brightness(1.5)}}#clock{height:19px;font-size:12px;text-align:right;color:#c6d8df}.question{background:#102638;border:1px solid #365d70;border-radius:14px;padding:8px;margin-top:6px}#word{font-size:34px;font-weight:900;overflow-wrap:anywhere}#wordno{font-size:12px;color:#b3d9e1}#pronounce{font-size:13px;padding:4px;min-height:32px;background:transparent}#answer{min-height:26px;font-size:20px;color:#fff1b0;font-weight:bold;margin:7px 0}#options button{width:97%;display:block;text-align:left;margin:5px auto;padding:9px 12px}#hint{background:#4b4432;border-radius:10px;color:#fff0b2;padding:8px;margin:5px 0;font-size:14px}#feedback{min-height:20px;color:#c6ffbe;font-size:14px;font-weight:bold}#pause{background:transparent;border:1px solid #526d80;font-size:13px}.studyrow{display:flex;justify-content:space-between;gap:10px;background:#254357;margin:5px 0;border-radius:10px;padding:10px;text-align:left}.studyrow span{color:#ffecad}#items{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}#items button{font-size:13px;border:1px solid #4b6b79}.level{color:#ffdf8a;font-size:12px}.high{background:linear-gradient(135deg,#65512e,#254052)}.itemicon{font-size:29px}.colcard{background:#233d50;padding:5px;font-size:11px;border-radius:12px}#resultbanner{background:radial-gradient(ellipse,#62643b,#163445);padding:15px;border-radius:16px}#resultbanner h2{color:#ffe389}.hatch{animation:birth 1.5s ease-out}@keyframes birth{0%{transform:scale(.1);filter:brightness(3)}65%{transform:scale(1.2)}}@media(max-height:700px){#arena{height:155px}.pet{height:116px;width:116px}#eggbox canvas{width:115px;height:115px}}
 
@@ -25,18 +25,19 @@
 @keyframes secret-shell-top{0%,15%{transform:rotate(0);opacity:1}23%{transform:rotate(-5deg)}31%{transform:rotate(5deg)}41%{transform:translate(-2px,-4px) rotate(-4deg);opacity:1}63%{transform:translate(-40px,-58px) rotate(-30deg);opacity:.95}100%{transform:translate(-65px,-85px) rotate(-52deg);opacity:0}}
 @keyframes secret-shell-bottom{0%,15%{transform:rotate(0);opacity:1}23%{transform:rotate(-5deg)}31%{transform:rotate(5deg)}41%{transform:translate(2px,4px) rotate(4deg);opacity:1}63%{transform:translate(41px,45px) rotate(28deg);opacity:.95}100%{transform:translate(56px,83px) rotate(47deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.birth-scene .pet,.birth-name{animation:none}.birth-shell{display:none}}
+#audioquick{padding:6px 10px}#audioquickstatus{font-size:12px;min-height:0;margin:3px 0}#voicefiles[aria-pressed=true],#voicenative[aria-pressed=true]{background:#9ef4c8;color:#17362a}#directaudio{width:100%;max-width:340px;display:block;margin:6px auto}#audioquickmode{font-size:12px}
 </style>
 </head>
 <body>
 <main>
 <p id="boot">読み込み中… この表示が消えない場合はファイル全体を確認してください。</p><section id="home">
-<h1>WORD SURVIVOR V11.5</h1>
+<h1>WORD SURVIVOR V11.6</h1>
 <div class="panel"><div class="wallet"><button id="pointsbtn" aria-expanded="false">ママポイント<strong id="money"></strong></button><button id="cardsbtn">カード / キラ<strong id="cards"></strong></button><button id="dailybtn" aria-expanded="false">今日のクリア<strong id="daily"></strong></button></div>
 <div id="info" hidden></div><p id="booknote"></p><button id="book" class="primary wide" hidden>本1冊と交換する</button></div>
-<h2>相棒を選ぼう！</h2><div id="pets" class="grid"></div><small id="petcount"></small><p><small>同じステージの復習・全問クリアで相棒が進化！</small></p>
+<div class="panel" id="audioquick"><button id="audioactivate" class="primary wide">🔊 音声を有効にする・発音テスト</button><small id="audioquickmode"></small><p id="audioquickstatus" role="status" aria-live="polite"></p></div><h2>相棒を選ぼう！</h2><div id="pets" class="grid"></div><small id="petcount"></small><p><small>同じステージの復習・全問クリアで相棒が進化！</small></p>
 <div class="panel"><h2>熟語の出題設定</h2><button id="hintbtn">ヒント ON</button><small><span id="hintnote"></span></small></div><h2>ステージ選択｜全24ステージ</h2><p>英単語10 ・ 熟語3 ・ C6 ・ 過去問3 ・ 総合2</p><button id="jump">総合確認へ ↓</button><div id="stages"></div>
 <div id="summary" class="panel"><h2>23・24　銀河の総合確認</h2><p id="allcount"></p><label>次回の確認日 <input type="date" id="checkdate"></label><button id="startall" class="primary wide">23　英単語 ランダム100問</button><button id="resumeall" hidden>英単語の続きから</button><button id="startidioms" class="primary wide">24　熟語 ランダム100問</button><button id="resumeidioms" hidden>熟語の続きから</button></div>
-<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><div class="panel"><h2>音声テスト</h2><button id="testbeep">効果音テスト</button><button id="testen">英語の発音</button><button id="testja">日本語の読み上げ</button><p id="soundstatus" role="status" aria-live="polite">英語は端末の英語音声を優先し、利用できない場合は既存の録音音声を使用します。</p></div><p id="storagewarn"></p><div class="panel" id="transfer"><h2>学習データのバックアップ・引き継ぎ</h2>
+<button id="shopbtn">カードショップ</button><button id="collectionbtn">相棒図鑑</button><button id="soundbtn">音声 ON</button><div class="panel"><h2>音声テスト</h2><button id="testbeep">効果音テスト</button><button id="testen">英語の発音</button><button id="testja">日本語の読み上げ</button><p id="soundstatus" role="status" aria-live="polite">発音テストで音を確認してください。</p><div><button id="voicefiles" aria-pressed="true">安定音声（全2297問）</button><button id="voicenative" aria-pressed="false">端末の自然な英語音声</button></div><small>安定音声は再生用の英語ファイルを使用します。自然な音声は端末の英語音声を使用し、失敗時は安定音声を試します。</small><div><label for="directaudio">再生確認用プレーヤー</label><audio id="directaudio" controls preload="none" playsinline src="audio_v116/test.mp3"></audio></div></div><p id="storagewarn"></p><div class="panel" id="transfer"><h2>学習データのバックアップ・引き継ぎ</h2>
 <p id="transferstatus" role="status" aria-live="polite"></p>
 <button id="exportdata" class="primary wide">① 学習データをコピー</button>
 <button id="downloadbackup" class="wide">バックアップファイルを保存</button>
@@ -74,6 +75,15 @@
 <script src="audio/words-18.js"></script>
 <script src="audio/words-19.js"></script>
 <script src="audio/test.js"></script>
+<script src="audio_v116/c1.js"></script>
+<script src="audio_v116/c2.js"></script>
+<script src="audio_v116/c3.js"></script>
+<script src="audio_v116/c4.js"></script>
+<script src="audio_v116/c5.js"></script>
+<script src="audio_v116/c6.js"></script>
+<script src="audio_v116/past1.js"></script>
+<script src="audio_v116/past2.js"></script>
+<script src="audio_v116/past3.js"></script>
 <script>
 (()=>{
 const originalSource="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
@@ -1426,7 +1436,7 @@ const unique=a=>[...new Set(a)];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const LEGACY_KEY="word-survivor-v8-inline",KEY="word-survivor-v11-5-inline";
-let P={money:0,total:0,daily:0,date:"",tickets:0,sound:true,hints:true,pet:0,cards:0,shiny:0,owned:[],outfits:{},hatches:[],weak:{},due:{},completed:{},lastEgg:{},checkDate:"2026-12-24"};
+let P={money:0,total:0,daily:0,date:"",tickets:0,sound:true,hints:true,pet:0,cards:0,shiny:0,voiceMode:"files",owned:[],outfits:{},hatches:[],weak:{},due:{},completed:{},lastEgg:{},checkDate:"2026-12-24"};
 let storageBlocked=false,lastStored=null,transferMode="";
 let sessions={},selected="1",s=null,timer,delay,voicecap,token=0,busy=false,ac=null;
 const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
@@ -1513,44 +1523,124 @@ function speak(text,lang="ja-JP",rate=1,done,status,onFailure){
    u.onstart=()=>{if(generation===voiceGeneration){clearTimeout(speechWatch);report("読み上げ中…"+(u.voice?" "+u.voice.name:""))}};
    u.onend=()=>{liveUtterances.delete(u);finish("読み上げ完了")};
    u.onerror=e=>{liveUtterances.delete(u);if(generation!==voiceGeneration||finished)return;if(useVoice&&u.voice&&["voice-unavailable","language-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)){attempt(false);return}finish("音声エラー："+(e.error||"不明"),true)};
-   if(status){clearTimeout(speechWatch);speechWatch=setTimeout(()=>{if(generation===voiceGeneration&&!finished){finished=true;try{ss.cancel()}catch(e){}report("読み上げ開始を確認できません。");if(onFailure)onFailure();else if(done)done()}},3500)}
+   clearTimeout(speechWatch);speechWatch=setTimeout(()=>{if(generation===voiceGeneration&&!finished){finished=true;liveUtterances.delete(u);try{ss.cancel()}catch(e){}report("読み上げ開始を確認できません。");if(onFailure)onFailure();else if(done)done()}},1800)
    ss.resume();ss.speak(u);if(ss.paused)ss.resume();
   }catch(e){finish("音声エラー："+(e.name||"不明"),true)}
  }
  report("読み上げ準備中…");attempt(true)
 }
 try{window.speechSynthesis?.getVoices()}catch(e){}
-function audio(){try{if(!P.sound)return Promise.resolve(false);const A=window.AudioContext||window.webkitAudioContext;if(A&&(!ac||ac.state==="closed"))ac=new A();if(!ac)return Promise.resolve(false);if(ac.state!=="running")return ac.resume().then(()=>ac.state==="running").catch(()=>false);return Promise.resolve(true)}catch(e){return Promise.resolve(false)}}
-function testBeep(){stopVoice();if(!P.sound){$("soundstatus").textContent="音声をONにしてください";return}audio();mediaEffect($("soundstatus"))}
-function testSpeech(text,lang){stopVoice();audio();if(lang==="en-US")nativeWordVoice("test",text,$("soundstatus"));else speak(text,lang,.94,null,$("soundstatus"))}
-// The pronunciation packs contain original generated MP3s for all 1,300 entries.
-// A single reusable media element avoids depending on the browser's TTS voice availability.
-const englishPlayer=new Audio(),effectPlayer=new Audio();
-englishPlayer.preload="auto";effectPlayer.preload="auto";
-try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
-let mediaGeneration=0,mediaWatch;
-function stopMedia(){mediaGeneration++;clearTimeout(mediaWatch);try{englishPlayer.pause();englishPlayer.onended=englishPlayer.onerror=null}catch(e){}}
-function playClip(key,text,status,allowTTS=true){
- if(!P.sound){if(status)status.textContent="音声がOFFです";return}
- const clip=window.WS_AUDIO?.[key];
- if(!clip){if(allowTTS)speak(text,"en-US",.94,null,status);else if(status)status.textContent="英語音声を再生できません。発音ボタンを再度押してください。";return}
- stopMedia();const gen=mediaGeneration;let tried=false;
- const report=m=>{if(status&&gen===mediaGeneration)status.textContent=m};
- const fallback=()=>{if(gen!==mediaGeneration||tried)return;tried=true;clearTimeout(mediaWatch);englishPlayer.pause();report("録音音声を再生できません。端末音声を試します。");if(allowTTS)speak(text,"en-US",.94,null,status);else report("発音を再生できません。再度お試しください。")};
- englishPlayer.onended=()=>{if(gen===mediaGeneration){clearTimeout(mediaWatch);report("発音完了")}};
- englishPlayer.onerror=fallback;
+// The audio context is unlocked synchronously when a person taps a game control.
+// A reusable Media element is the first path for a direct tap; automatic questions
+// can instead use decoded MP3s on the already unlocked context.
+let resumeAudioPending=null,activeBuffer=null;
+function audio(){
  try{
-  englishPlayer.src="data:audio/mpeg;base64,"+clip;englishPlayer.volume=1;
-  report("発音を準備中…");mediaWatch=setTimeout(fallback,3000);
-  const promise=englishPlayer.play();
-  if(promise)promise.then(()=>{if(gen!==mediaGeneration||tried)return;clearTimeout(mediaWatch);report("発音再生中…")}).catch(fallback);
- }catch(e){fallback()}
+  if(!P.sound)return Promise.resolve(false);
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(A&&(!ac||ac.state==="closed")){ac=new A();resumeAudioPending=null;decodedClips.clear()}
+  if(!ac)return Promise.resolve(false);
+  if(ac.state==="running")return Promise.resolve(true);
+  if(!resumeAudioPending){
+   const pending=ac.resume();
+   resumeAudioPending=Promise.resolve(pending).then(()=>ac?.state==="running").catch(()=>false).finally(()=>{resumeAudioPending=null});
+  }
+  return resumeAudioPending
+ }catch(e){return Promise.resolve(false)}
 }
-function nativeWordVoice(key,text,status){
- const fail=()=>playClip(key,text,status,false);
- speak(text,"en-US",.94,null,status,fail);
+function soundMode(){return P.voiceMode==="native"?"native":"files"}
+function audioSettings(){
+ const mode=soundMode();
+ $("audioquickmode").textContent=P.sound?(mode==="files"?"音声ON｜安定音声":"音声ON｜端末の自然な英語音声"):"音声OFF";
+ $("voicefiles").setAttribute("aria-pressed",String(mode==="files"));
+ $("voicenative").setAttribute("aria-pressed",String(mode==="native"));
 }
-function wordVoice(w,status){nativeWordVoice(String(w[0]),w[1],status)}
+function testBeep(){stopVoice();P.sound=true;audio();audioSettings();wallet();save();mediaEffect($("soundstatus"))}
+function testSpeech(text,lang){stopVoice();P.sound=true;audio();audioSettings();wallet();save();if(lang==="en-US")nativeWordVoice("test",text,$("soundstatus"),true);else speak(text,lang,.94,null,$("soundstatus"))}
+const englishPlayer=new Audio(),effectPlayer=new Audio(),decodedClips=new Map();
+englishPlayer.preload="auto";effectPlayer.preload="auto";
+try{englishPlayer.setAttribute("playsinline","");effectPlayer.setAttribute("playsinline","");if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+let mediaGeneration=0,mediaWatch;
+function stopMedia(){
+ mediaGeneration++;clearTimeout(mediaWatch);
+ try{englishPlayer.pause();englishPlayer.onended=englishPlayer.onerror=englishPlayer.onplaying=null}catch(e){}
+ try{if(activeBuffer)activeBuffer.stop()}catch(e){}activeBuffer=null;
+}
+function decodeClip(key,clip){
+ if(decodedClips.has(key))return decodedClips.get(key);
+ const ctx=ac;
+ if(!ctx||ctx.state!=="running")return Promise.reject(Error("AudioContext not running"));
+ let promise;
+ try{const raw=atob(clip),bytes=Uint8Array.from(raw,x=>x.charCodeAt(0));promise=new Promise((resolve,reject)=>ctx.decodeAudioData(bytes.buffer,resolve,reject))}
+ catch(err){return Promise.reject(err)}
+ decodedClips.set(key,promise);
+ if(decodedClips.size>64)decodedClips.delete(decodedClips.keys().next().value);
+ promise.catch(()=>{if(decodedClips.get(key)===promise)decodedClips.delete(key)});
+ return promise
+}
+function playClip(key,text,status,manual=false,allowNative=true){
+ if(!P.sound){if(status)status.textContent="音声OFFです。ホームで音声をONにしてください。";return}
+ const clip=window.WS_AUDIO?.[key];
+ if(!clip){
+  if(allowNative)speak(text,"en-US",.94,null,status);
+  else if(status)status.textContent="音声ファイル未読込。画面を更新して再試行してください。";
+  return
+ }
+ stopMedia();const gen=mediaGeneration;let route=0,ended=false;
+ const current=()=>gen===mediaGeneration&&!ended;
+ const report=m=>{if(current()&&status)status.textContent=m};
+ const done=()=>{if(!current())return;clearTimeout(mediaWatch);report("発音完了");ended=true};
+ const fail=()=>{
+  if(!current())return;clearTimeout(mediaWatch);
+  try{englishPlayer.pause();englishPlayer.onerror=englishPlayer.onended=englishPlayer.onplaying=null}catch(e){}
+  if(allowNative){ended=true;speak(text,"en-US",.94,null,status,()=>{if(gen===mediaGeneration&&status)status.textContent="音が出ない場合は、音量を上げて発音ボタンをもう一度押してください。"})}
+  else{report("音声を再生できません。音量を確認して発音ボタンを押すか、ホームの安定音声をお試しください。");ended=true}
+ };
+ const viaBuffer=()=>{
+  if(!current())return;if(route===2){fail();return}route=2;clearTimeout(mediaWatch);
+  try{englishPlayer.pause();englishPlayer.onended=englishPlayer.onerror=englishPlayer.onplaying=null}catch(e){}
+  const startGen=gen;
+  const deadline=setTimeout(()=>{if(current()&&route===2)fail()},2000);mediaWatch=deadline;
+  audio().then(ok=>{
+   if(!current()||route!==2)return;if(!ok)throw Error("not unlocked");
+   return decodeClip(key,clip).then(buf=>{
+    if(!current()||route!==2||startGen!==mediaGeneration)return;
+    const source=ac.createBufferSource();source.buffer=buf;source.connect(ac.destination);activeBuffer=source;
+    source.onended=()=>{if(activeBuffer===source)activeBuffer=null;done()};
+    source.start(0);clearTimeout(mediaWatch);report("発音再生中…")
+   })
+  }).catch(()=>{if(current()&&route===2){if(manual||triedMedia)fail();else viaMedia()}})
+ };
+ let triedMedia=false;
+ const viaMedia=()=>{
+  if(!current())return;if(triedMedia){fail();return}triedMedia=true;route=1;clearTimeout(mediaWatch);
+  const fallback=()=>{if(current()&&route===1){if(triedBuffer)fail();else{triedBuffer=true;viaBuffer()}}};
+  englishPlayer.onended=()=>{if(route===1)done()};englishPlayer.onerror=fallback;
+  englishPlayer.onplaying=()=>{if(current()&&route===1){clearTimeout(mediaWatch);report("発音再生中…")}};
+  try{
+   englishPlayer.src="data:audio/mpeg;base64,"+clip;englishPlayer.volume=1;englishPlayer.muted=false;
+   report("発音準備中…");mediaWatch=setTimeout(fallback,1500);
+   const promise=englishPlayer.play();
+   if(promise)promise.then(()=>{if(current()&&route===1){clearTimeout(mediaWatch);report("発音再生中…")}}).catch(fallback);
+  }catch(e){fallback()}
+ };
+ let triedBuffer=false;
+ // Manual taps keep .play() in the original click event; autoplay uses unlocked WebAudio.
+ if(!manual&&ac?.state==="running"){triedBuffer=true;viaBuffer()}else viaMedia()
+}
+function nativeWordVoice(key,text,status,manual=false){
+ if(soundMode()==="files"){playClip(key,text,status,manual,true);return}
+ // A natural device voice is opt-in; failure falls back to a saved file.
+ const fail=()=>playClip(key,text,status,manual,false);
+ speak(text,"en-US",.91,null,status,fail)
+}
+function wordVoice(w,status,manual=false){nativeWordVoice(String(w[0]),w[1],status,manual)}
+function activateAudio(){
+ stopVoice();P.sound=true;audio();audioSettings();wallet();save();
+ // Always test the file first, even if natural voice mode is selected.
+ playClip("test","Hello. Word Survivor. Manufacture.",$("audioquickstatus"),true,true);
+}
+
 function beepSource(){
  const rate=16000,n=4000,buf=new ArrayBuffer(44+n*2),d=new DataView(buf);
  const s=(p,x)=>{for(let i=0;i<x.length;i++)d.setUint8(p+i,x.charCodeAt(i))};
@@ -1559,10 +1649,23 @@ function beepSource(){
  return "data:audio/wav;base64,"+btoa(String.fromCharCode(...new Uint8Array(buf)))
 }
 effectPlayer.src=beepSource();
-function mediaEffect(status){if(!P.sound)return;try{effectPlayer.currentTime=0;const r=effectPlayer.play();if(r)r.then(()=>{if(status)status.textContent="効果音を再生しました。聞こえましたか？"}).catch(()=>{if(status)status.textContent="効果音の再生ができません。音量を確認し、もう一度タップしてください。"})}catch(e){if(status)status.textContent="効果音を再生できません"}}
+function effectTone(ok=true){
+ if(!ac||ac.state!=="running")return false;
+ try{const base=ac.currentTime;
+ for(const [j,f] of (ok?[680,920]:[430,290]).entries()){
+  const t=base+j*.10,o=ac.createOscillator(),v=ac.createGain();
+  o.type="sine";o.frequency.setValueAtTime(f,t);v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.16,t+.018);v.gain.exponentialRampToValueAtTime(.001,t+.10);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.11)
+ }return true}catch(e){return false}
+}
+function mediaEffect(status){
+ if(!P.sound)return;
+ const report=m=>{if(status)status.textContent=m};
+ const fallback=()=>audio().then(ok=>{if(ok&&effectTone())report("効果音を再生しました。聞こえましたか？");else report("効果音が再生できません。iPhoneの音量と消音モードを確認してください。")});
+ try{effectPlayer.currentTime=0;effectPlayer.muted=false;effectPlayer.volume=1;const r=effectPlayer.play();if(r)r.then(()=>report("効果音を再生しました。聞こえましたか？")).catch(fallback);else report("効果音の再生を開始しました。")}catch(e){fallback()}
+}
 
-document.addEventListener("pointerdown",audio,{passive:true});document.addEventListener("touchend",audio,{passive:true});document.addEventListener("click",audio,{passive:true});
-function chirp(i){if(!P.sound)return;if(i>=13){mediaEffect();return}audio();if(!ac||ac.state!=="running"){mediaEffect();return}const f=i===0?1800+Math.random()*850:([0,480,980,700,550,1450,600,420,1100,1250,800,1500,650][i]);for(let k=0;k<2+Math.floor(Math.random()*2);k++){const t=ac.currentTime+k*.09,o=ac.createOscillator(),v=ac.createGain();o.type=i===9?"triangle":"sine";o.frequency.setValueAtTime(f*(1+k*.1),t);o.frequency.exponentialRampToValueAtTime(f*1.4,t+.04);o.frequency.exponentialRampToValueAtTime(f*.72,t+.08);v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.07,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+.085);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.09)}}
+document.addEventListener("pointerdown",audio,{passive:true,capture:true});document.addEventListener("touchend",audio,{passive:true,capture:true});document.addEventListener("click",audio,{passive:true,capture:true});
+function chirp(i){if(!P.sound)return;if(i>=13){mediaEffect();return}audio();if(!ac||ac.state!=="running"){mediaEffect();return}const f=i===0?1800+Math.random()*850:([0,480,980,700,550,1450,600,420,1100,1250,800,1500,650][i]);for(let k=0;k<2+Math.floor(Math.random()*2);k++){const t=ac.currentTime+k*.09,o=ac.createOscillator(),v=ac.createGain();o.type=i===9?"triangle":"sine";o.frequency.setValueAtTime(f*(1+k*.1),t);o.frequency.exponentialRampToValueAtTime(f*1.4,t+.04);o.frequency.exponentialRampToValueAtTime(f*.72,t+.08);v.gain.setValueAtTime(.001,t);v.gain.exponentialRampToValueAtTime(.16,t+.012);v.gain.exponentialRampToValueAtTime(.001,t+.085);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.09)}}
 function page(p){["home","game","result","shop","collection"].forEach(id=>show(id,id===p));window.scrollTo(0,0)}
 function cv(){const c=el("canvas");c.width=c.height=200;return c}
 function oval(g,x,y,rx,ry,a,b,rot=0){g.save();g.translate(x,y);g.rotate(rot);const d=g.createRadialGradient(-rx*.3,-ry*.3,1,0,0,Math.max(rx,ry));d.addColorStop(0,a);d.addColorStop(1,b);g.fillStyle=d;g.beginPath();g.ellipse(0,0,rx,ry,0,0,Math.PI*2);g.fill();g.restore()}
@@ -1774,7 +1877,7 @@ function drawEgg(){const step=eggStep(),box=$("eggbox"),c=cv(),g=c.getContext("2
  box.append(c,el("small",theme[0]+"の卵"),el("small",eggNames[step]));
 }
 
-function wallet(){day();$("hintbtn").setAttribute("aria-pressed",String(P.hints));$("hintnote").textContent=P.hints?"新しい熟語の挑戦では、3秒後にヒントが出ます。":"新しい熟語の挑戦では、ヒントなしで8秒間考えます。";$("money").textContent=P.money;$("cards").textContent=P.cards+" / "+P.shiny;$("daily").textContent=P.daily+"/300";$("booknote").textContent=P.money>=300?"本1冊交換できます！":"本まであと "+(300-P.money)+" ママ";show("book",P.money>=300);$("checkdate").value=P.checkDate;$("soundbtn").textContent=P.sound?"音声 ON":"音声 OFF";$("hintbtn").textContent=P.hints?"ヒント ON":"ヒント OFF"}
+function wallet(){day();audioSettings();$("hintbtn").setAttribute("aria-pressed",String(P.hints));$("hintnote").textContent=P.hints?"新しい熟語の挑戦では、3秒後にヒントが出ます。":"新しい熟語の挑戦では、ヒントなしで8秒間考えます。";$("money").textContent=P.money;$("cards").textContent=P.cards+" / "+P.shiny;$("daily").textContent=P.daily+"/300";$("booknote").textContent=P.money>=300?"本1冊交換できます！":"本まであと "+(300-P.money)+" ママ";show("book",P.money>=300);$("checkdate").value=P.checkDate;$("soundbtn").textContent=P.sound?"音声 ON":"音声 OFF";$("hintbtn").textContent=P.hints?"ヒント ON":"ヒント OFF"}
 function home(){
  stop();ensureEvolution();panel("");busy=false;if(!unlocked().includes(P.pet))P.pet=0;page("home");wallet();
  $("pets").replaceChildren();unlocked().forEach(i=>{const b=el("button",undefined,"petbutton"+(P.pet===i?" chosen":""));b.append(creature(i),el("div",pets[i][0]),el("small",growthLabel(i),"growth-tag"));b.onclick=()=>{P.pet=i;save();home()};$("pets").append(b)});
@@ -1813,7 +1916,7 @@ const cheers=["みつ、すごい！","その調子！","やったね！","い�
 const support=["みつ、がんばれ！","大丈夫、次はいけるよ！","一緒に覚えよう！"];
 function answer(ok){if(busy||!["question","answer"].includes(s.phase))return;const w=current();if(ok&&!choiceQuestion(w)&&s.phase!=="answer")return;const before=eggStep();busy=true;stop();$("pause").disabled=$("pass").disabled=true;["reveal","yes","no","hint"].forEach(id=>show(id,false));$("options").replaceChildren();$("answer").textContent=w[2];$("clock").textContent="";const i=s.queue[s.pos];let msg="正解！",voice="";s.attempts++;
 if(ok){s.mistakes=0;if(!s.cleared.includes(i)){s.cleared.push(i);s.pending++}const k=award();if(k){msg=(normalStage()?"カード":"キラカード")+" "+k+"枚ゲット！";voice="カードゲット！"}else if(s.cleared.length%5===0){msg="あと "+(20-s.cleared.length%20)+"問でカード！";voice=pick(cheers)}}else{s.wrong=unique([...s.wrong,i]);s.missed=unique([...s.missed,i]);s.mistakes++;s.totalMistakes=(s.totalMistakes||0)+1;msg="答えを覚えよう！";if(s.totalMistakes%5===0)msg=voice=pick(support)}
-s.pos++;s.phase="question";const milestone=eggStep()>before;if(ok&&milestone&&!voice){msg=s.evolvePet!==null&&s.evolvePet!==undefined?"進化エネルギー "+eggStep()*10+"%！":eggNames[eggStep()];voice=pick(cheers)}update();drawEgg();$("feedback").textContent=msg;$("bubble").textContent=msg;show("bubble",true);if(ok){$("buddy").firstElementChild.classList.add("peck");$("eggbox").firstElementChild.classList.add(milestone?"burst":"shake");chirp(s.pet)}if(voice)speak(voice,"ja-JP",1.25);const ended=s.pos>=s.queue.length;if(ended)finishRound();save();delay=setTimeout(()=>{busy=false;if(ended)result();else question()},ok?(voice?1900:milestone?1000:550):voice?1900:1000)}
+s.pos++;s.phase="question";const milestone=eggStep()>before;if(ok&&milestone&&!voice){msg=s.evolvePet!==null&&s.evolvePet!==undefined?"進化エネルギー "+eggStep()*10+"%！":eggNames[eggStep()];voice=pick(cheers)}update();drawEgg();$("feedback").textContent=msg;$("bubble").textContent=msg;show("bubble",true);if(ok){$("buddy").firstElementChild.classList.add("peck");$("eggbox").firstElementChild.classList.add(milestone?"burst":"shake");chirp(s.pet)}else if(P.sound){if(!effectTone(false))mediaEffect()}if(voice)speak(voice,"ja-JP",1.25);const ended=s.pos>=s.queue.length;if(ended)finishRound();save();delay=setTimeout(()=>{busy=false;if(ended)result();else question()},ok?(voice?1900:milestone?1000:550):voice?1900:1000)}
 function credit(){day();s.lastGain=s.pending||0;P.money+=s.lastGain;P.total+=s.lastGain;P.daily+=s.lastGain;s.earned+=s.lastGain;s.pending=0}
 function batch(){s.queue=s.remaining.splice(0,10);s.pos=0;s.wrong=[];s.mode="review";s.phase="study"}
 function finishRound(){if(s.mode==="first"){credit();s.summary=true;if(isSummary()){(selected==="all"?vocabStages:idiomStages).forEach(n=>{const seen=new Set(s.queue.map(i=>banks[selected][i][0])),missed=new Set(s.missed.map(i=>banks[selected][i][0]));const retained=(P.weak[n]||[]).filter(i=>!seen.has(banks[n][i][0]));const wrong=banks[n].map((w,i)=>missed.has(w[0])?i:-1).filter(i=>i>=0);P.weak[n]=unique([...retained,...wrong]);if(banks[n].every(w=>seen.has(w[0]))){P.completed[n]=true;P.due[n]=addDays(3)}});P.checkDate=addDays(7);finish();return}if(!s.wrong.length){finish();return}s.remaining=s.wrong.slice();batch();return}if(s.wrong.length){s.queue=shuffle(s.wrong);s.pos=0;s.wrong=[];s.phase="study";s.summary=false;s.lastGain=0;return}credit();s.summary=true;if(s.remaining.length)batch();else finish()}
@@ -1851,7 +1954,7 @@ function result(){stop();busy=false;page("result");const b=$("resultbanner"),l=$
 }b.append(el("h2",s.summary?"＋"+s.lastGain+" ママ GET！":"もう一度覚えよう！"),el("p","残り "+(s.target-s.cleared.length)+"語"),el("h2","次の "+s.queue.length+"問を覚えよう"));s.queue.forEach(i=>{const w=banks[selected][i],r=el("div",undefined,"studyrow");r.append(el("strong",w[1]),el("span",w[2]));l.append(r)});show("continue",true);save()}
 function shop(){stop();page("shop");$("shopbuddy").replaceChildren(creature(P.pet));$("shopcards").textContent="カード "+P.cards+"枚 / キラ "+P.shiny+"枚";$("shopmsg").textContent="レベル1〜10・好きな装備と交換";$("items").replaceChildren();accessories.map((a,i)=>({a,i})).sort((x,y)=>x.a[3]-y.a[3]).forEach(({a,i})=>{const lv=a[3],owned=P.owned.includes(i),b=el("button",undefined,lv>=8?"high":"");const preview=el("div",undefined,"itemicon");preview.append(creature(P.pet,false,true,petLevel(P.pet),i));if(P.outfits[P.pet]===i)b.classList.add("equipped");b.append(el("div","LEVEL "+lv,"level"),preview,el("div",a[0]),el("small",P.outfits[P.pet]===i?"装備中":owned?"装備する":"カード "+lv+"枚"));b.onclick=()=>{if(!owned){if(P.cards+P.shiny<lv){$("shopmsg").textContent="あと "+(lv-P.cards-P.shiny)+"枚で交換！";return}const n=Math.min(lv,P.cards);P.cards-=n;P.shiny-=lv-n;P.owned.push(i)}P.outfits[P.pet]=i;save();shop();$("shopmsg").textContent=a[0]+" 装備完了！";if(a[2]==="muscle")speak("ムキムキマッスル！")};$("items").append(b)})}
 function collection(){stop();page("collection");const g=$("collectiongrid");g.replaceChildren();unlocked().forEach(i=>{const h=P.hatches.find(x=>x.pet===i),d=el("div",undefined,"colcard");d.append(creature(i,!!h&&h.rare!=="normal",false),el("p",pets[i][0]),el("small",pets[i][1]+"＝"+pets[i][2]),el("small",growthLabel(i),"growth-tag"));g.append(d)})}
-$("reveal").onclick=reveal;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("pass").onclick=()=>answer(false);$("pause").onclick=()=>{if(!busy)home()};$("pronounce").onclick=()=>{if(s&&!busy){stopVoice();audio();wordVoice(current(),$("pronstatus"))}};$("readhint").onclick=readHint;$("continue").onclick=()=>{s.summary=false;s.phase="question";question()};$("resultback").onclick=home;$("shopbtn").onclick=shop;$("collectionbtn").onclick=collection;$("shopback").onclick=home;$("colback").onclick=home;$("unequip").onclick=()=>{delete P.outfits[P.pet];save();shop()};$("soundbtn").onclick=()=>{P.sound=!P.sound;stopVoice();if(P.sound)audio();wallet();save();$("soundstatus").textContent=P.sound?"音声ON。テストボタンで確認できます。":"音声OFF"};$("testbeep").onclick=testBeep;$("testen").onclick=()=>testSpeech("Hello. Word Survivor. Manufacture.","en-US");$("testja").onclick=()=>testSpeech("音声テストです。聞こえますか？","ja-JP");$("startall").onclick=()=>start("all","all");$("resumeall").onclick=()=>resume("all");$("checkdate").onchange=()=>{P.checkDate=$("checkdate").value;save()};$("book").onclick=()=>{if(P.money>=300&&confirm("300ママを本1冊と交換しますか？")){P.money-=300;P.tickets++;save();wallet();alert("本1冊交換完了！ ママに見せよう！")}};
+$("reveal").onclick=reveal;$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("pass").onclick=()=>answer(false);$("pause").onclick=()=>{if(!busy)home()};$("pronounce").onclick=()=>{if(s&&!busy){stopVoice();audio();wordVoice(current(),$("pronstatus"),true)}};$("readhint").onclick=readHint;$("continue").onclick=()=>{s.summary=false;s.phase="question";question()};$("resultback").onclick=home;$("shopbtn").onclick=shop;$("collectionbtn").onclick=collection;$("shopback").onclick=home;$("colback").onclick=home;$("unequip").onclick=()=>{delete P.outfits[P.pet];save();shop()};$("soundbtn").onclick=()=>{P.sound=!P.sound;stopVoice();if(P.sound)audio();wallet();save();$("soundstatus").textContent=P.sound?"音声ON。テストボタンで確認できます。":"音声OFF"};$("audioactivate").onclick=activateAudio;$("voicefiles").onclick=()=>{P.voiceMode="files";P.sound=true;wallet();save();testSpeech("Hello. Word Survivor. Manufacture.","en-US")};$("voicenative").onclick=()=>{P.voiceMode="native";P.sound=true;wallet();save();testSpeech("Hello. Word Survivor. Manufacture.","en-US")};$("testbeep").onclick=testBeep;$("testen").onclick=()=>testSpeech("Hello. Word Survivor. Manufacture.","en-US");$("testja").onclick=()=>testSpeech("音声テストです。聞こえますか？","ja-JP");$("startall").onclick=()=>start("all","all");$("resumeall").onclick=()=>resume("all");$("checkdate").onchange=()=>{P.checkDate=$("checkdate").value;save()};$("book").onclick=()=>{if(P.money>=300&&confirm("300ママを本1冊と交換しますか？")){P.money-=300;P.tickets++;save();wallet();alert("本1冊交換完了！ ママに見せよう！")}};
 $("hintbtn").onclick=()=>{P.hints=!P.hints;wallet();save()};$("startidioms").onclick=()=>start("allIdioms","all");$("resumeidioms").onclick=()=>resume("allIdioms");$("copycode").onclick=async()=>{try{await navigator.clipboard.writeText(originalSource);$("copycode").textContent="コピーしました！"}catch(e){show("sourcebox",true);$("sourcebox").value=originalSource;$("sourcebox").focus();$("sourcebox").select();}};
 function panel(mode){
  const box=$("info");
@@ -1954,4 +2057,4 @@ load();home();backupButtons();if(storageBlocked)transferStatus("保存保護中�
 </script>
 </body>
 </html>
-<!-- V11.5 END | mystery eggs 2026-12-25 -->
+<!-- V11.6 END | reliable audio 2026-12-25 -->
